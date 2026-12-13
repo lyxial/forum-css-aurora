@@ -1,0 +1,107 @@
+/* AURORA | Module 41 — categories-statuts
+   Source : lignes 20941–21060. Respecter l’ordre numérique. */
+/* Icône nouveau / aucun nouveau / verrouillé */
+.fa-forum {
+  position: relative;
+}
+.fa-forum > .aurora-category-status {
+  position: absolute;
+  inset: 12px 12px auto auto;
+  z-index: 25;
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.fa-forum > .aurora-category-status img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+/* Réserver de la place à droite du titre */
+.fa-forum .fa-forum-title {
+  box-sizing: border-box;
+  padding-right: 60px;
+}
+/* Statut du forum : grande image en haut à gauche */
+#top .fa-forum {
+  position: relative;
+}
+#top .fa-forum > .aurora-forum-state {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: auto;
+  bottom: auto;
+  z-index: 25;
+
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  padding: 0;
+
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+}
+/* Libérer la droite et réserver la place à gauche */
+#top .fa-forum .fa-forum-title {
+  box-sizing: border-box;
+  padding-right: 0 !important;
+  padding-left: 58px !important;
+}
+/* Image de statut : 56 px, en haut à gauche */
+body#top .fa-forum {
+  position: relative !important;
+}
+body#top .fa-forum .aurora-forum-state {
+  display: block !important;
+  position: absolute !important;
+  inset: 12px auto auto 12px !important;
+
+  width: 56px !important;
+  height: 56px !important;
+  min-width: 56px !important;
+  min-height: 56px !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 25 !important;
+  pointer-events: none;
+}
+/* Place réservée à l’image devant le titre */
+body#top .fa-forum .fa-forum-title {
+  padding-right: 58px !important;
+  padding-right: 0 !important;
+}
+/* Icône en haut à droite */
+body#top .fa-forum .aurora-forum-state {
+  inset: 12px 12px auto auto !important;
+}
+/* Réserver la place à droite du titre */
+body#top .fa-forum .fa-forum-title {
+  padding-left: 0 !important;
+  padding-right: 58px !important;
+}
