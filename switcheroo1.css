@@ -1,0 +1,262 @@
+/* AURORA | Module 25 — switcheroo
+   Source : lignes 8600–8904. Respecter l’ordre numérique. */
+/* ==========================================================
+   SWITCHEROO - repris et plac dans la carte profil
+   Les images viennent normalement des avatars des comptes lis.
+   En attendant, tu peux remplacer les variables ci-dessous.
+   ========================================================== */
+.profile-dropdown .switcheroo {
+  color: var(--color-text);
+  font-size: 16px;
+}
+.profile-dropdown .switcheroo:empty::before {
+  content: "Comptes lies en attente.";
+  display: block;
+  padding: 10px;
+  border: 1px dashed var(--line);
+  border-radius: 11px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.profile-dropdown .switcheroo[position="static"] {
+  position: relative;
+}
+.profile-dropdown .switcheroo[position="top"] {
+  position: fixed;
+  top: 50px;
+  right: 0;
+  z-index: 100;
+}
+.profile-dropdown .switcheroo[position="bottom"] {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  z-index: 100;
+}
+.profile-dropdown .switcheroo[direction="horizontal"] {
+  width: 100%;
+}
+.profile-dropdown .switcheroo[direction="vertical"] {
+  height: auto;
+}
+.profile-dropdown .switcheroo__squircles {
+  display: flex;
+  margin: 0;
+  padding: var(--gap-size);
+  list-style: none;
+  gap: var(--gap-size);
+}
+.profile-dropdown .switcheroo[direction="horizontal"] .switcheroo__squircles {
+  flex-direction: row;
+}
+.profile-dropdown .switcheroo[direction="vertical"] .switcheroo__squircles {
+  flex-direction: column;
+}
+.profile-dropdown .switcheroo[theme="discord"] .switcheroo__squircle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fa-img-temp) center/cover;
+  padding-bottom: 5px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  overflow: hidden;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px var(--line);
+  transition: .18s ease;
+}
+.profile-dropdown .switcheroo[theme="discord"] .switcheroo__squircle img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.profile-dropdown .switcheroo[theme="discord"][direction="vertical"] .switcheroo__squircle:before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  display: block;
+  background-color: var(--color1);
+  position: absolute;
+  border-radius: 4px;
+  top: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: .18s ease;
+}
+.profile-dropdown .switcheroo[theme="discord"][direction="horizontal"] .switcheroo__squircle:before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  display: block;
+  background-color: var(--color-1);
+  position: absolute;
+  border-radius: 4px;
+  left: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: .18s ease;
+}
+.profile-dropdown .switcheroo[theme="discord"] .switcheroo__squircle.active {
+  border-radius: 36%;
+  cursor: default;
+}
+.profile-dropdown .switcheroo[theme="discord"][direction="vertical"] .switcheroo__squircle:hover:before {
+  opacity: 1;
+  transform: translate(-100%, -50%) scale(0.5);
+}
+.profile-dropdown .switcheroo[theme="discord"][direction="horizontal"] .switcheroo__squircle:hover:before {
+  opacity: 1;
+  transform: translate(-50%, -100%) scale(0.5);
+}
+.profile-dropdown .switcheroo[theme="discord"][direction="vertical"] .switcheroo__squircle.active:before {
+  opacity: 1;
+  transform: translate(-85%, -50%) scale(0.2);
+  border-radius: 50%;
+}
+.profile-dropdown .switcheroo[theme="discord"][direction="horizontal"] .switcheroo__squircle.active:before {
+  opacity: 1;
+  transform: translate(-50%, -85%) scale(0.2);
+  border-radius: 50%;
+}
+.profile-dropdown .switcheroo__squircle:nth-child(1) { background-image: var(--switcheroo-img-1); }
+.profile-dropdown .switcheroo__squircle:nth-child(2) { background-image: var(--switcheroo-img-2); }
+.profile-dropdown .switcheroo__squircle:nth-child(3) { background-image: var(--switcheroo-img-3); }
+.profile-dropdown .switcheroo__squircle:nth-child(4) { background-image: var(--switcheroo-img-4); }
+.fa-last-topics a {
+  display: block;
+  padding: 7px 0;
+  border-bottom: 1px solid #e2d9e6;
+}
+.fa-last-topics b {
+  display: block;
+}
+.fa-last-topics span {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+.fa-categories {
+  display: block;
+}
+.fa-category:nth-child(1) {
+  --fa-category-mode: editorial;
+}
+.fa-category:nth-child(even) .cathead {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.fa-category:nth-child(even) .cathead p {
+  text-align: right;
+}
+.fa-category:nth-child(even) .editorial {
+  grid-template-columns: .9fr 1.1fr;
+}
+.fa-category:nth-child(even) .cover {
+  order: 2;
+}
+.fa-category:nth-child(3n) .editorial {
+  grid-template-columns: 1fr;
+}
+.fa-category:nth-child(3n) .cover {
+  min-height: 260px;
+}
+.fa-category:nth-child(3n) .forums {
+  grid-template-columns: repeat(3, 1fr);
+}
+.fa-category:nth-child(4n) .forum {
+  min-height: 250px;
+}
+.forum-status {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 18px rgba(42, 30, 52, .12);
+  overflow: hidden;
+}
+.forum-status img {
+  max-width: 24px;
+  max-height: 24px;
+}
+.forum-status:empty::before,
+.forum-status img[src=""] + *::before {
+  content: "*  .  *  .  *";
+  color: var(--purple);
+}
+.forum.folder_new .forum-status::after,
+.forum[class*="new"] .forum-status::after {
+  content: "*  .  *  .  *";
+  color: var(--purple);
+  font-size: 15px;
+}
+.forum.folder_locked .forum-status::after,
+.forum[class*="lock"] .forum-status::after {
+  content: "*  .  *  .  *";
+  color: var(--purple);
+  font-size: 17px;
+}
+.groups-icons a,
+.groups-icons span {
+  text-decoration: none;
+}
+.groups-icons a {
+  color: inherit;
+}
+.groups-icons a > span {
+  display: inline;
+}
+.qeel .groups-icons br {
+  display: none;
+}
+.qeel-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.qeel-toolbar a {
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.12);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.qbox-last-member strong {
+  display: block;
+  margin-top: 4px;
+  font: 18px Georgia, serif;
+}
+@media (max-width: 900px) {
+  .search-panel {
+    right: 0;
+  }
+
+  .fa-category:nth-child(even) .editorial,
+  .fa-category:nth-child(3n) .editorial {
+    grid-template-columns: 1fr;
+  }
+
+  .fa-category:nth-child(even) .cover {
+    order: 0;
+  }
+
+  .fa-category:nth-child(3n) .forums {
+    grid-template-columns: 1fr;
+  }
+}
