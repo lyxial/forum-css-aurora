@@ -1,0 +1,1140 @@
+/* AURORA | Module 27 — qeel-categories-switcheroo-v73c-v73i
+   Source : lignes 10730–12483. Respecter l’ordre numérique. */
+/* ==========================================================
+   V73C - QEEL en colonnes maquette + corrections live
+   ========================================================== */
+
+.qeel .qeel-left {
+  display: contents !important;
+}
+
+.qeel-toolbar {
+  align-items: center !important;
+}
+
+.qeel-toolbar-title {
+  min-height: 30px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  background: rgba(216,181,111,.18) !important;
+  color: #6c4b7c !important;
+  font: 700 10px/1 Arial, sans-serif !important;
+  letter-spacing: .16em !important;
+  text-transform: uppercase !important;
+}
+
+.qeel-layout {
+  grid-template-columns: 1fr !important;
+}
+
+.qeel-left > h2,
+.qeel-main-title {
+  grid-column: 1 / -1 !important;
+}
+
+.qeel-panels {
+  grid-column: 1 / -1 !important;
+}
+
+.qeel-stats-card {
+  grid-column: 1 / -1 !important;
+  min-height: 0 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(260px, .9fr) !important;
+  gap: 16px !important;
+  align-items: stretch !important;
+}
+
+.qeel-stats-card h3 {
+  grid-column: 1 / -1 !important;
+}
+
+.qeel-stats-card::after {
+  display: none !important;
+}
+
+.qeel-stat,
+.qeel-newest {
+  min-height: 132px !important;
+  margin: 0 !important;
+  padding: 18px !important;
+  border: 1px solid rgba(255,255,255,.13) !important;
+  border-radius: 16px !important;
+  background: rgba(255,255,255,.06) !important;
+}
+
+.qeel-newest {
+  grid-template-columns: 72px minmax(0,1fr) !important;
+  margin-top: 0 !important;
+  padding-top: 18px !important;
+  border-top: 1px solid rgba(255,255,255,.13) !important;
+}
+
+.qeel-newest-avatar {
+  width: 72px !important;
+  height: 72px !important;
+  background-image: none !important;
+}
+
+.qeel-newest-avatar.has-avatar {
+  background: transparent !important;
+}
+
+.qeel-groups {
+  grid-column: 1 / -1 !important;
+}
+
+.forum-side-image,
+.forum-side-image[data-forum-image-src*="fenetres.png"],
+.forum .forum-side-image img[src*="fenetres.png"] {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 900px) {
+  .qeel-stats-card {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ==========================================================
+   V73D - QEEL images, groupes images, categories sans lignes bleues
+   ========================================================== */
+
+.qeel.qeel-with-character {
+  padding: 34px 34px 34px 34px !important;
+}
+
+.qeel.qeel-with-character::after {
+  display: block !important;
+  left: 0 !important;
+  right: auto !important;
+  bottom: 0 !important;
+  width: 235px !important;
+  height: 150px !important;
+  background: var(--qeel-character-img) left bottom / contain no-repeat !important;
+  border-radius: 0 34px 0 30px !important;
+  opacity: .5 !important;
+}
+
+.qeel-toolbar {
+  min-height: 58px !important;
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 10px 12px !important;
+}
+
+.qeel-toolbar-title {
+  order: 99 !important;
+  margin-left: auto !important;
+  min-width: 160px !important;
+  background: transparent !important;
+  color: #6c4b7c !important;
+  font: 18px/1 var(--font-tarot) !important;
+  letter-spacing: .04em !important;
+  text-transform: uppercase !important;
+}
+
+.qeel-toolbar .qeel-tool {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  padding: 0 !important;
+  border-radius: 10px !important;
+  background: rgba(122,88,141,.88) !important;
+  border: 1px solid rgba(255,255,255,.18) !important;
+  font-size: 0 !important;
+  overflow: hidden !important;
+}
+
+.qeel-tool-img {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  background: var(--fa-img-temp) center / cover no-repeat !important;
+}
+
+.qeel-tool-new .qeel-tool-img { background-image: var(--qeel-link-img-new) !important; }
+
+.qeel-tool-unanswered .qeel-tool-img { background-image: var(--qeel-link-img-unanswered) !important; }
+
+.qeel-tool-top .qeel-tool-img { background-image: var(--qeel-link-img-top) !important; }
+
+.qeel-tool-cookies .qeel-tool-img { background-image: var(--qeel-link-img-cookies) !important; }
+
+.qeel-tool-label {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+}
+
+.qeel .qbox {
+  min-height: 190px !important;
+}
+
+.qeel-stats-card {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(250px, .95fr) !important;
+  padding: 16px !important;
+}
+
+.qeel-stat {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+.qeel-stat span:first-child {
+  order: 1 !important;
+}
+
+.qeel-stat strong {
+  order: 2 !important;
+}
+
+.qeel-stat small {
+  order: 3 !important;
+  display: block !important;
+  margin-top: 8px !important;
+  color: rgba(255,255,255,.72) !important;
+  font: 700 10px/1.3 Arial, sans-serif !important;
+  letter-spacing: .14em !important;
+  text-transform: uppercase !important;
+}
+
+.qeel-stat-raw,
+.qeel-stat span.qeel-stat-raw,
+.qeel-stat .qeel-stat-raw * {
+  display: none !important;
+}
+
+.qeel-newest {
+  min-height: 132px !important;
+}
+
+.qeel-newest-avatar {
+  flex: 0 0 72px !important;
+}
+
+.qeel-groups {
+  justify-content: center !important;
+  padding-left: 190px !important;
+}
+
+.qeel-groups .group-icon-item {
+  position: relative !important;
+  width: 42px !important;
+  height: 42px !important;
+  color: transparent !important;
+  background-color: rgba(122,88,141,.45) !important;
+  background-image: var(--group-img-1) !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  overflow: visible !important;
+  text-indent: -9999px !important;
+}
+
+.qeel-groups .group-icon-1 { background-image: var(--group-img-1) !important; }
+
+.qeel-groups .group-icon-2 { background-image: var(--group-img-2) !important; }
+
+.qeel-groups .group-icon-3 { background-image: var(--group-img-3) !important; }
+
+.qeel-groups .group-icon-4 { background-image: var(--group-img-4) !important; }
+
+.qeel-groups .group-icon-5 { background-image: var(--group-img-5) !important; }
+
+.qeel-groups .group-icon-6 { background-image: var(--group-img-6) !important; }
+
+.qeel-groups .group-icon-7 { background-image: var(--group-img-7) !important; }
+
+.qeel-groups .group-icon-item::after {
+  content: attr(data-group-name) !important;
+  position: absolute !important;
+  left: 50% !important;
+  bottom: calc(100% + 10px) !important;
+  z-index: 50 !important;
+  transform: translate(-50%, 6px) !important;
+  min-width: max-content !important;
+  max-width: 220px !important;
+  padding: 7px 10px !important;
+  border-radius: 4px !important;
+  background: rgba(31,22,39,.96) !important;
+  color: #f4edf7 !important;
+  font: 11px/1.25 Arial, sans-serif !important;
+  text-indent: 0 !important;
+  white-space: nowrap !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity .16s ease, transform .16s ease !important;
+}
+
+.qeel-groups .group-icon-item:hover::after {
+  opacity: 1 !important;
+  transform: translate(-50%, 0) !important;
+}
+
+.fa-category {
+  position: relative !important;
+}
+
+.fa-category::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  bottom: -26px !important;
+  width: 230px !important;
+  height: 360px !important;
+  background: transparent center bottom / contain no-repeat !important;
+  pointer-events: none !important;
+}
+
+.fa-category:nth-of-type(odd)::before {
+  left: -120px !important;
+}
+
+.fa-category:nth-of-type(even)::before {
+  right: -120px !important;
+}
+
+.fa-category:nth-of-type(1)::before { background-image: var(--cat-side-img-1) !important; }
+
+.fa-category:nth-of-type(2)::before { background-image: var(--cat-side-img-2) !important; }
+
+.fa-category:nth-of-type(3)::before { background-image: var(--cat-side-img-3) !important; }
+
+.fa-category:nth-of-type(4)::before { background-image: var(--cat-side-img-4) !important; }
+
+.fa-category:nth-of-type(5)::before { background-image: var(--cat-side-img-5) !important; }
+
+.fa-category:nth-of-type(6)::before { background-image: var(--cat-side-img-6) !important; }
+
+.fa-category .cathead,
+.fa-category .editorial,
+.fa-category .presentation,
+.fa-category .uniform-grid {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.fa-category h2,
+.fa-category h3,
+.fa-category h4,
+.fa-category .covercopy h3,
+.fa-category .forum h4,
+.fa-category .last,
+.fa-category .covercopy {
+  border-color: rgba(216,181,111,.28) !important;
+  border-bottom-color: rgba(216,181,111,.28) !important;
+  box-shadow: none !important;
+}
+
+.fa-category h2::before,
+.fa-category h2::after,
+.fa-category h3::before,
+.fa-category h3::after,
+.fa-category h4::before,
+.fa-category h4::after,
+.fa-category .covercopy::before,
+.fa-category .covercopy::after {
+  border-color: rgba(216,181,111,.28) !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 900px) {
+  .qeel-toolbar {
+    justify-content: center !important;
+  }
+
+  .qeel-toolbar-title {
+    width: 100% !important;
+    margin-left: 0 !important;
+    text-align: center !important;
+  }
+
+  .qeel-groups {
+    padding-left: 0 !important;
+  }
+
+  .qeel.qeel-with-character::after,
+  .fa-category::before {
+    opacity: .22 !important;
+  }
+}
+
+/* ==========================================================
+   V73E - corrections maquette categories, QEEL et Switcheroo
+   ========================================================== */
+
+.profile-switch-card,
+.profile-dropdown,
+.switcheroo-list,
+.profile-maquette {
+  overflow: visible !important;
+  contain: none !important;
+}
+
+.switcheroo-floating-modal,
+body > [class*="switcheroo"][class*="modal"],
+body > [class*="switcheroo"][class*="popup"],
+body > [class*="monomer"][class*="modal"],
+body > [class*="monomer"][class*="popup"] {
+  position: fixed !important;
+  z-index: 2147483000 !important;
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translate(-50%, -50%) !important;
+  width: min(430px, calc(100vw - 34px)) !important;
+  max-height: calc(100vh - 44px) !important;
+  overflow: auto !important;
+  padding: 22px !important;
+  border: 1px solid rgba(125,93,141,.28) !important;
+  border-radius: 20px !important;
+  background: #fbf8fc !important;
+  color: #291f31 !important;
+  box-shadow: 0 30px 90px rgba(18,10,24,.45) !important;
+}
+
+.switcheroo-floating-modal input,
+.switcheroo-floating-modal button,
+.switcheroo-floating-modal select {
+  max-width: 100% !important;
+}
+
+.forum-wrapper,
+.index-content,
+.fa-categories {
+  overflow: visible !important;
+}
+
+.fa-category {
+  position: relative !important;
+  overflow: visible !important;
+  isolation: isolate !important;
+  margin: 78px auto 92px !important;
+}
+
+.fa-category + .fa-category {
+  margin-top: 110px !important;
+}
+
+.fa-category .cathead {
+  position: relative !important;
+  z-index: 4 !important;
+  width: min(1035px, calc(100% - 82px)) !important;
+  min-height: 86px !important;
+  margin: 0 auto 34px !important;
+  padding: 0 42px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 28px !important;
+  border: 1px solid rgba(216,181,111,.18) !important;
+  border-radius: 8px !important;
+  background: rgba(18,10,24,.22) !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+
+.fa-category .cathead::before {
+  content: "" !important;
+  flex: 0 0 42px !important;
+  height: 1px !important;
+  background: rgba(216,181,111,.7) !important;
+  box-shadow: none !important;
+}
+
+.fa-category .cathead::after {
+  content: "*  *  *" !important;
+  flex: 0 0 auto !important;
+  color: rgba(216,181,111,.8) !important;
+  font: 18px/1 Georgia, serif !important;
+  letter-spacing: .42em !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.fa-category .cat-title-wrap {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.fa-category .cathead h2 {
+  margin: 0 !important;
+  color: #d7d2de !important;
+  font: 72px/.82 var(--font-tarot) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+  text-shadow: 0 0 22px rgba(255,255,255,.14) !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.fa-category .fa-category-layout {
+  position: relative !important;
+  z-index: 2 !important;
+  width: min(1050px, 100%) !important;
+  margin: 0 auto !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.38fr) minmax(365px, .9fr) !important;
+  gap: 18px !important;
+  align-items: stretch !important;
+}
+
+.fa-category:nth-of-type(even) .fa-category-layout {
+  grid-template-columns: minmax(365px, .9fr) minmax(0, 1.38fr) !important;
+}
+
+.fa-category:nth-of-type(even) .forums {
+  order: 1 !important;
+}
+
+.fa-category:nth-of-type(even) .cover {
+  order: 2 !important;
+}
+
+.fa-category:nth-of-type(3n) .fa-category-layout {
+  grid-template-columns: minmax(0, 1.08fr) minmax(330px, .82fr) !important;
+}
+
+.fa-category:nth-of-type(3n) .forums {
+  grid-template-columns: 1fr !important;
+}
+
+.fa-category .cover {
+  min-height: 430px !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  background-position: center !important;
+  background-size: cover !important;
+  box-shadow: 0 22px 48px rgba(0,0,0,.28) !important;
+}
+
+.fa-category .covercopy {
+  left: 22px !important;
+  right: 22px !important;
+  bottom: 20px !important;
+  padding-top: 12px !important;
+  border-top: 1px solid rgba(216,181,111,.35) !important;
+  border-bottom: 0 !important;
+  color: #f6f0f8 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+.fa-category .covercopy h3 {
+  margin: 0 0 6px !important;
+  color: #d8d1df !important;
+  font: 26px/1 var(--font-tarot) !important;
+  border: 0 !important;
+}
+
+.fa-category .covercopy div {
+  color: rgba(255,255,255,.8) !important;
+  font: 11px/1.4 Arial, sans-serif !important;
+}
+
+.fa-category .forum {
+  min-height: 156px !important;
+  padding: 16px !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(163,132,177,.2) !important;
+  background: rgba(22,14,28,.78) !important;
+  box-shadow: none !important;
+  color: #eee8f4 !important;
+}
+
+.fa-category .forum h4,
+.fa-category .forum h4 a {
+  margin: 0 0 8px !important;
+  color: #bfaac5 !important;
+  font: 24px/1.05 Georgia, serif !important;
+  text-decoration: none !important;
+  border: 0 !important;
+}
+
+.fa-category .last-rich {
+  position: absolute !important;
+  left: 16px !important;
+  right: 34px !important;
+  bottom: 12px !important;
+  min-height: 48px !important;
+  display: grid !important;
+  grid-template-columns: 38px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 9px !important;
+  padding: 6px 8px !important;
+  border: 1px solid rgba(163,132,177,.18) !important;
+  border-radius: 8px !important;
+  background: #0c0910 !important;
+  box-shadow: none !important;
+}
+
+.fa-category .last-avatar {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(145deg,#d9c7ea,#6c4b7c) !important;
+  border: 2px solid rgba(255,255,255,.7) !important;
+  overflow: hidden !important;
+}
+
+.fa-category .forum-status {
+  position: absolute !important;
+  right: 8px !important;
+  bottom: 18px !important;
+  z-index: 4 !important;
+  width: 28px !important;
+  height: 28px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: rgba(238,232,244,.92) !important;
+}
+
+.fa-category::before {
+  z-index: 3 !important;
+  top: auto !important;
+  bottom: -12px !important;
+  width: 290px !important;
+  height: 360px !important;
+  opacity: 1 !important;
+  background-position: center bottom !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  filter: drop-shadow(0 18px 28px rgba(0,0,0,.28)) !important;
+}
+
+.fa-category:nth-of-type(odd)::before {
+  left: -176px !important;
+  right: auto !important;
+}
+
+.fa-category:nth-of-type(even)::before {
+  right: -176px !important;
+  left: auto !important;
+}
+
+.fa-category h2,
+.fa-category h3,
+.fa-category h4,
+.fa-category .covercopy,
+.fa-category .last,
+.fa-category .last-rich,
+.fa-category .forum,
+.fa-category hr {
+  border-color: rgba(216,181,111,.28) !important;
+  border-bottom-color: rgba(216,181,111,.28) !important;
+  box-shadow: none !important;
+}
+
+.qeel.qeel-with-character {
+  overflow: visible !important;
+  padding: 34px !important;
+}
+
+.qeel.qeel-with-character .qeel-content {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.qeel.qeel-with-character .qeel-layout {
+  position: relative !important;
+  z-index: 2 !important;
+  padding-right: min(350px, 30%) !important;
+}
+
+.qeel.qeel-with-character::after {
+  left: auto !important;
+  right: -28px !important;
+  bottom: -18px !important;
+  z-index: 1 !important;
+  width: min(470px, 42vw) !important;
+  height: 460px !important;
+  opacity: .96 !important;
+  border-radius: 0 0 34px 0 !important;
+  background: var(--qeel-character-img) right bottom / contain no-repeat !important;
+  filter: drop-shadow(0 22px 34px rgba(0,0,0,.28)) !important;
+}
+
+.qeel-groups {
+  padding-left: 0 !important;
+  padding-right: min(350px, 30%) !important;
+  gap: 26px !important;
+  align-items: center !important;
+}
+
+.qeel-groups .group-icon-item {
+  width: 62px !important;
+  height: 62px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  background-position: center !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  filter: drop-shadow(0 10px 16px rgba(0,0,0,.22)) !important;
+}
+
+.qeel-groups .group-icon-item::before {
+  display: none !important;
+}
+
+.qeel-groups .group-icon-item::after {
+  border: 1px solid rgba(216,181,111,.25) !important;
+  background: rgba(18,10,24,.96) !important;
+  color: #f7f0fb !important;
+  box-shadow: 0 12px 28px rgba(0,0,0,.24) !important;
+}
+
+@media (max-width: 1050px) {
+  .fa-category .cathead h2 {
+    font-size: 52px !important;
+  }
+
+  .fa-category .fa-category-layout,
+  .fa-category:nth-of-type(even) .fa-category-layout,
+  .fa-category:nth-of-type(3n) .fa-category-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .fa-category:nth-of-type(even) .cover,
+  .fa-category:nth-of-type(even) .forums {
+    order: initial !important;
+  }
+
+  .fa-category::before {
+    width: 210px !important;
+    height: 280px !important;
+    opacity: .45 !important;
+  }
+
+  .fa-category:nth-of-type(odd)::before {
+    left: -86px !important;
+  }
+
+  .fa-category:nth-of-type(even)::before {
+    right: -86px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .switcheroo-floating-modal {
+    width: calc(100vw - 24px) !important;
+    padding: 16px !important;
+  }
+
+  .fa-category .cathead {
+    width: 100% !important;
+    min-height: 68px !important;
+    padding: 0 18px !important;
+    gap: 12px !important;
+  }
+
+  .fa-category .cathead::before,
+  .fa-category .cathead::after {
+    display: none !important;
+  }
+
+  .fa-category .cathead h2 {
+    font-size: 38px !important;
+    white-space: normal !important;
+  }
+
+  .fa-category .forums {
+    grid-template-columns: 1fr !important;
+  }
+
+  .qeel.qeel-with-character .qeel-layout {
+    padding-right: 0 !important;
+  }
+
+  .qeel.qeel-with-character::after {
+    right: -38px !important;
+    width: 260px !important;
+    height: 300px !important;
+    opacity: .28 !important;
+  }
+
+  .qeel-groups {
+    padding-right: 0 !important;
+  }
+}
+
+/* ==========================================================
+   CORRECTIF V73H - QEEL + statistiques + categories
+   A coller tout en bas de la feuille CSS Forumactif.
+   ========================================================== */
+
+:root {
+  /* Image principale dans la grande vignette de categorie */
+  --cat-img-1: var(--fa-img-temp-dark);
+  --cat-img-2: var(--fa-img-temp);
+  --cat-img-3: var(--fa-img-temp-dark);
+  --cat-img-4: var(--fa-img-temp);
+  --cat-img-5: var(--fa-img-temp-dark);
+  --cat-img-6: var(--fa-img-temp);
+
+  /* Image exterieure collee a cote de la categorie */
+  --cat-side-img-1: url("https://www.zupimages.net/up/26/29/k04r.png");
+  --cat-side-img-2: url("https://www.zupimages.net/up/26/30/wi52.png");
+  --cat-side-img-3: url("https://www.zupimages.net/up/26/30/lwx1.png");
+  --cat-side-img-4: var(--cat-img-4);
+  --cat-side-img-5: var(--cat-img-5);
+  --cat-side-img-6: var(--cat-img-6);
+
+  /* Grande image decorative du QEEL */
+  --qeel-character-img: var(--qeel-deco-img);
+}
+
+/* QEEL : l'image depasse du cadre comme sur la maquette */
+
+.qeel.qeel-with-character {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+  padding-right: 34px !important;
+}
+
+/* Statistiques : uniquement le libelle + le nombre */
+
+.qeel-stats-card {
+  position: relative !important;
+  z-index: 4 !important;
+}
+
+/* Groupes : image seule, sans contour */
+
+.qeel-groups {
+  padding-right: min(430px, 36%) !important;
+  padding-left: 0 !important;
+  gap: 28px !important;
+}
+
+/* Categories : titre plus proche de la maquette */
+
+.fa-category .cathead {
+  position: relative !important;
+  z-index: 6 !important;
+  width: min(1035px, calc(100% - 82px)) !important;
+  min-height: 98px !important;
+  margin: 0 auto 34px !important;
+  padding: 0 42px !important;
+  display: grid !important;
+  grid-template-columns: 64px minmax(0, 1fr) 136px !important;
+  align-items: center !important;
+  gap: 24px !important;
+  border: 1px solid rgba(216,181,111,.18) !important;
+  border-radius: 8px !important;
+  background: linear-gradient(90deg, rgba(18,10,24,.16), rgba(37,29,48,.22), rgba(18,10,24,.12)) !important;
+  box-shadow: none !important;
+  text-align: center !important;
+}
+
+.fa-category .cathead::before {
+  content: "" !important;
+  width: 100% !important;
+  height: 1px !important;
+  display: block !important;
+  background: rgba(216,181,111,.72) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.fa-category .cathead::after {
+  content: "*  .  *  .  *" !important;
+  display: block !important;
+  color: rgba(216,181,111,.8) !important;
+  font: 18px/1 Georgia, serif !important;
+  letter-spacing: .24em !important;
+  text-align: right !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.fa-category .cathead h2 {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #d8d4df !important;
+  font: 82px/.82 var(--font-tarot) !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  text-shadow: 0 0 18px rgba(255,255,255,.16), 0 2px 0 rgba(0,0,0,.28) !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.fa-category .cathead p,
+.fa-category .fa-cat-desc-slot {
+  display: none !important;
+}
+
+/* Categories : image exterieure, pas dans la carte */
+
+.fa-category::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 5 !important;
+  top: 168px !important;
+  bottom: auto !important;
+  width: 350px !important;
+  height: 430px !important;
+  display: block !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  filter: drop-shadow(0 24px 32px rgba(0,0,0,.32)) !important;
+}
+
+.fa-category:nth-of-type(odd)::before {
+  left: calc((100% - 1050px) / 2) !important;
+  right: auto !important;
+  transform: translateX(-58%) !important;
+}
+
+.fa-category:nth-of-type(even)::before {
+  right: calc((100% - 1050px) / 2) !important;
+  left: auto !important;
+  transform: translateX(58%) !important;
+}
+
+.fa-category .fa-category-layout,
+.fa-category .editorial {
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+.fa-category .cover {
+  z-index: 2 !important;
+}
+
+.fa-category.has-cat-side-img .cover,
+.fa-category:nth-of-type(1) .cover,
+.fa-category:nth-of-type(2) .cover,
+.fa-category:nth-of-type(3) .cover,
+.fa-category:nth-of-type(4) .cover,
+.fa-category:nth-of-type(5) .cover,
+.fa-category:nth-of-type(6) .cover {
+  background-position: center !important;
+  background-size: cover !important;
+}
+
+@media (max-width: 1050px) {
+  .qeel.qeel-with-character .qeel-layout,
+  .qeel-groups {
+    padding-right: 0 !important;
+  }
+
+  .qeel.qeel-with-character::after {
+    right: -74px !important;
+    bottom: -54px !important;
+    width: 380px !important;
+    height: 390px !important;
+    opacity: .32 !important;
+  }
+
+  .fa-category .cathead {
+    width: 100% !important;
+    grid-template-columns: 42px minmax(0, 1fr) 82px !important;
+    min-height: 78px !important;
+    padding: 0 22px !important;
+  }
+
+  .fa-category .cathead h2 {
+    font-size: 52px !important;
+  }
+
+  .fa-category::before {
+    top: 132px !important;
+    width: 250px !important;
+    height: 320px !important;
+    opacity: .42 !important;
+  }
+
+  .fa-category:nth-of-type(odd)::before {
+    left: -34px !important;
+    transform: none !important;
+  }
+
+  .fa-category:nth-of-type(even)::before {
+    right: -34px !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .fa-category .cathead {
+    grid-template-columns: 1fr !important;
+    min-height: 70px !important;
+  }
+
+  .fa-category .cathead::before,
+  .fa-category .cathead::after {
+    display: none !important;
+  }
+
+  .fa-category .cathead h2 {
+    font-size: 38px !important;
+    white-space: normal !important;
+  }
+
+  .fa-category::before {
+    opacity: .22 !important;
+  }
+}
+
+/* ==========================================================
+   CORRECTIF V73I - Categories + QEEL + avatars Forumactif
+   A coller tout en bas de la feuille CSS Forumactif.
+   ========================================================== */
+
+:root {
+  /* Grande image dans le premier forum de chaque categorie */
+  --cat-img-1: var(--fa-img-temp-dark);
+  --cat-img-2: var(--fa-img-temp);
+  --cat-img-3: var(--fa-img-temp-dark);
+  --cat-img-4: var(--fa-img-temp);
+  --cat-img-5: var(--fa-img-temp-dark);
+  --cat-img-6: var(--fa-img-temp);
+
+  /* Image exterieure collee a la categorie */
+  --cat-side-img-1: url("https://www.zupimages.net/up/26/29/k04r.png");
+  --cat-side-img-2: url("https://www.zupimages.net/up/26/30/wi52.png");
+  --cat-side-img-3: url("https://www.zupimages.net/up/26/30/lwx1.png");
+  --cat-side-img-4: var(--cat-img-4);
+  --cat-side-img-5: var(--cat-img-5);
+  --cat-side-img-6: var(--cat-img-6);
+
+  /* Image decorative du QEEL */
+  --qeel-character-img: var(--qeel-deco-img);
+}
+
+/* QEEL : on garde la fille qui depasse, et les groupes passent en deux lignes */
+
+/* QEEL stats : labels propres + avatar du dernier inscrit */
+
+/* Categories : le gros bloc devient le premier forum */
+
+@media (max-width: 1050px) {
+  .qeel.qeel-with-character .qeel-layout,
+  .qeel-groups {
+    padding-right: 0 !important;
+  }
+
+  .qeel.qeel-with-character::after {
+    right: -74px !important;
+    bottom: -54px !important;
+    width: 380px !important;
+    height: 390px !important;
+    opacity: .32 !important;
+  }
+
+  .qeel-groups {
+    width: min(380px, 100%) !important;
+    grid-template-columns: repeat(4, 64px) !important;
+    row-gap: 18px !important;
+  }
+
+  .qeel-groups .group-icon-item {
+    width: 64px !important;
+    height: 64px !important;
+  }
+
+  .fa-category .cathead {
+    width: 100% !important;
+    grid-template-columns: 42px minmax(0, 1fr) 82px !important;
+    min-height: 78px !important;
+    padding: 0 22px !important;
+  }
+
+  .fa-category .cathead h2 {
+    font-size: 52px !important;
+  }
+
+  .fa-category .fa-category-layout,
+  .fa-category .editorial,
+  .fa-category:nth-of-type(even) .fa-category-layout,
+  .fa-category:nth-of-type(even) .editorial {
+    grid-template-columns: 1fr !important;
+  }
+
+  .fa-category .forums {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .fa-category::before {
+    top: 126px !important;
+    width: 260px !important;
+    height: 335px !important;
+    opacity: .5 !important;
+  }
+
+  .fa-category:nth-of-type(odd)::before {
+    left: -72px !important;
+  }
+
+  .fa-category:nth-of-type(even)::before {
+    left: auto !important;
+    right: -72px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .qeel-groups {
+    width: min(260px, 100%) !important;
+    grid-template-columns: repeat(3, 64px) !important;
+  }
+
+  .fa-category .cathead {
+    grid-template-columns: 1fr !important;
+    min-height: 70px !important;
+  }
+
+  .fa-category .cathead::before,
+  .fa-category .cathead::after {
+    display: none !important;
+  }
+
+  .fa-category .cathead h2 {
+    font-size: 38px !important;
+    white-space: normal !important;
+  }
+
+  .fa-category .forums {
+    grid-template-columns: 1fr !important;
+  }
+
+  .fa-category::before {
+    opacity: .22 !important;
+  }
+}
