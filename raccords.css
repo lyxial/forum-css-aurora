@@ -1,0 +1,96 @@
+/* AURORA | Module 24 — raccords-forumactif
+   Source : lignes 8505–8599. Respecter l’ordre numérique. */
+/* ==========================================================
+   RACCORDS FORUMACTIF - MAQUETTE EXACTE
+   Ces rgles gardent le rendu original tout en acceptant les variables FA.
+   ========================================================== */
+
+#wrap, #page-body, .page-body, .container, .forabg, .forumbg, .panel, .module {
+  max-width: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.forum-wrapper {
+  width: min(1400px, calc(100% - 32px));
+  margin: auto;
+  padding-bottom: 40px;
+}
+
+.index-content {
+  width: 100%;
+}
+
+.menu a,
+.pa a,
+.forum a,
+.qeel a,
+.footer a,
+.aurora-footer-immersive a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.fa-admin-message {
+  margin: 20px 0;
+  min-height: 0;
+}
+
+.fa-search-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.fa-search-form input {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 12px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.fa-search-form button {
+  border: 0;
+  border-radius: 12px;
+  padding: 0 14px;
+  background: var(--purple);
+  color: #fff;
+  cursor: pointer;
+}
+
+.search-panel {
+  right: 358px;
+}
+
+.notification-btn {
+  cursor: pointer;
+}
+
+.profile-avatar-large img,
+.last-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  display: block;
+}
+
+.profile-avatar-large > img {
+  border-radius: 50%;
+}
+
+.switcheroo-list:empty::before {
+  content: "Switcheroo se chargera ici.";
+  display: block;
+  padding: 10px;
+  border: 1px dashed var(--line);
+  border-radius: 11px;
+  color: var(--muted);
+  font-size: 10px;
+}
