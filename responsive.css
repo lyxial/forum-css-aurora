@@ -1,0 +1,126 @@
+/* AURORA | Module 07 — accueil-navigation-responsive-base
+   Source : lignes 150–207. Respecter l’ordre numérique. */
+.pa.pa-complete{
+  grid-template-columns:1.05fr .95fr .62fr .9fr;
+  grid-template-areas:
+    "intro intro event event"
+    "weather staff event event"
+    "posts posts pred pred"
+    "news news pred pred";
+  align-items:stretch;
+}
+.pa-intro{grid-area:intro;min-height:170px;border-radius:20px;padding:25px;background:linear-gradient(135deg,#fff,#eee5f2);border:1px solid var(--line);position:relative;overflow:hidden}
+.pa-intro:after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-70px;top:-100px;background:var(--fa-img-temp) center/cover;opacity:.28}
+.pa-intro>*{position:relative;z-index:2}
+.pa-kicker{font-size:10px;letter-spacing:.24em;color:var(--purple);font-weight:bold}
+.pa-intro h2{font:32px Georgia;margin:10px 0}
+.pa-intro p{font-size:12px;line-height:1.55;color:var(--muted);max-width:610px}
+.pa-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.pa-links span{font-size:10px;background:#fff;border:1px solid var(--line);padding:7px 10px;border-radius:20px}
+.event-large{grid-area:event;min-height:390px}
+.event-text button{margin-top:12px;padding:9px 12px;border:0;border-radius:9px;background:#fff;color:var(--ink)}
+.mini-label{font-size:9px;letter-spacing:.17em;margin-bottom:6px}
+.weather{grid-area:weather}
+.staff-card{grid-area:staff}
+.posts-wide{grid-area:posts}
+.pred-wide{grid-area:pred}
+.news-card{grid-area:news}
+.weather-strip{display:flex;justify-content:space-between;margin-top:24px!important;padding-top:14px;border-top:1px solid var(--line);font-size:9px!important}
+.staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.staff-person{text-align:center}
+.staff-photo{height:85px;border-radius:14px;background:var(--fa-img-temp) center/cover}
+.staff-photo.s2{background-image:var(--fa-img-temp)}
+.staff-photo.s3{background-image:var(--fa-img-temp)}
+.staff-person b{display:block;font:14px Georgia;margin-top:6px}
+.staff-person small{font-size:8px;color:var(--muted)}
+.posts-wide a{display:grid!important;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.posts-wide a span{font-size:9px;color:var(--muted)}
+.pred-head{display:flex;justify-content:space-between;align-items:center}
+.pred-head span{font-size:9px;color:var(--purple)}
+.pred-showcase{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.pred-big{height:158px;border-radius:13px;background:var(--fa-img-temp) center/cover;position:relative;overflow:hidden}
+.pred-big.pb2{background-image:var(--fa-img-temp)}
+.pred-big.pb3{background-image:var(--fa-img-temp)}
+.pred-big.pb4{background-image:var(--fa-img-temp)}
+.pred-big:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(25,18,31,.84))}
+.pred-big>div{position:absolute;z-index:2;left:10px;right:10px;bottom:9px;color:#fff}
+.pred-big b{display:block;font:14px Georgia}
+.pred-big small{font-size:8px}
+.news-line{display:grid;grid-template-columns:50px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:10px}
+.news-line span{color:var(--purple);font-weight:bold}
+.news-line:last-child{border:0}
+.portrait-ribbon{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:15px}
+.portrait{height:120px;border-radius:50px 50px 14px 14px;background:var(--fa-img-temp) center/cover;box-shadow:0 10px 25px rgba(40,25,50,.12)}
+.pr2{background-image:var(--fa-img-temp)}
+.pr3{background-image:var(--fa-img-temp)}
+.pr4{background-image:var(--fa-img-temp)}
+.pr5{background-image:var(--fa-img-temp)}
+.pr6{background-image:var(--fa-img-temp)}
+.category-gallery{height:260px;display:grid;grid-template-columns:1.5fr .75fr .75fr;gap:14px;margin-bottom:16px}
+.gallery-main,.gallery-small{border-radius:24px;background:var(--fa-img-temp) center/cover;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.gallery-main:after,.gallery-small:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(25,18,32,.76))}
+.category-gallery span{position:absolute;z-index:2;left:18px;bottom:15px;color:#fff;font:20px Georgia}
+.gs1{background-image:var(--fa-img-temp)}
+.gs2{background-image:var(--fa-img-temp)}
+.hm1{background-image:var(--fa-img-temp)}
+.hs1{background-image:var(--fa-img-temp)}
+.hs2{background-image:var(--fa-img-temp)}
+@media(max-width:1000px){
+ .pa.pa-complete{grid-template-columns:1fr 1fr;grid-template-areas:"intro intro" "event event" "weather staff" "posts posts" "pred pred" "news news"}
+ .pred-showcase{grid-template-columns:repeat(2,1fr)}.category-gallery{grid-template-columns:1fr;height:auto}.gallery-main,.gallery-small{height:210px}.portrait-ribbon{grid-template-columns:repeat(3,1fr)}
+}
+.nav{grid-template-columns:240px 1fr auto}
+.nav-actions{display:flex;align-items:center;gap:8px}
+.nav-actions .tool{position:relative;text-decoration:none;color:var(--ink)}
+.notification-btn{font-size:15px}
+.badge{position:absolute;right:-4px;top:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#6f4d80;color:#fff;font-size:9px;display:grid;place-items:center;border:2px solid #fff}
+.character-switch{padding:0 11px;gap:8px;display:flex;align-items:center}
+.char-stack{display:flex;align-items:center}
+.char-dot{width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:var(--fa-img-temp) center/cover;box-shadow:0 0 0 1px var(--line)}
+.char-dot+.char-dot{margin-left:-8px}
+.char-dot.c2{background-image:var(--fa-img-temp)}
+.char-dot.c3{background-image:var(--fa-img-temp)}
+.char-label{font-size:10px}
+.discord-btn{padding:0 12px;background:linear-gradient(135deg,#7066d8,#5750b8)!important;color:#fff!important;border:0!important;font-weight:bold;font-size:10px}
+.profile-btn{min-width:178px;padding:4px 10px 4px 5px;display:flex;align-items:center;gap:9px}
+.profile-avatar{width:32px;height:32px;border-radius:50%;background:var(--fa-img-temp) center/cover;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.profile-copy{display:flex;flex-direction:column;line-height:1.05;text-align:left}
+.profile-copy b{font:13px Georgia}
+.profile-copy span{font-size:8px;color:var(--muted);margin-top:3px}
+.profile-arrow{margin-left:auto;color:var(--muted)}
+.pa.pa-complete{
+  grid-template-columns:1.05fr .95fr .62fr .9fr;
+  grid-template-areas:
+    "intro intro event event"
+    "weather staff event event"
+    "posts posts pred pred"
+    "topsites topsites gallery gallery";
+}
+.topsites-card{grid-area:topsites}
+.pa-gallery-card{grid-area:gallery}
+.topsites-head{display:flex;justify-content:space-between;align-items:center}
+.topsites-head span{font-size:9px;color:var(--muted)}
+.topsites-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.topsite{min-height:112px;border-radius:14px;overflow:hidden;position:relative;background:var(--fa-img-temp) center/cover;text-decoration:none;color:#fff;display:flex;align-items:flex-end;padding:14px}
+.topsite.ts2{background-image:var(--fa-img-temp)}
+.topsite.ts3{background-image:var(--fa-img-temp)}
+.topsite:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(27,20,34,.82))}
+.topsite>*{position:relative;z-index:2}
+.topsite-num{font:30px Georgia;margin-right:10px;opacity:.8}
+.topsite b{display:block;font:15px Georgia}
+.topsite small{font-size:8px;opacity:.8}
+.pa-gallery-card{padding:0;display:grid;grid-template-columns:1.35fr .65fr;grid-template-rows:1fr 1fr;gap:8px;background:transparent;border:0}
+.pa-gallery-large,.pa-gallery-small{position:relative;border-radius:18px;overflow:hidden;background:var(--fa-img-temp) center/cover;min-height:120px}
+.pa-gallery-large{grid-row:1/3}
+.pa-gallery-small.pgs1{background-image:var(--fa-img-temp)}
+.pa-gallery-small.pgs2{background-image:var(--fa-img-temp)}
+.pa-gallery-large:after,.pa-gallery-small:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(28,20,35,.78))}
+.pa-gallery-card span{position:absolute;z-index:2;left:14px;bottom:12px;color:#fff;font:15px Georgia}
+.news-card{display:none}
+@media(max-width:1200px){
+  .nav{grid-template-columns:190px 1fr}.nav-actions{grid-column:1/3;justify-content:flex-end;padding-bottom:8px}.nav{height:auto;padding-top:12px}.profile-btn{min-width:155px}.mode{display:none}
+}
+@media(max-width:1000px){
+ .pa.pa-complete{grid-template-columns:1fr 1fr;grid-template-areas:"intro intro" "event event" "weather staff" "posts posts" "pred pred" "topsites topsites" "gallery gallery"}
+ .topsites-grid{grid-template-columns:1fr 1fr 1fr}.pa-gallery-card{min-height:300px}
+}
