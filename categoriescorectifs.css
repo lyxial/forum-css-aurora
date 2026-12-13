@@ -1,0 +1,576 @@
+/* AURORA | Module 10 — structure-navigation-correctifs-v09-v21
+   Source : lignes 492–1124. Respecter l’ordre numérique. */
+/* === V9 corrections === */
+.wrapper,
+.container,
+main,
+.forum,
+.page,
+.page-wrap{
+  max-width:var(--forum-width);
+}
+body > *,
+.page,
+.page-wrap{
+  margin-left:auto;
+  margin-right:auto;
+}
+/* Navigation */
+.nav{
+  overflow:visible!important;
+}
+.nav-actions{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+/* Le panneau n'occupe plus de place dans le flux */
+.profile-switch-card{
+  width:235px!important;
+  position:relative;
+  flex:0 0 235px;
+}
+.profile-switch-card:hover{
+  width:235px!important;
+}
+/* Le contenu Switcheroo est affich en overlay */
+.profile-stats,
+.switcheroo-title,
+.switcheroo-list,
+.switcheroo-add,
+.profile-links{
+  position:absolute;
+  left:0;
+  top:58px;
+  width:285px;
+  background:#fff;
+  border-left:1px solid var(--line);
+  border-right:1px solid var(--line);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(8px);
+  transition:.18s;
+  z-index:500;
+}
+.profile-links{
+  border-bottom:1px solid var(--line);
+  border-radius:0 0 16px 16px;
+  box-shadow:0 18px 35px rgba(0,0,0,.14);
+}
+.profile-switch-card:hover .profile-stats,
+.profile-switch-card:hover .switcheroo-title,
+.profile-switch-card:hover .switcheroo-list,
+.profile-switch-card:hover .switcheroo-add,
+.profile-switch-card:hover .profile-links{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+/* Positionnement des sections */
+.profile-stats{padding:10px;top:58px}
+.switcheroo-title{padding:0 10px;top:122px}
+.switcheroo-list{padding:0 10px;top:150px}
+.switcheroo-add{padding:10px;top:360px}
+.profile-links{padding:10px;top:418px}
+/* Le reste de la barre reste fixe */
+.menu{
+ flex:1;
+}
+/* === V10 : largeur relle, Switcheroo propre et thme  icnes === */
+/* La maquette entire mesure rellement 1200 px maximum,
+   avec une marge de scurit sur les petits crans. */
+html, body{
+  width:100%;
+  overflow-x:hidden;
+}
+body{
+  padding:0 20px;
+}
+.page{
+  width:100%!important;
+  max-width:1200px!important;
+  margin:0 auto!important;
+}
+.nav,
+.banner,
+.pa,
+.category,
+.qeel,
+.footer{
+  width:100%;
+  max-width:100%;
+}
+/* La barre reste sur une seule ligne et aucun lment ne la pousse. */
+.nav{
+  grid-template-columns:190px minmax(0,1fr) auto!important;
+  width:100%;
+}
+.menu{
+  min-width:0;
+  gap:16px!important;
+  white-space:nowrap;
+}
+.nav-actions{
+  flex:0 0 auto;
+}
+/* Toggle clair/sombre compact avec soleil et lune. */
+.icon-mode{
+  min-width:92px!important;
+  padding:0 10px!important;
+  gap:7px!important;
+  justify-content:center;
+}
+.sun-icon,
+.moon-icon{
+  font-size:16px;
+  line-height:1;
+  color:var(--purple);
+}
+.moon-icon{
+  font-size:18px;
+}
+.icon-mode .switch{
+  width:32px;
+  flex:0 0 32px;
+}
+/* Carte profil fixe dans la navigation. */
+.profile-switch-card{
+  width:220px!important;
+  flex:0 0 220px!important;
+  padding:5px!important;
+  z-index:600;
+}
+.profile-switch-card:hover{
+  width:220px!important;
+}
+.profile-main{
+  min-height:46px;
+}
+/* Un seul vritable panneau blanc pour tout Switcheroo. */
+.profile-dropdown{
+  display:block;
+  position:absolute;
+  top:60px;
+  right:0;
+  width:292px;
+  padding:10px;
+  background:rgba(255,255,255,.98);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:0 22px 50px rgba(45,29,54,.22);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(8px);
+  transition:opacity .18s ease, transform .18s ease, visibility .18s ease;
+  z-index:700;
+  overflow:hidden;
+}
+.profile-switch-card:hover .profile-dropdown{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+}
+/* Annule les anciens positionnements absolus section par section. */
+.profile-dropdown .profile-stats,
+.profile-dropdown .switcheroo-title,
+.profile-dropdown .switcheroo-list,
+.profile-dropdown .switcheroo-add,
+.profile-dropdown .profile-links{
+  display:flex!important;
+  position:static!important;
+  inset:auto!important;
+  width:auto!important;
+  background:transparent!important;
+  border:0!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+/* Mise en page interne nette et continue. */
+.profile-dropdown .profile-stats{
+  gap:8px;
+  margin:0 0 11px!important;
+  padding:0!important;
+}
+.profile-dropdown .profile-stats span{
+  min-height:48px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.profile-dropdown .switcheroo-title{
+  margin:0 0 7px!important;
+  padding:0 3px!important;
+}
+.profile-dropdown .switcheroo-list{
+  flex-direction:column;
+  gap:5px;
+  margin:0!important;
+  padding:0!important;
+}
+.profile-dropdown .switcheroo-character{
+  width:100%;
+}
+.profile-dropdown .switcheroo-add{
+  margin:9px 0!important;
+  padding:10px!important;
+  width:100%!important;
+  border:1px dashed #cbbbd3!important;
+  background:#fbf8fc!important;
+}
+.profile-dropdown .profile-links{
+  margin:0!important;
+  padding:9px 0 1px!important;
+  border-top:1px solid var(--line)!important;
+  gap:4px;
+}
+/* Supprime totalement l'ancien faux panneau fragment. */
+.profile-stats,
+.switcheroo-title,
+.switcheroo-list,
+.switcheroo-add,
+.profile-links{
+  box-shadow:none!important;
+}
+/* Adaptation : garde 1200 px max sans coller aux bords. */
+@media(max-width:1240px){
+  body{padding:0 18px}
+  .nav{grid-template-columns:165px minmax(0,1fr) auto!important}
+  .menu{gap:11px!important;font-size:9px}
+  .profile-switch-card{width:200px!important;flex-basis:200px!important}
+  .profile-switch-card:hover{width:200px!important}
+}
+@media(max-width:1050px){
+  .nav{
+    grid-template-columns:1fr auto!important;
+    height:auto;
+    row-gap:8px;
+    padding-top:10px;
+    padding-bottom:10px;
+  }
+  .menu{
+    grid-column:1/3;
+    grid-row:2;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .nav-actions{
+    grid-column:2;
+    grid-row:1;
+  }
+}
+/* === V11 : top-sites sous forme d'icnes === */
+.topsites-icons-card{
+  min-height:170px;
+}
+.topsites-icons{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:24px;
+  margin-top:18px;
+}
+.topsite-icon-link{
+  width:92px;
+  height:92px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:linear-gradient(145deg,#fbf8fc,#eee4f2);
+  border:1px solid var(--line);
+  box-shadow:0 10px 24px rgba(73,48,87,.10);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.topsite-icon-link:hover{
+  transform:translateY(-5px) scale(1.04);
+  box-shadow:0 16px 30px rgba(73,48,87,.17);
+  border-color:#bda7c8;
+}
+.topsite-icon-link img{
+  width:70px;
+  height:70px;
+  object-fit:contain;
+  display:block;
+}
+@media(max-width:700px){
+  .topsites-icons{
+    gap:14px;
+  }
+  .topsite-icon-link{
+    width:76px;
+    height:76px;
+  }
+  .topsite-icon-link img{
+    width:58px;
+    height:58px;
+  }
+}
+/* === V12 : largeur du forum fixe  1200 px === */
+html{
+  width:100%;
+}
+body{
+  width:100%;
+  margin:0;
+  padding:0 20px!important;
+}
+/* Le conteneur global du forum fait exactement 1200 px sur grand cran. */
+body > .page{
+  width:1200px!important;
+  max-width:calc(100vw - 40px)!important;
+  min-width:0!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+/* Tous les grands blocs restent contenus dans ces 1200 px. */
+body > .page > .nav,
+body > .page > .banner,
+body > .page > .pa,
+body > .page > .category,
+body > .page > .qeel,
+body > .page > .footer{
+  width:100%!important;
+  max-width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+/* vite qu'une grille ou une image agrandisse le forum. */
+body > .page *{
+  min-width:0;
+}
+body > .page img{
+  max-width:100%;
+}
+/* === V14 : navigation et index strictement aligns sur 1200 px === */
+html, body{
+  width:100%;
+}
+body{
+  margin:0;
+  padding:0 24px!important;
+}
+/* Conteneur principal commun */
+.page{
+  width:1200px!important;
+  max-width:calc(100vw - 48px)!important;
+  margin:0 auto!important;
+  padding-bottom:40px;
+}
+/* La barre et tout l'index utilisent exactement la mme largeur */
+.nav,
+.index-content{
+  width:100%!important;
+  max-width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+/* Tous les blocs internes suivent la largeur de l'index */
+.index-content > .banner,
+.index-content > .pa,
+.index-content > .category,
+.index-content > .qeel,
+.index-content > .footer,
+.index-content > .credit{
+  width:100%!important;
+  max-width:100%!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+/* On conserve uniquement les espacements verticaux */
+.index-content > .pa{
+  margin-top:20px!important;
+  margin-bottom:55px!important;
+}
+.index-content > .category{
+  margin-top:0!important;
+}
+.index-content > .qeel,
+.index-content > .footer{
+  margin-top:28px!important;
+}
+/* Scurit contre les dbordements */
+.page *,
+.index-content *{
+  min-width:0;
+}
+.index-content img{
+  max-width:100%;
+}
+/* === V15 : structure propre avec un unique conteneur de 1200 px === */
+html,
+body{
+  width:100%;
+  margin:0;
+  padding:0!important;
+  overflow-x:hidden;
+}
+body{
+  background:var(--bg);
+}
+/* Unique largeur de rfrence pour tout le forum */
+.forum-wrapper{
+  width:1200px;
+  max-width:calc(100vw - 48px);
+  margin:0 auto;
+  padding:14px 0 40px;
+  box-sizing:border-box;
+}
+/* Tous les grands blocs hritent exactement de cette largeur */
+.forum-wrapper > .nav,
+.forum-wrapper > .banner,
+.forum-wrapper > .pa,
+.forum-wrapper > .category,
+.forum-wrapper > .qeel,
+.forum-wrapper > .footer,
+.forum-wrapper > .credit{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  box-sizing:border-box;
+}
+/* Espacement vertical uniquement */
+.forum-wrapper > .nav{
+  margin-bottom:56px!important;
+}
+.forum-wrapper > .banner{
+  margin-top:0!important;
+  margin-bottom:20px!important;
+}
+.forum-wrapper > .pa{
+  margin-top:0!important;
+  margin-bottom:55px!important;
+}
+.forum-wrapper > .category{
+  margin-top:0!important;
+  margin-bottom:34px!important;
+}
+.forum-wrapper > .qeel{
+  margin-top:0!important;
+  margin-bottom:28px!important;
+}
+.forum-wrapper > .footer{
+  margin-top:0!important;
+}
+/* Suppression de tout comportement qui pourrait tirer un bloc */
+.forum-wrapper *,
+.forum-wrapper *::before,
+.forum-wrapper *::after{
+  box-sizing:border-box;
+  min-width:0;
+}
+.forum-wrapper img{
+  max-width:100%;
+}
+/* Navigation et bannire parfaitement alignes */
+.forum-wrapper > .nav,
+.forum-wrapper > .banner{
+  border-radius:20px;
+}
+/* Responsive : le forum garde ses proportions sans toucher les bords */
+@media(max-width:1248px){
+  .forum-wrapper{
+    width:calc(100vw - 32px);
+    max-width:none;
+  }
+}
+/* === V16 : correction structurelle relle === */
+.forum-wrapper{
+  width:1200px!important;
+  max-width:calc(100vw - 48px)!important;
+  margin-inline:auto!important;
+}
+.forum-wrapper > nav,
+.forum-wrapper > header,
+.forum-wrapper > section,
+.forum-wrapper > footer,
+.forum-wrapper > .credit{
+  width:100%!important;
+  max-width:100%!important;
+  margin-inline:0!important;
+}
+/* === V17 : nouvelles dcorations de catgories fournies === */
+.cat-deco{
+  object-fit:contain!important;
+  filter:none!important;
+  opacity:1!important;
+}
+.cathead-admin .cat-deco{
+  width:235px!important;
+  max-height:105px!important;
+}
+.cathead-presentations .cat-deco{
+  width:245px!important;
+  max-height:100px!important;
+}
+.cathead-roleplay .cat-deco{
+  width:230px!important;
+  max-height:105px!important;
+}
+.cathead-hrp .cat-deco{
+  width:245px!important;
+  max-height:110px!important;
+}
+/* === V19 : titres de catgories sur une seule ligne === */
+.cathead h2{
+  white-space:nowrap!important;
+  line-height:1!important;
+  margin:0!important;
+}
+.cat-title-wrap,
+.cat-title-wrap-right{
+  flex-wrap:nowrap!important;
+}
+@media(max-width:900px){
+  .cathead h2{
+    font-size:clamp(20px, 3.4vw, 34px)!important;
+  }
+}
+/* === V20 : suppression des images dcoratives inutiles sous les catgories === */
+.cathead{
+  margin-bottom:22px!important;
+}
+.presentation,
+.uniform-grid{
+  margin-top:0!important;
+}
+/* === V21 : correction des icnes recherche et notifications === */
+.search-btn,
+.notification-btn{
+  width:40px!important;
+  min-width:40px!important;
+  height:40px!important;
+  flex:0 0 40px!important;
+  padding:0!important;
+  display:grid!important;
+  place-items:center!important;
+  border-radius:12px!important;
+  line-height:1!important;
+  font-size:16px!important;
+  overflow:visible!important;
+}
+.search-btn{
+  font-size:18px!important;
+}
+.notification-btn{
+  font-size:17px!important;
+}
+.notification-btn .badge{
+  top:-7px!important;
+  right:-7px!important;
+  min-width:18px!important;
+  height:18px!important;
+  padding:0 5px!important;
+  line-height:18px!important;
+  border-radius:999px!important;
+  font-size:9px!important;
+  z-index:3!important;
+}
+.nav-actions{
+  gap:10px!important;
+}
