@@ -1,0 +1,365 @@
+/* AURORA | Module 11 — accueil-pa-v22-v27
+   Source : lignes 1125–1523. Respecter l’ordre numérique. */
+/* === V22 : mto illustre et priode RP === */
+.weather-card-v22{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:205px;
+}
+.weather-card-v22 h3{
+  margin-bottom:2px;
+}
+.weather-main{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  flex:1;
+}
+.weather-card-v22 .weather-icon{
+  width:108px;
+  height:108px;
+  object-fit:contain;
+  display:block;
+}
+.weather-card-v22 strong{
+  font:58px/1 Georgia, serif;
+  color:var(--ink);
+}
+.weather-rp-period{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+.weather-rp-period span{
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:.15em;
+  color:var(--muted);
+}
+.weather-rp-period b{
+  font:15px Georgia, serif;
+  color:var(--purple);
+  white-space:nowrap;
+}
+@media(max-width:700px){
+  .weather-card-v22 .weather-icon{
+    width:86px;
+    height:86px;
+  }
+  .weather-card-v22 strong{
+    font-size:48px;
+  }
+}
+/* === V23 : top-sites  la place du staff, staff agrandi  la place de la galerie === */
+/* Le bloc top-sites occupe maintenant la petite case  ct de la mto. */
+.pa.pa-complete{
+  grid-template-areas:
+    "intro intro event event"
+    "weather topsites event event"
+    "posts posts pred pred"
+    "stafflarge stafflarge stafflarge stafflarge"!important;
+}
+.weather{grid-area:weather!important}
+.topsites-icons-card{
+  grid-area:topsites!important;
+  min-height:205px!important;
+}
+.staff-card-large{
+  grid-area:stafflarge!important;
+}
+/* Top-sites compacts dans la case anciennement rserve au staff. */
+.topsites-icons-card .topsites-head{
+  align-items:flex-start;
+}
+.topsites-icons-card .topsites-head span{
+  max-width:110px;
+  text-align:right;
+}
+.topsites-icons-card .topsites-icons{
+  gap:14px;
+  margin-top:24px;
+}
+.topsites-icons-card .topsite-icon-link{
+  width:72px;
+  height:72px;
+}
+.topsites-icons-card .topsite-icon-link img{
+  width:54px;
+  height:54px;
+}
+/* Grand bloc staff  la place de Dcouvrir la capitale / groupes / scnarios. */
+.staff-card-large{
+  padding:18px!important;
+}
+.staff-large-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  margin-bottom:14px;
+}
+.staff-large-head h3{
+  margin:0 0 4px;
+}
+.staff-large-head span{
+  font-size:9px;
+  color:var(--muted);
+}
+.staff-large-head small{
+  font-size:8px;
+  color:var(--purple);
+}
+.staff-large-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.staff-large-person{
+  position:relative;
+  min-height:230px;
+  overflow:hidden;
+  border-radius:17px;
+  background:#eee6f2;
+}
+.staff-large-photo{
+  position:absolute;
+  inset:0;
+  background:center/cover no-repeat;
+  transition:transform .25s ease;
+}
+.staff-large-photo.sl1{background-image:var(--fa-img-temp)}
+.staff-large-photo.sl2{background-image:var(--fa-img-temp)}
+.staff-large-photo.sl3{background-image:var(--fa-img-temp)}
+.staff-large-person:hover .staff-large-photo{
+  transform:scale(1.035);
+}
+.staff-large-person::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(transparent 48%,rgba(31,22,40,.88));
+}
+.staff-large-overlay{
+  position:absolute;
+  z-index:2;
+  left:16px;
+  right:16px;
+  bottom:14px;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+}
+.staff-large-overlay b{
+  font:20px Georgia,serif;
+}
+.staff-large-overlay span{
+  margin-top:3px;
+  font-size:9px;
+  opacity:.82;
+}
+@media(max-width:1000px){
+  .pa.pa-complete{
+    grid-template-areas:
+      "intro intro"
+      "event event"
+      "weather topsites"
+      "posts posts"
+      "pred pred"
+      "stafflarge stafflarge"!important;
+  }
+}
+@media(max-width:700px){
+  .staff-large-grid{
+    grid-template-columns:1fr;
+  }
+  .staff-large-person{
+    min-height:190px;
+  }
+}
+/* === V24 : staff rduit de moiti + image dans l'autre moiti === */
+.pa.pa-complete{
+  grid-template-areas:
+    "intro intro event event"
+    "weather topsites event event"
+    "posts posts pred pred"
+    "staffrow staffrow staffrow staffrow"!important;
+}
+.staff-visual-row{
+  grid-area:staffrow;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  width:100%;
+}
+.staff-card-large{
+  grid-area:auto!important;
+  min-width:0;
+}
+.staff-large-grid{
+  gap:10px!important;
+}
+.staff-large-person{
+  min-height:175px!important;
+}
+.staff-large-overlay{
+  left:11px!important;
+  right:11px!important;
+  bottom:10px!important;
+}
+.staff-large-overlay b{
+  font-size:16px!important;
+}
+.staff-side-visual{
+  padding:0!important;
+  overflow:hidden;
+  min-height:245px;
+}
+.staff-side-image{
+  min-height:100%;
+  height:100%;
+  border-radius:17px;
+  position:relative;
+  overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(60,39,73,.08),rgba(41,27,50,.72)),
+    var(--fa-img-temp) center/cover no-repeat;
+}
+.staff-side-copy{
+  position:absolute;
+  left:22px;
+  right:22px;
+  bottom:20px;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+}
+.staff-side-copy span{
+  font-size:8px;
+  text-transform:uppercase;
+  letter-spacing:.18em;
+  opacity:.8;
+}
+.staff-side-copy strong{
+  margin-top:6px;
+  font:24px/1.1 Georgia,serif;
+}
+.staff-side-copy small{
+  margin-top:8px;
+  max-width:310px;
+  font-size:9px;
+  line-height:1.5;
+  opacity:.82;
+}
+@media(max-width:900px){
+  .staff-visual-row{
+    grid-template-columns:1fr;
+  }
+  .staff-side-visual{
+    min-height:220px;
+  }
+}
+/* === V25 : image personnage dans la moiti droite du staff === */
+.staff-side-image{
+  background:
+    linear-gradient(180deg,rgba(246,240,249,.15),rgba(74,48,88,.18)),
+    var(--fa-img-temp) center bottom / contain no-repeat!important;
+  background-color:#f7f2f9!important;
+}
+.staff-side-copy{
+  color:var(--ink)!important;
+  background:rgba(255,255,255,.82);
+  backdrop-filter:blur(6px);
+  border:1px solid rgba(114,84,132,.14);
+  border-radius:12px;
+  padding:12px 14px;
+  left:16px!important;
+  right:16px!important;
+  bottom:14px!important;
+}
+.staff-side-copy span,
+.staff-side-copy small{
+  color:var(--muted)!important;
+}
+/* === V26 : image seule, centre dans la moiti droite de la PA === */
+.staff-side-visual{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#f7f2f9!important;
+}
+.staff-side-image{
+  width:100%!important;
+  height:100%!important;
+  min-height:245px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:
+    var(--fa-img-temp) center center / contain no-repeat!important;
+  background-color:transparent!important;
+  border-radius:17px!important;
+}
+.staff-side-copy{
+  display:none!important;
+}
+/* === V27 : personnage sans encadr, coll en bas  droite de la PA === */
+.staff-visual-row{
+  position:relative;
+  overflow:visible!important;
+  min-height:245px;
+}
+.staff-card-large{
+  position:relative;
+  z-index:2;
+}
+/* Le bloc image ne ressemble plus  une carte */
+.staff-side-visual{
+  position:relative!important;
+  padding:0!important;
+  margin:0!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+  min-height:245px!important;
+  border-radius:0!important;
+}
+/* L'image est ancre dans l'angle infrieur droit */
+.staff-side-image{
+  position:absolute!important;
+  right:-8px!important;
+  bottom:-18px!important;
+  width:100%!important;
+  height:310px!important;
+  min-height:0!important;
+  background-position:right bottom!important;
+  background-size:contain!important;
+  background-repeat:no-repeat!important;
+  background-color:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  pointer-events:none;
+}
+/* Supprime tout contour ventuel hrit des cartes PA */
+.staff-side-visual::before,
+.staff-side-visual::after,
+.staff-side-image::before,
+.staff-side-image::after{
+  display:none!important;
+}
+@media(max-width:900px){
+  .staff-side-image{
+    position:relative!important;
+    right:auto!important;
+    bottom:auto!important;
+    height:260px!important;
+    margin-top:-10px;
+  }
+}
