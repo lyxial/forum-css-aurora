@@ -1,0 +1,252 @@
+/* AURORA | Module 21 — categories-derniers-messages-v69
+   Source : lignes 6150–6395. Respecter l’ordre numérique. */
+/* =========================================================
+   AURORA V69  TOILE EN ORBITE AUTOUR DU DERNIER POSTEUR
+   ========================================================= */
+
+/* L'avatar devient le point d'ancrage de l'orbite */
+
+.lastpost-avatar{
+  position:relative!important;
+  overflow:visible!important;
+  isolation:isolate!important;
+}
+
+/* Cercle d'orbite trs discret */
+
+.lastpost-avatar::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:1!important;
+  left:50%!important;
+  top:50%!important;
+  width:calc(100% + 14px)!important;
+  height:calc(100% + 14px)!important;
+  border:1px solid rgba(215,181,121,.16)!important;
+  border-radius:50%!important;
+  transform:translate(-50%,-50%)!important;
+  pointer-events:none!important;
+}
+
+/* Petite toile qui tourne autour de l'avatar */
+
+.lastpost-avatar::after{
+  content: "*  .  *  .  *" !important;
+  position:absolute!important;
+  z-index:4!important;
+  left:50%!important;
+  top:50%!important;
+  width:14px!important;
+  height:14px!important;
+  margin:-7px 0 0 -7px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  color:#d9b46b!important;
+  font-size:11px!important;
+  line-height:1!important;
+  text-shadow:
+    0 0 5px rgba(217,180,107,.85),
+    0 0 10px rgba(141,106,163,.32)!important;
+  transform-origin:7px 7px!important;
+  animation:auroraLastPosterOrbit 6.8s linear infinite!important;
+  pointer-events:none!important;
+}
+
+@keyframes auroraLastPosterOrbit{
+  from{
+    transform:rotate(0deg) translateX(calc(50% + 12px)) rotate(0deg);
+  }
+  to{
+    transform:rotate(360deg) translateX(calc(50% + 12px)) rotate(-360deg);
+  }
+}
+
+/* L'toile acclre trs lgrement au survol */
+
+.lastpost-avatar:hover::after{
+  animation-duration:4.8s!important;
+}
+
+/* Mobile : orbite un peu plus resserre */
+
+@media(max-width:700px){
+  .lastpost-avatar::before{
+    width:calc(100% + 10px)!important;
+    height:calc(100% + 10px)!important;
+  }
+
+  @keyframes auroraLastPosterOrbit{
+    from{
+      transform:rotate(0deg) translateX(calc(50% + 9px)) rotate(0deg);
+    }
+    to{
+      transform:rotate(360deg) translateX(calc(50% + 9px)) rotate(-360deg);
+    }
+  }
+}
+
+/* =========================================================
+   AURORA V69B  TOILE SUR LA VRAIE CLASSE DES DERNIERS POSTS
+   La maquette utilise .last-avatar, pas .lastpost-avatar.
+   ========================================================= */
+
+.last-avatar{
+  position:relative!important;
+  overflow:visible!important;
+  isolation:isolate!important;
+}
+
+/* Dsactive l'essai prcdent sur une classe inexistante */
+
+.lastpost-avatar::before,
+.lastpost-avatar::after{
+  content:none!important;
+  display:none!important;
+}
+
+/* Petite orbite fine autour de l'avatar */
+
+.last-avatar::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:1!important;
+  left:50%!important;
+  top:50%!important;
+  width:calc(100% + 14px)!important;
+  height:calc(100% + 14px)!important;
+  border:1px solid rgba(215,181,121,.2)!important;
+  border-radius:50%!important;
+  transform:translate(-50%,-50%)!important;
+  pointer-events:none!important;
+}
+
+/* toile en rotation */
+
+.last-avatar::after{
+  content: "*  .  *  .  *" !important;
+  position:absolute!important;
+  z-index:5!important;
+  left:50%!important;
+  top:50%!important;
+  width:12px!important;
+  height:12px!important;
+  margin:-6px 0 0 -6px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  color:#ddb866!important;
+  font-size:10px!important;
+  line-height:1!important;
+  text-shadow:
+    0 0 5px rgba(221,184,102,.95),
+    0 0 10px rgba(141,106,163,.4)!important;
+  animation:auroraRealLastPosterOrbit 5.8s linear infinite!important;
+  pointer-events:none!important;
+}
+
+@keyframes auroraRealLastPosterOrbit{
+  from{
+    transform:rotate(0deg) translateX(25px) rotate(0deg);
+  }
+  to{
+    transform:rotate(360deg) translateX(25px) rotate(-360deg);
+  }
+}
+
+.last-avatar:hover::after{
+  animation-duration:3.8s!important;
+}
+
+/* =========================================================
+   AURORA V69C  HEURE DES DERNIERS MESSAGES
+   ========================================================= */
+
+.last-rich small,
+.ulast-rich small{
+  display:block!important;
+  margin-top:4px!important;
+  color:#9a8ca1!important;
+  font-size:7px!important;
+  line-height:1.2!important;
+  white-space:nowrap!important;
+}
+
+.last-rich:hover small,
+.ulast-rich:hover small{
+  color:#765789!important;
+}
+
+/* =========================================================
+   AURORA V69E  LIEN DIRECT VERS LE DERNIER MESSAGE
+   ========================================================= */
+
+.last-rich>div:last-child,
+.ulast-rich>div:last-child{
+  position:relative!important;
+}
+
+.last-message-jump{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:14px!important;
+  height:14px!important;
+  margin-left:5px!important;
+  vertical-align:middle!important;
+  color:#cfae69!important;
+  font-size:10px!important;
+  line-height:1!important;
+  text-decoration:none!important;
+  cursor:pointer!important;
+  filter:drop-shadow(0 0 4px rgba(207,174,105,.45))!important;
+  transition:
+    transform .22s ease,
+    color .22s ease,
+    filter .22s ease!important;
+}
+
+.last-message-jump:hover{
+  color:#8d6aa3!important;
+  transform:scale(1.28) rotate(20deg)!important;
+  filter:
+    drop-shadow(0 0 5px rgba(141,106,163,.7))
+    drop-shadow(0 0 8px rgba(207,174,105,.45))!important;
+}
+
+.last-message-jump:active{
+  transform:scale(.95) rotate(0deg)!important;
+}
+
+/* Petit repre visuel lorsque la cible est atteinte */
+
+.last-rich:target,
+.ulast-rich:target{
+  animation:auroraLastMessageTarget 1.5s ease!important;
+}
+
+@keyframes auroraLastMessageTarget{
+  0%,100%{
+    box-shadow:none;
+  }
+  35%{
+    box-shadow:
+      0 0 0 1px rgba(207,174,105,.28),
+      0 0 14px rgba(141,106,163,.18);
+  }
+}
+
+/* v69F - toile inline dans le titre */
+
+.last-rich b,
+.ulast-rich b{
+  display:flex!important;
+  align-items:center!important;
+  gap:5px!important;
+}
+
+.last-message-jump{
+  display:inline-flex!important;
+  margin-left:0!important;
+  flex:0 0 auto!important;
+}
