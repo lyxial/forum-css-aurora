@@ -1,0 +1,985 @@
+/* AURORA | Module 18 — footer-immersif-v64-v65
+   Source : lignes 3905–4885. Respecter l’ordre numérique. */
+/* =========================================================
+   AURORA V64  FOOTER IMMERSIF CIEL NOCTURNE
+   ========================================================= */
+
+.aurora-footer-immersive{
+  position:relative;
+  margin-top:135px;
+  padding:112px 32px 34px;
+  overflow:hidden;
+  border-top:1px solid rgba(218,184,119,.36);
+  border-radius:42px 42px 0 0;
+  background:
+    radial-gradient(circle at 20% 28%,rgba(255,244,211,.08) 0 1px,transparent 2px),
+    radial-gradient(circle at 34% 16%,rgba(255,255,255,.07) 0 1px,transparent 2px),
+    radial-gradient(circle at 63% 22%,rgba(255,255,255,.08) 0 1px,transparent 2px),
+    radial-gradient(circle at 81% 34%,rgba(255,226,173,.07) 0 1px,transparent 2px),
+    linear-gradient(180deg,#3b2f47 0%,#291f32 52%,#201823 100%);
+  box-shadow:
+    0 -22px 55px rgba(63,42,76,.12),
+    inset 0 1px 0 rgba(255,255,255,.035);
+  isolation:isolate;
+}
+
+.aurora-footer-immersive::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background:
+    radial-gradient(ellipse at 50% -12%,rgba(198,145,255,.17),transparent 52%),
+    linear-gradient(115deg,transparent 10%,rgba(255,255,255,.018) 45%,transparent 78%);
+  pointer-events:none;
+}
+
+.footer-sky-glow{
+  position:absolute;
+  z-index:0;
+  left:50%;
+  top:-35px;
+  width:570px;
+  height:230px;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:radial-gradient(ellipse at center,
+    rgba(231,201,144,.14) 0%,
+    rgba(177,120,230,.09) 34%,
+    transparent 72%);
+  filter:blur(3px);
+  pointer-events:none;
+}
+
+.footer-moon-wrap{
+  position:absolute;
+  z-index:3;
+  left:50%;
+  top:-76px;
+  width:190px;
+  height:190px;
+  transform:translateX(-50%);
+  pointer-events:none;
+}
+
+.footer-moon-disc{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:148px;
+  height:148px;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 35% 28%,rgba(255,255,255,.62),transparent 10%),
+    radial-gradient(circle at 62% 66%,rgba(151,119,87,.16),transparent 13%),
+    linear-gradient(145deg,#f7e9bd,#d5b36f);
+  border:1px solid rgba(255,241,205,.72);
+  box-shadow:
+    0 0 0 9px rgba(221,185,119,.055),
+    0 0 36px rgba(226,190,121,.34),
+    0 18px 35px rgba(21,14,26,.28);
+}
+
+.footer-moon-cut{
+  position:absolute;
+  right:-10px;
+  top:-7px;
+  width:135px;
+  height:135px;
+  border-radius:50%;
+  background:#382c43;
+  box-shadow:inset 8px -8px 20px rgba(255,255,255,.018);
+}
+
+.footer-moon-star{
+  position:absolute;
+  color:#e8c98e;
+  text-shadow:0 0 12px rgba(232,201,142,.48);
+}
+
+.footer-star-one{
+  left:10px;
+  top:35px;
+  font-size:18px;
+}
+
+.footer-star-two{
+  right:8px;
+  top:78px;
+  font-size:14px;
+}
+
+.footer-star-three{
+  right:30px;
+  top:18px;
+  font-size:11px;
+}
+
+.footer-cloud{
+  position:absolute;
+  z-index:1;
+  top:22px;
+  width:285px;
+  height:82px;
+  opacity:.33;
+  filter:blur(.3px);
+  pointer-events:none;
+}
+
+.footer-cloud::before,
+.footer-cloud::after{
+  content:"";
+  position:absolute;
+  border:1px solid rgba(237,220,245,.24);
+  border-left-color:transparent;
+  border-right-color:transparent;
+  border-radius:50%;
+}
+
+.footer-cloud::before{
+  inset:10px 8px 16px;
+}
+
+.footer-cloud::after{
+  inset:25px 45px 0;
+  opacity:.72;
+}
+
+.footer-cloud-left{
+  left:4%;
+  transform:rotate(-3deg);
+}
+
+.footer-cloud-right{
+  right:4%;
+  transform:scaleX(-1) rotate(-3deg);
+}
+
+.footer-gold-line{
+  position:relative;
+  z-index:3;
+  max-width:720px;
+  margin:0 auto 30px;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:15px;
+  color:#d7b579;
+}
+
+.footer-gold-line span{
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(215,181,121,.72));
+}
+
+.footer-gold-line span:last-child{
+  background:linear-gradient(90deg,rgba(215,181,121,.72),transparent);
+}
+
+.footer-gold-line i{
+  font-style:normal;
+  font-size:13px;
+  text-shadow:0 0 12px rgba(215,181,121,.42);
+}
+
+.aurora-footer-content{
+  position:relative;
+  z-index:3;
+  max-width:980px;
+  margin:0 auto;
+  text-align:center;
+  color:#f0eaf3;
+}
+
+.footer-brand{
+  font-family:"Tarot",serif;
+  font-size:62px;
+  line-height:1;
+  color:#f6f0f8;
+  text-shadow:
+    0 8px 24px rgba(0,0,0,.2),
+    0 0 20px rgba(220,186,125,.08);
+}
+
+.footer-tagline{
+  margin:12px auto 30px;
+  max-width:560px;
+  font-size:13px;
+  letter-spacing:.08em;
+  color:rgba(240,234,243,.72);
+}
+
+.footer-navigation{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px 12px;
+  margin-bottom:38px;
+}
+
+.footer-navigation a{
+  position:relative;
+  padding:9px 15px;
+  color:rgba(246,240,248,.83);
+  font-size:11px;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  text-decoration:none;
+  transition:.25s ease;
+}
+
+.footer-navigation a::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  right:50%;
+  bottom:3px;
+  height:1px;
+  background:#d7b579;
+  transition:.25s ease;
+}
+
+.footer-navigation a:hover{
+  color:#fff;
+  transform:translateY(-2px);
+}
+
+.footer-navigation a:hover::after{
+  left:15px;
+  right:15px;
+}
+
+.footer-bottom{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding-top:22px;
+  border-top:1px solid rgba(255,255,255,.075);
+  color:rgba(240,234,243,.5);
+  font-size:10px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+
+.footer-separator{
+  color:#c9a76d;
+  font-size:8px;
+}
+
+@media(max-width:760px){
+  .aurora-footer-immersive{
+    margin-top:110px;
+    padding:100px 22px 28px;
+    border-radius:30px 30px 0 0;
+  }
+
+  .footer-moon-wrap{
+    top:-64px;
+    transform:translateX(-50%) scale(.86);
+  }
+
+  .footer-cloud{
+    width:200px;
+    opacity:.22;
+  }
+
+  .footer-brand{
+    font-size:50px;
+  }
+}
+
+@media(max-width:520px){
+  .aurora-footer-immersive{
+    padding-left:16px;
+    padding-right:16px;
+  }
+
+  .footer-cloud{
+    display:none;
+  }
+
+  .footer-gold-line{
+    gap:9px;
+  }
+
+  .footer-navigation{
+    gap:4px;
+  }
+
+  .footer-navigation a{
+    padding:8px 10px;
+    font-size:10px;
+  }
+
+  .footer-bottom{
+    flex-direction:column;
+    gap:7px;
+  }
+
+  .footer-separator{
+    display:none;
+  }
+}
+
+/* V64A correction lune coupe */
+
+.aurora-footer-immersive{
+  overflow:visible!important;
+}
+
+.aurora-footer-content,
+.footer-gold-line,
+.footer-cloud,
+.footer-sky-glow{
+  position:relative;
+  z-index:2;
+}
+
+.footer-moon-wrap{
+  z-index:5!important;
+}
+
+/* V64B rapproche la lune de la ligne */
+
+.footer-moon-wrap{
+    top:-42px!important;
+}
+
+.footer-gold-line{
+    margin:-6px auto 30px!important;
+}
+
+.footer-sky-glow{
+    top:-12px!important;
+}
+
+/* V64C  rapprochement visible entre la lune et le trait */
+
+.aurora-footer-immersive{
+  padding-top:72px!important;
+}
+
+.footer-gold-line{
+  margin:0 auto 30px!important;
+  transform:translateY(-2px)!important;
+}
+
+@media(max-width:760px){
+  .aurora-footer-immersive{
+    padding-top:66px!important;
+  }
+
+  .footer-moon-wrap{
+    top:-55px!important;
+  }
+}
+
+/* V64D  ligne rellement fixe juste sous la lune */
+
+.aurora-footer-immersive{
+  padding-top:165px!important;
+}
+
+.footer-moon-wrap{
+  top:-58px!important;
+}
+
+/* La ligne sort du flux et reoit une position prcise */
+
+.footer-gold-line{
+  position:absolute!important;
+  z-index:4!important;
+  top:116px!important;
+  left:50%!important;
+  width:min(720px,calc(100% - 64px))!important;
+  margin:0!important;
+  transform:translateX(-50%)!important;
+}
+
+/* Le contenu commence aprs la ligne */
+
+.aurora-footer-content{
+  margin-top:0!important;
+}
+
+@media(max-width:760px){
+  .aurora-footer-immersive{
+    padding-top:150px!important;
+  }
+
+  .footer-moon-wrap{
+    top:-55px!important;
+  }
+
+  .footer-gold-line{
+    top:108px!important;
+    width:calc(100% - 40px)!important;
+  }
+}
+
+/* V64E  ligne descendue prcisment sous la lune */
+
+.footer-gold-line{
+  top:158px!important;
+}
+
+/* Sur mobile, conserver le mme cart visuel */
+
+@media(max-width:760px){
+  .footer-gold-line{
+    top:150px!important;
+  }
+}
+
+/* =========================================================
+   AURORA V64F  CORRECTION RELLE DE L'ESPACE DU FOOTER
+   La lueur et les nuages repassent en position absolue :
+   ils ne poussent plus le titre Aurora vers le bas.
+   ========================================================= */
+
+.footer-sky-glow{
+  position:absolute!important;
+  z-index:0!important;
+  left:50%!important;
+  top:-12px!important;
+  transform:translateX(-50%)!important;
+}
+
+.footer-cloud{
+  position:absolute!important;
+  z-index:1!important;
+}
+
+.footer-cloud-left{
+  left:4%!important;
+  top:22px!important;
+}
+
+.footer-cloud-right{
+  right:4%!important;
+  top:22px!important;
+}
+
+/* Lune et ligne regroupes dans la partie haute */
+
+.footer-moon-wrap{
+  position:absolute!important;
+  top:-58px!important;
+  z-index:5!important;
+}
+
+.footer-gold-line{
+  position:absolute!important;
+  top:158px!important;
+  left:50%!important;
+  z-index:4!important;
+  width:min(720px,calc(100% - 64px))!important;
+  margin:0!important;
+  transform:translateX(-50%)!important;
+}
+
+/* Le contenu commence directement sous la ligne */
+
+.aurora-footer-immersive{
+  padding-top:205px!important;
+}
+
+.aurora-footer-content{
+  position:relative!important;
+  z-index:3!important;
+  margin:0 auto!important;
+}
+
+@media(max-width:760px){
+  .aurora-footer-immersive{
+    padding-top:188px!important;
+  }
+
+  .footer-gold-line{
+    top:148px!important;
+    width:calc(100% - 40px)!important;
+  }
+}
+
+/* =========================================================
+   AURORA V65D  ANIMATION DES IMAGES PARTENAIRES DU FOOTER
+   Cible exacte : .footer .partners .partner
+   ========================================================= */
+
+.footer .partners{
+  overflow:visible!important;
+}
+
+.footer .partners .partner{
+  position:relative!important;
+  overflow:hidden!important;
+  cursor:pointer!important;
+  transform:translateY(0) scale(1)!important;
+  transform-origin:center!important;
+  transition:
+    transform .28s cubic-bezier(.2,.8,.25,1),
+    filter .28s ease,
+    box-shadow .28s ease!important;
+  will-change:transform,filter!important;
+}
+
+/* Reflet lumineux */
+
+.footer .partners .partner::after{
+  content:""!important;
+  position:absolute!important;
+  z-index:3!important;
+  top:-40%!important;
+  left:-95%!important;
+  width:42%!important;
+  height:190%!important;
+  border-radius:50%!important;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.18),
+    rgba(255,245,215,.88),
+    rgba(255,255,255,.2),
+    transparent
+  )!important;
+  transform:rotate(18deg)!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+
+/* Animation bien visible au survol */
+
+.footer .partners .partner:hover{
+  z-index:10!important;
+  transform:translateY(-6px) scale(1.10)!important;
+  filter:brightness(1.12) saturate(1.12)!important;
+  box-shadow:
+    0 10px 18px rgba(18,10,24,.34),
+    0 0 0 2px rgba(236,205,145,.62),
+    0 0 20px rgba(189,126,228,.55)!important;
+}
+
+.footer .partners .partner:hover::after{
+  opacity:1!important;
+  animation:footerPartnerShine .72s ease-out 1!important;
+}
+
+.footer .partners .partner:active{
+  transform:translateY(-2px) scale(1.04)!important;
+}
+
+@keyframes footerPartnerShine{
+  0%{
+    left:-95%;
+    opacity:0;
+  }
+  18%{
+    opacity:1;
+  }
+  72%{
+    opacity:.65;
+  }
+  100%{
+    left:150%;
+    opacity:0;
+  }
+}
+
+/* =========================================================
+   AURORA V65F  ANIMATION RELLE DES COUPS DE CUR
+   Cible exacte trouve dans le HTML : .footer .hearts .heart
+   ========================================================= */
+
+.footer .hearts{
+  overflow:visible!important;
+}
+
+.footer .hearts .heart{
+  position:relative!important;
+  overflow:hidden!important;
+  cursor:pointer!important;
+  transform:translateY(0) scale(1)!important;
+  transform-origin:center!important;
+  transition:
+    transform .28s cubic-bezier(.2,.8,.25,1),
+    filter .28s ease,
+    box-shadow .28s ease!important;
+  will-change:transform,filter!important;
+}
+
+.footer .hearts .heart::after{
+  content:""!important;
+  position:absolute!important;
+  z-index:3!important;
+  top:-55%!important;
+  left:-45%!important;
+  width:24%!important;
+  height:220%!important;
+  border-radius:50%!important;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.18),
+    rgba(255,245,215,.88),
+    rgba(255,255,255,.2),
+    transparent
+  )!important;
+  transform:rotate(18deg)!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+
+.footer .hearts .heart:hover{
+  z-index:10!important;
+  transform:translateY(-6px) scale(1.045)!important;
+  filter:brightness(1.12) saturate(1.12)!important;
+  box-shadow:
+    0 10px 18px rgba(18,10,24,.34),
+    0 0 0 2px rgba(236,205,145,.62),
+    0 0 20px rgba(189,126,228,.55)!important;
+}
+
+.footer .hearts .heart:hover::after{
+  opacity:1!important;
+  animation:footerHeartShine .72s ease-out 1!important;
+}
+
+.footer .hearts .heart:active{
+  transform:translateY(-2px) scale(1.02)!important;
+}
+
+@keyframes footerHeartShine{
+  0%{
+    left:-45%;
+    opacity:0;
+  }
+  18%{
+    opacity:1;
+  }
+  72%{
+    opacity:.65;
+  }
+  100%{
+    left:125%;
+    opacity:0;
+  }
+}
+
+/* =========================================================
+   AURORA V65G  COUPS DE CUR AGRANDIS
+   ========================================================= */
+
+.footer .hearts{
+  gap:12px!important;
+}
+
+.footer .hearts .heart{
+  width:280px!important;
+  height:56px!important;
+  min-height:56px!important;
+}
+
+/* Conserve une belle proportion sur les crans plus troits */
+
+@media(max-width:900px){
+  .footer .hearts .heart{
+    width:250px!important;
+    height:52px!important;
+    min-height:52px!important;
+  }
+}
+
+@media(max-width:700px){
+  .footer .hearts .heart{
+    width:100%!important;
+    max-width:320px!important;
+  }
+}
+
+/* =========================================================
+   AURORA V65H  COUPS DE CUR LGREMENT RTRCIS
+   ========================================================= */
+
+.footer .hearts .heart{
+  width:260px!important;
+  height:52px!important;
+  min-height:52px!important;
+}
+
+@media(max-width:900px){
+  .footer .hearts .heart{
+    width:235px!important;
+    height:50px!important;
+    min-height:50px!important;
+  }
+}
+
+/* =========================================================
+   AURORA V65I  MEILLEUR MEMBRE / MEILLEUR RP CENTRS
+   ========================================================= */
+
+.footer .winner{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  text-align:center!important;
+}
+
+.footer .winner h3{
+  width:100%!important;
+  text-align:center!important;
+}
+
+.footer .winner .av{
+  margin-left:auto!important;
+  margin-right:auto!important;
+  margin-bottom:10px!important;
+}
+
+.footer .winner b,
+.footer .winner > div:not(.av){
+  width:100%!important;
+  text-align:center!important;
+}
+
+/* =========================================================
+   AURORA V65K  VRAIE LIGNE SPARATRICE SOUS LES MEILLEURS
+   lment HTML ajout directement dans la grille du footer.
+   ========================================================= */
+
+.footer-winners-separator{
+  grid-column:1 / -1!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:min(740px,88%)!important;
+  margin:16px auto 0!important;
+  color:#d6ae66!important;
+}
+
+.footer-winners-separator::before,
+.footer-winners-separator::after{
+  content:""!important;
+  display:block!important;
+  flex:1 1 auto!important;
+  height:1px!important;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(214,174,102,.82)
+  )!important;
+}
+
+.footer-winners-separator::after{
+  background:linear-gradient(
+    90deg,
+    rgba(214,174,102,.82),
+    transparent
+  )!important;
+}
+
+.footer-winners-separator span{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  margin:0 16px!important;
+  color:#d6ae66!important;
+  font-size:13px!important;
+  line-height:1!important;
+  text-shadow:0 0 8px rgba(214,174,102,.4)!important;
+}
+
+/* La sparation des crdits devient plus lgre pour viter deux traits */
+
+.footer .footer-credits{
+  margin-top:0!important;
+  padding-top:18px!important;
+  border-top:0!important;
+}
+
+/* V65L - sparateur uniquement sous les deux colonnes de droite */
+
+.footer-winners-only{
+display:flex;
+justify-content:center;
+align-items:center;
+margin-top:18px;
+}
+
+.footer .winner:last-child::after,
+.footer .winner:first-of-type::after{
+content:"";
+display:block;
+}
+
+.footer .winner{
+padding-bottom:28px!important;
+position:relative!important;
+}
+
+.footer .winner::after{
+content:""!important;
+position:absolute!important;
+left:10%!important;
+right:10%!important;
+bottom:0!important;
+height:1px!important;
+background:linear-gradient(90deg,transparent,#d6ae66 18%,#d6ae66 82%,transparent)!important;
+}
+
+.footer .winner:nth-last-child(-n+2)::before{
+content: "*" !important;
+position:absolute!important;
+bottom:-7px!important;
+left:50%!important;
+transform:translateX(-50%)!important;
+background:#221927!important;
+padding:0 10px!important;
+color:#d6ae66!important;
+text-shadow:0 0 8px rgba(214,174,102,.35)!important;
+}
+
+/* dsactive l'ancien sparateur global */
+
+.footer-winners-separator{display:none!important;}
+
+/* =========================================================
+   AURORA V65M  UN SEUL SPARATEUR COMMUN SOUS LES 2 GAGNANTS
+   ========================================================= */
+
+/* Neutralise les anciens traits individuels */
+
+.footer .winner::after,
+.footer .winner::before{
+  content:none!important;
+  display:none!important;
+}
+
+.footer .winner{
+  padding-bottom:0!important;
+}
+
+/* Un seul trait sur les colonnes Meilleur membre + Meilleur RP */
+
+.footer-winners-line{
+  grid-column:3 / 5!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  align-self:start!important;
+  width:88%!important;
+  margin:-2px auto 4px!important;
+  min-height:18px!important;
+  color:#d6ae66!important;
+}
+
+.footer-winners-line::before,
+.footer-winners-line::after{
+  content:""!important;
+  display:block!important;
+  flex:1 1 auto!important;
+  height:1px!important;
+  background:linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(214,174,102,.72) 24%,
+    rgba(214,174,102,.95) 100%
+  )!important;
+  box-shadow:0 0 8px rgba(214,174,102,.14)!important;
+}
+
+.footer-winners-line::after{
+  background:linear-gradient(
+    90deg,
+    rgba(214,174,102,.95) 0%,
+    rgba(214,174,102,.72) 76%,
+    transparent 100%
+  )!important;
+}
+
+.footer-winners-line span{
+  flex:0 0 auto!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  margin:0 14px!important;
+  color:#e2b85f!important;
+  font-size:12px!important;
+  line-height:1!important;
+  text-shadow:0 0 8px rgba(226,184,95,.5)!important;
+}
+
+/* Le bloc crdits reste sur toute la largeur */
+
+.footer .footer-credits{
+  grid-column:1 / -1!important;
+}
+
+@media(max-width:900px){
+  .footer-winners-line{
+    grid-column:1 / -1!important;
+    width:72%!important;
+    margin-top:8px!important;
+  }
+}
+
+/* =========================================================
+   AURORA V65N  REMONTE LE SPARATEUR DES GAGNANTS
+   ========================================================= */
+
+.footer-winners-line{
+    margin:-28px auto 10px!important;
+}
+
+@media(max-width:900px){
+    .footer-winners-line{
+        margin:-10px auto 10px!important;
+    }
+}
+
+/* =========================================================
+   AURORA V65O  SPARATEUR COLL SOUS LES DEUX GAGNANTS
+   ========================================================= */
+
+.footer-winners-line{
+  margin:-58px auto 8px!important;
+}
+
+@media(max-width:900px){
+  .footer-winners-line{
+    margin:-26px auto 8px!important;
+  }
+}
+
+/* =========================================================
+   AURORA V65P  COUPS DE CUR ALIGNS SUR LA DERNIRE LIGNE
+   ========================================================= */
+
+.footer .hearts{
+  gap:10px!important;
+}
+
+.footer .hearts .heart{
+  width:260px!important;
+  height:48px!important;
+  min-height:48px!important;
+}
+
+/* Garde exactement trois lignes sans dpasser la grille partenaires */
+
+.footer .hearts{
+  align-content:start!important;
+}
+
+@media(max-width:900px){
+  .footer .hearts .heart{
+    width:235px!important;
+    height:46px!important;
+    min-height:46px!important;
+  }
+}
