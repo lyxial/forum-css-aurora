@@ -1,0 +1,385 @@
+/* AURORA | Module 33 — navigation-banniere-footer-v86-v87
+   Source : lignes 17069–17706. Respecter l’ordre numérique. */
+/* ==========================================================
+   AURORA V86 - correctifs banniere, navigation, switcheroo, footer
+   A coller tout en bas du CSS, apres V85.
+   ========================================================== */
+
+/* Banniere : image sans voile sombre, moins d'espace avant la PA. */
+
+html body header.banner,
+html body .forum-wrapper > header.banner,
+html body .forum-wrapper .banner,
+html body .banner {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  filter: none !important;
+  width: min(1200px, calc(100% - 50px)) !important;
+  height: 420px !important;
+  min-height: 420px !important;
+  margin: 56px auto 24px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 32px !important;
+  background-image: var(--img-banner, url("https://zupimages.net/up/26/31/5aus.png")) !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-color: transparent !important;
+  box-shadow: 0 24px 52px rgba(48,33,58,.16) !important;
+}
+
+html body .banner::before,
+html body .banner::after,
+html body header.banner::before,
+html body header.banner::after {
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
+}
+
+/* Retire la barre/ligne vide qui se place entre la banniere et la PA. */
+
+html body .forum-wrapper > main.index-content,
+html body main.index-content {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+html body main.index-content::before,
+html body main.index-content::after,
+html body .pa-complete::before,
+html body .pa-complete::after,
+html body #lyxial-pa::before,
+html body #lyxial-pa::after {
+  content: none !important;
+  display: none !important;
+}
+
+html body .pa-complete,
+html body #lyxial-pa {
+  margin-top: 0 !important;
+}
+
+.lyx-hidden-between-banner-pa {
+  display: none !important;
+}
+
+/* Navigation : le trait de survol reste centre sous le lien. */
+
+html body .nav .menu a,
+html body nav.nav .menu a {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 34px !important;
+  padding: 0 0 6px !important;
+  text-align: center !important;
+}
+
+html body .nav .menu a::before,
+html body .nav .menu a::after,
+html body nav.nav .menu a::before,
+html body nav.nav .menu a::after {
+  left: 50% !important;
+  right: auto !important;
+  bottom: -1px !important;
+  width: 34px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  transform: translateX(-50%) !important;
+  transform-origin: center !important;
+}
+
+html body .nav .menu a:hover::before,
+html body .nav .menu a:hover::after,
+html body .nav .menu a:focus-visible::before,
+html body .nav .menu a:focus-visible::after,
+html body nav.nav .menu a:hover::before,
+html body nav.nav .menu a:hover::after,
+html body nav.nav .menu a:focus-visible::before,
+html body nav.nav .menu a:focus-visible::after {
+  opacity: 1 !important;
+}
+
+/* Switcheroo : avatar parfaitement rond et nom espace. */
+
+html body .profile-dropdown .switcheroo__squircles,
+html body .profile-maquette .switcheroo__squircles,
+html body .switcheroo-list .switcheroo__squircles {
+  width: 100% !important;
+  display: grid !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+html body .profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button),
+html body .profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button),
+html body .switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) {
+  position: relative !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+  height: 46px !important;
+  padding: 0 14px 0 62px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  overflow: hidden !important;
+}
+
+html body .profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) > a,
+html body .profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) > button,
+html body .profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) > a,
+html body .profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) > button,
+html body .switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) > a,
+html body .switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) > button {
+  position: static !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+}
+
+html body .profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) img,
+html body .profile-dropdown .switcheroo__avatar,
+html body .profile-dropdown .switcheroo__avatar img,
+html body .profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) img,
+html body .profile-maquette .switcheroo__avatar,
+html body .profile-maquette .switcheroo__avatar img,
+html body .switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) img,
+html body .switcheroo-list .switcheroo__avatar,
+html body .switcheroo-list .switcheroo__avatar img {
+  position: absolute !important;
+  left: 14px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  box-sizing: border-box !important;
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  aspect-ratio: 1 / 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+}
+
+html body .profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) span,
+html body .profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) strong,
+html body .profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__name,
+html body .profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__username,
+html body .profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__label,
+html body .profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) span,
+html body .profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) strong,
+html body .profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__name,
+html body .profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__username,
+html body .profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__label,
+html body .switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) span,
+html body .switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) strong,
+html body .switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__name,
+html body .switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__username,
+html body .switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__label {
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* Footer immersif : les liens restent blancs et visibles. */
+
+html body .aurora-footer-immersive a,
+html body .aurora-footer-immersive a:link,
+html body .aurora-footer-immersive a:visited {
+  color: rgba(255,255,255,.88) !important;
+  opacity: 1 !important;
+  text-decoration: none !important;
+}
+
+html body .aurora-footer-immersive .footer-navigation a {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 28px !important;
+  font-weight: 700 !important;
+  letter-spacing: .08em !important;
+}
+
+html body .aurora-footer-immersive .footer-navigation a::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  bottom: -7px !important;
+  width: 0 !important;
+  height: 1px !important;
+  transform: translateX(-50%) !important;
+  background: #cda65d !important;
+  opacity: 0 !important;
+  transition: width .22s ease, opacity .22s ease !important;
+}
+
+html body .aurora-footer-immersive .footer-navigation a:hover::after,
+html body .aurora-footer-immersive .footer-navigation a:focus-visible::after {
+  width: 70px !important;
+  opacity: 1 !important;
+}
+
+html body .aurora-footer-immersive .admin-panel-link:empty {
+  display: none !important;
+}
+
+html body .aurora-footer-immersive .footer-bottom a,
+html body .aurora-footer-immersive .admin-panel-link a {
+  font-size: 10px !important;
+  text-transform: uppercase !important;
+  letter-spacing: .11em !important;
+  font-weight: 700 !important;
+}
+
+@media (max-width: 760px) {
+  html body header.banner,
+  html body .forum-wrapper > header.banner,
+  html body .forum-wrapper .banner,
+  html body .banner {
+    width: min(100% - 24px, 1200px) !important;
+    height: 260px !important;
+    min-height: 260px !important;
+    margin: 28px auto 18px !important;
+    border-radius: 22px !important;
+  }
+
+  html body .aurora-footer-immersive .footer-navigation {
+    gap: 16px !important;
+    flex-wrap: wrap !important;
+  }
+}
+
+/* ==========================================================
+   AURORA V87 - correctifs prioritaires
+   A coller tout en bas du CSS, apres V86.
+   ========================================================== */
+
+/* Banniere : pas de voile, et espace reduit avant la PA. */
+
+html body header.banner,
+html body .forum-wrapper > header.banner,
+html body .forum-wrapper .banner,
+html body .banner {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  filter: none !important;
+  width: min(1200px, calc(100% - 50px)) !important;
+  height: 420px !important;
+  min-height: 420px !important;
+  margin: 56px auto 12px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 32px !important;
+  background-image: var(--img-banner, url("https://zupimages.net/up/26/31/5aus.png")) !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-color: transparent !important;
+  box-shadow: 0 24px 52px rgba(48,33,58,.16) !important;
+}
+
+html body .banner::before,
+html body .banner::after,
+html body header.banner::before,
+html body header.banner::after,
+html body main.index-content::before,
+html body main.index-content::after,
+html body .pa-complete::before,
+html body .pa-complete::after,
+html body #lyxial-pa::before,
+html body #lyxial-pa::after {
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  background: none !important;
+}
+
+html body .pa-complete,
+html body #lyxial-pa,
+html body main.index-content > .pa {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Bloc vide / pub Forumactif entre la banniere et la PA. */
+
+/* Navigation : trait de survol centre sous chaque mot. */
+
+html body .nav .menu a,
+html body nav.nav .menu a {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 28px !important;
+  padding: 0 0 7px !important;
+  text-align: center !important;
+}
+
+html body .nav .menu a::after,
+html body nav.nav .menu a::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: -2px !important;
+  width: 0 !important;
+  height: 1px !important;
+  margin: 0 !important;
+  transform: translateX(-50%) !important;
+  transform-origin: center !important;
+  background: #cda65d !important;
+  opacity: 0 !important;
+  transition: width .22s ease, opacity .22s ease !important;
+}
+
+html body .nav .menu a:hover::after,
+html body .nav .menu a:focus-visible::after,
+html body nav.nav .menu a:hover::after,
+html body nav.nav .menu a:focus-visible::after {
+  width: 42px !important;
+  opacity: 1 !important;
+}
+
+/* Switcheroo : vrais avatars ronds, non ovales. */
+
+/* Footer : liens visibles en mode clair comme en mode sombre. */
+
+@media (max-width: 760px) {
+  html body header.banner,
+  html body .forum-wrapper > header.banner,
+  html body .forum-wrapper .banner,
+  html body .banner {
+    width: min(100% - 24px, 1200px) !important;
+    height: 260px !important;
+    min-height: 260px !important;
+    margin: 28px auto 10px !important;
+    border-radius: 22px !important;
+  }
+}
