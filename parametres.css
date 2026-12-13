@@ -1,0 +1,177 @@
+/* AURORA | Module 38 — parametres-profil
+   Source : lignes 20258–20424. Respecter l’ordre numérique. */
+/* ==========================================================
+   AURORA - Page paramètres / profil Forumactif
+   Onglets + formulaire corrigé
+   ========================================================== */
+
+/* Conteneur général de la page paramètres */
+
+form[action*="profile"],
+form[action*="profil"] {
+  width: min(1200px, calc(100% - 64px)) !important;
+  max-width: 1200px !important;
+  margin: 22px auto 60px !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+/* Onglets du haut */
+
+.tabs,
+ul.tabs {
+  width: min(1200px, calc(100% - 64px)) !important;
+  max-width: 1200px !important;
+  margin: 26px auto 12px !important;
+  padding: 10px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  border: 1px solid rgba(216, 181, 111, 0.25) !important;
+  border-radius: 18px !important;
+  background: rgba(36, 21, 46, 0.72) !important;
+  box-shadow: none !important;
+}
+
+.tabs ul {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.tabs li {
+  float: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+}
+
+.tabs a,
+.tabs li a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 32px !important;
+  padding: 0 13px !important;
+  border: 1px solid rgba(216, 181, 111, 0.25) !important;
+  border-radius: 999px !important;
+  background: rgba(20, 13, 26, 0.78) !important;
+  color: #f7edf8 !important;
+  font: 700 10px/1 Arial, sans-serif !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+.tabs .activetab a,
+.tabs .active a,
+.tabs a:hover {
+  background: #7d558f !important;
+  border-color: #d8b56f !important;
+  color: #fff !important;
+}
+
+/* Bloc formulaire */
+
+form[action*="profile"] .panel,
+form[action*="profile"] fieldset,
+form[action*="profile"] .fields1,
+form[action*="profile"] .fields2 {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+  float: none !important;
+  overflow: visible !important;
+  box-sizing: border-box !important;
+}
+
+/* Lignes label + champ */
+
+form[action*="profile"] dl {
+  display: grid !important;
+  grid-template-columns: 300px minmax(0, 1fr) !important;
+  gap: 8px 34px !important;
+  align-items: start !important;
+  width: 100% !important;
+  margin: 0 0 16px !important;
+  padding: 0 !important;
+  clear: both !important;
+  overflow: visible !important;
+}
+
+/* Labels à gauche */
+
+form[action*="profile"] dt {
+  grid-column: 1 !important;
+  float: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 9px 0 0 !important;
+  position: static !important;
+  left: auto !important;
+  transform: none !important;
+  text-indent: 0 !important;
+  text-align: left !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  color: #f7edf8 !important;
+}
+
+/* Champs à droite */
+
+form[action*="profile"] dd {
+  grid-column: 2 !important;
+  float: none !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: static !important;
+  left: auto !important;
+  transform: none !important;
+  overflow: visible !important;
+}
+
+/* Inputs */
+
+form[action*="profile"] input,
+form[action*="profile"] textarea,
+form[action*="profile"] select {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Mode clair */
+
+html:not(.theme-dark) .tabs,
+html:not(.aurora-dark-active) .tabs {
+  background: rgba(255, 249, 255, 0.88) !important;
+}
+
+html:not(.theme-dark) .tabs a {
+  background: #fff !important;
+  color: #7d558f !important;
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  form[action*="profile"],
+  form[action*="profil"],
+  .tabs,
+  ul.tabs {
+    width: calc(100% - 28px) !important;
+  }
+
+  form[action*="profile"] dl {
+    grid-template-columns: 1fr !important;
+  }
+
+  form[action*="profile"] dd {
+    grid-column: 1 !important;
+  }
+}
