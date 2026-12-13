@@ -1,35 +1,3 @@
-.aur-lunar .lun-orbit {position:absolute; inset:12%; border:1px solid #d7bcdf38; border-radius:50%;}
-.aur-lunar .lun-orbit::before,.aur-lunar .lun-orbit::after {content:""; position:absolute; inset:-13%; border:1px solid #d7bcdf30; border-radius:50%;}
-.aur-lunar .lun-orbit::after {inset:-25%; border-style:dotted;}
-.aur-lunar .lun-ring {position:absolute; top:39%; left:-7%; width:114%; height:24%; border:1px solid #d7bcdf60; border-radius:50%; transform:rotate(-35deg);}
-.aur-lunar .lun-moon {position:absolute; top:22%; left:24%; width:55%; aspect-ratio:1; border-radius:50%; background:linear-gradient(135deg,#f3deb5,#aa8752); -webkit-mask-image:radial-gradient(circle at 73% 24%,transparent 0 49%,#000 50%); mask-image:radial-gradient(circle at 73% 24%,transparent 0 49%,#000 50%); transform:rotate(-7deg);}
-.aur-lunar .lun-spark {position:absolute; color:#e7cca0; line-height:1; font-size:18px;}
-.aur-lunar .lun-spark:nth-of-type(4){top:9%;left:24%;}
-.aur-lunar .lun-spark:nth-of-type(5){top:17%;right:9%;font-size:13px;}
-.aur-lunar .lun-spark:nth-of-type(6){bottom:13%;left:12%;font-size:12px;}
-.aur-lunar .lun-spark:nth-of-type(7){bottom:10%;right:18%;}
-.aur-lunar .lun-meta {display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px 15px; padding:13px 26px; background:var(--lun-surface); border-bottom:1px solid var(--lun-line); color:var(--lun-muted); font-size:11px;}
-.aur-lunar .lun-meta b {color:var(--lun-accent); font-weight:normal;}
-.aur-lunar .lun-body {padding:30px; min-width:0;}
-.aur-lunar .lun-eyebrow {color:var(--lun-accent); font-size:10px; font-weight:bold; letter-spacing:2px; text-transform:uppercase;}
-.aur-lunar .lun-title {margin:5px 0; color:var(--lun-heading); font:normal clamp(24px,5vw,36px)/1.2 Georgia,serif;}
-.aur-lunar .lun-subtitle {color:var(--lun-muted); font-style:italic; font-size:13px; margin-bottom:22px;}
-.aur-lunar .lun-copy {color:var(--lun-ink); margin:18px 0; line-height:1.75;}
-.aur-lunar .lun-section {display:flex; align-items:center; gap:10px; margin:25px 0 12px; color:var(--lun-heading); font:normal 23px/1.25 Georgia,serif;}
-.aur-lunar .lun-section::after {content:""; height:1px; min-width:8px; flex:1; background:var(--lun-line);}
-.aur-lunar .lun-section-icon {display:grid; place-items:center; flex:0 0 32px; height:32px; border-radius:9px; background:var(--lun-surface); color:var(--lun-accent); font:20px/1 Arial,sans-serif;}
-.aur-lunar .lun-note {padding:18px 20px; margin:22px 0; border-radius:12px; background:var(--lun-surface); color:var(--lun-ink);}
-.aur-lunar .lun-note-title {display:block; margin:0 0 5px; color:var(--lun-accent); font-weight:bold;}
-.aur-lunar a.lun-button {display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; margin:22px 0; border-radius:9px; background:var(--lun-button); color:#f8f0fc!important; text-decoration:none!important; font-size:13px; font-weight:bold;}
-.aur-lunar a.lun-button:hover {filter:brightness(1.15);}
-.aur-lunar a.lun-button:focus-visible {outline:2px solid var(--lun-accent);outline-offset:3px;}
-.aur-lunar .lun-button span {color:#f3d9a1;}
-.aur-lunar .lun-footer {margin-top:30px; padding:22px 0 0; border-top:1px solid var(--lun-line); text-align:center;}
-.aur-lunar .lun-phases {display:flex; justify-content:center; align-items:center; gap:14px; margin:0 auto 15px;}
-.aur-lunar .lun-phase {display:block; width:16px; height:16px; border-radius:50%; border:1px solid var(--lun-accent); background:var(--lun-surface);}
-.aur-lunar .lun-phase:nth-child(1){background:radial-gradient(circle at 75% 35%,var(--lun-surface) 0 55%,var(--lun-accent) 57%);}
-.aur-lunar .lun-phase:nth-child(2){background:linear-gradient(90deg,var(--lun-accent) 50%,var(--lun-surface) 50%);}
-.aur-lunar .lun-phase:nth-child(3){width:22px;height:22px;background:var(--lun-accent);}
 .aur-lunar .lun-phase:nth-child(4){background:linear-gradient(90deg,var(--lun-surface) 50%,var(--lun-accent) 50%);}
 .aur-lunar .lun-phase:nth-child(5){background:radial-gradient(circle at 25% 35%,var(--lun-surface) 0 55%,var(--lun-accent) 57%);}
 .aur-lunar .lun-signature {color:var(--lun-heading); font:italic 24px/1.3 Georgia,serif;}
@@ -52,3 +20,46 @@
   .aur-lunar .lun-head-title {font-size:27px;}
   .aur-lunar .lun-head-text {width:70%;}
 }
+
+
+/* LUNAR EDITION v2 — Guide du débutant (classes propres au guide) */
+.aur-lunar.lun-guide .lun-head-title {font-size:clamp(29px,6vw,46px);}
+.aur-lunar .lun-guide-overview {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0;}
+.aur-lunar .lun-guide-summary {display:block;padding:16px;border-radius:12px;background:var(--lun-surface);color:var(--lun-ink);text-decoration:none!important;min-width:0;}
+.aur-lunar .lun-guide-summary:hover {outline:1px solid var(--lun-accent);}
+.aur-lunar .lun-guide-summary .lun-guide-symbol {display:block;color:var(--lun-accent);font:28px/1.2 Georgia,serif;margin-bottom:8px;}
+.aur-lunar .lun-guide-summary strong {display:block;color:var(--lun-heading);font-size:15px;}
+.aur-lunar .lun-guide-summary small {display:block;color:var(--lun-muted);font-size:11px;}
+.aur-lunar .lun-guide-phase-head {display:flex;align-items:center;gap:14px;padding:17px;margin:25px 0 15px;border-radius:12px;background:linear-gradient(115deg,#34263f,#513759);color:#f3e8fa;}
+.aur-lunar .lun-guide-phase-head .lun-guide-symbol {display:grid;place-items:center;flex:0 0 48px;height:48px;border:1px solid #d8b56f;border-radius:50%;font:30px/1 Georgia,serif;color:#d8b56f;}
+.aur-lunar .lun-guide-phase-head .lun-eyebrow {color:#d8b56f;}
+.aur-lunar .lun-guide-phase-title {display:block;font:normal 26px/1.2 Georgia,serif;color:#f3e8fa;}
+.aur-lunar .lun-guide-steps {display:grid;gap:0;margin:20px 0;}
+.aur-lunar .lun-guide-step {display:grid;grid-template-columns:34px minmax(0,1fr);gap:13px;position:relative;padding-bottom:24px;}
+.aur-lunar .lun-guide-step:not(:last-child)::before {content:"";position:absolute;left:16px;top:34px;bottom:0;border-left:1px solid var(--lun-line);}
+.aur-lunar .lun-guide-number {display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--lun-accent);border-radius:50%;color:var(--lun-accent);background:var(--lun-paper);font-weight:bold;font-size:12px;}
+.aur-lunar .lun-guide-step-title {display:block;color:var(--lun-heading);font:normal 21px/1.25 Georgia,serif;margin:3px 0 8px;}
+.aur-lunar .lun-guide-step p,.aur-lunar .lun-guide-card p {margin:0 0 12px;color:var(--lun-ink);line-height:1.75;}
+.aur-lunar a.lun-guide-link {display:inline-block;color:var(--lun-accent)!important;font-size:12px;font-weight:bold;text-decoration:none!important;}
+.aur-lunar a.lun-guide-link:hover {text-decoration:underline!important;}
+.aur-lunar .lun-guide-divider {display:flex;align-items:center;gap:15px;margin:28px 0;}
+.aur-lunar .lun-guide-divider::before,.aur-lunar .lun-guide-divider::after {content:"";height:1px;background:var(--lun-line);flex:1;}
+.aur-lunar .lun-guide-divider .lun-phases {margin:0;gap:8px;}
+.aur-lunar .lun-guide-card {padding:18px;margin:12px 0;border:1px solid var(--lun-line);border-radius:12px;min-width:0;}
+.aur-lunar .lun-guide-card-head {display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.aur-lunar .lun-guide-card-head .lun-section-icon {flex-basis:38px;height:38px;font-size:23px;}
+.aur-lunar .lun-guide-card-head .lun-guide-step-title {margin:0;}
+.aur-lunar .lun-guide-card a.lun-button {margin:10px 0 0;}
+.aur-lunar .lun-guide-closing {text-align:center;}
+.aur-lunar .lun-guide-closing .lun-guide-symbol {display:block;color:var(--lun-accent);font:36px/1.2 Georgia,serif;margin-bottom:12px;}
+@container (max-width:430px) {
+ .aur-lunar.lun-guide .lun-head-title {font-size:30px;}
+ .aur-lunar .lun-guide-summary {padding:12px;}
+ .aur-lunar .lun-guide-phase-head {padding:12px;gap:10px;}
+ .aur-lunar .lun-guide-phase-title {font-size:22px;}
+ .aur-lunar .lun-guide-card {padding:13px;}
+ .aur-lunar .lun-guide-step {grid-template-columns:30px minmax(0,1fr);gap:10px;}
+ .aur-lunar .lun-guide-number {width:30px;height:30px;}
+ .aur-lunar .lun-guide-step:not(:last-child)::before {left:14px;top:30px;}
+}
+@container (max-width:290px) {.aur-lunar .lun-guide-overview {grid-template-columns:1fr;} .aur-lunar.lun-guide .lun-head-title {font-size:25px;}}
