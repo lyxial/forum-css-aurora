@@ -1,0 +1,664 @@
+/* AURORA | Module 37 — navigation-profil-mode-sombre
+   Source : lignes 19508–20257. Respecter l’ordre numérique. */
+/* AURORA - Navigation : profil moins clair en mode sombre
+   A coller tout en bas du CSS. */
+
+html.theme-dark .profile-dropdown,
+body.theme-dark .profile-dropdown,
+html.theme-dark .profile-maquette,
+body.theme-dark .profile-maquette {
+  background: #100a15 !important;
+  border-color: rgba(216, 181, 111, 0.2) !important;
+  color: #f5edf8 !important;
+}
+
+html.theme-dark .profile-quick-stats .profile-stat-card,
+body.theme-dark .profile-quick-stats .profile-stat-card,
+html.theme-dark .profile-stat-card,
+body.theme-dark .profile-stat-card {
+  background: linear-gradient(145deg, rgba(43, 28, 52, 0.96), rgba(30, 19, 38, 0.98)) !important;
+  border-color: rgba(216, 181, 111, 0.18) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03) !important;
+  color: #f4edf6 !important;
+}
+
+html.theme-dark .profile-stat-card strong,
+body.theme-dark .profile-stat-card strong {
+  color: #d8b56f !important;
+}
+
+html.theme-dark .profile-stat-card span,
+body.theme-dark .profile-stat-card span {
+  color: rgba(245, 237, 248, 0.74) !important;
+}
+
+html.theme-dark .switcheroo-title,
+body.theme-dark .switcheroo-title {
+  color: #d8b56f !important;
+}
+
+html.theme-dark .switcheroo-list,
+body.theme-dark .switcheroo-list {
+  background: transparent !important;
+}
+
+html.theme-dark .switcheroo__squircle,
+body.theme-dark .switcheroo__squircle,
+html.theme-dark .profile-dropdown .switcheroo__squircle,
+body.theme-dark .profile-dropdown .switcheroo__squircle {
+  background: rgba(42, 28, 52, 0.96) !important;
+  border-color: rgba(216, 181, 111, 0.2) !important;
+  color: #f5edf8 !important;
+}
+
+html.theme-dark .switcheroo__squircle.active,
+body.theme-dark .switcheroo__squircle.active {
+  background: linear-gradient(90deg, rgba(108, 75, 124, 0.9), rgba(72, 48, 86, 0.94)) !important;
+}
+
+html.theme-dark .switcheroo__squircle--button,
+body.theme-dark .switcheroo__squircle--button,
+html.theme-dark [data-action="open-login"],
+body.theme-dark [data-action="open-login"] {
+  background: rgba(58, 39, 70, 0.95) !important;
+  border-color: rgba(216, 181, 111, 0.28) !important;
+  color: #d8b56f !important;
+}
+
+html.theme-dark .profile-links,
+body.theme-dark .profile-links {
+  background: #24172d !important;
+  border-color: rgba(216, 181, 111, 0.12) !important;
+}
+
+html.theme-dark .profile-links a,
+body.theme-dark .profile-links a {
+  background: rgba(36, 23, 45, 0.92) !important;
+  color: #f5edf8 !important;
+}
+
+html.theme-dark .profile-links a:hover,
+body.theme-dark .profile-links a:hover {
+  background: rgba(216, 181, 111, 0.18) !important;
+  color: #d8b56f !important;
+}
+
+/* AURORA - Navigation : menu profil en mode sombre
+   A coller tout en bas du CSS.
+   Version robuste : cible data-lyx-theme="dark" + theme-dark. */
+
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown.profile-maquette,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown.profile-maquette,
+html.theme-dark .profile-switch-card .profile-dropdown.profile-maquette,
+body.theme-dark .profile-switch-card .profile-dropdown.profile-maquette,
+html.aurora-dark-active .profile-switch-card .profile-dropdown.profile-maquette,
+body.aurora-dark-active .profile-switch-card .profile-dropdown.profile-maquette,
+html[data-lyx-theme="dark"] .profile-dropdown.profile-maquette,
+body[data-lyx-theme="dark"] .profile-dropdown.profile-maquette,
+html.theme-dark .profile-dropdown.profile-maquette,
+body.theme-dark .profile-dropdown.profile-maquette,
+html.aurora-dark-active .profile-dropdown.profile-maquette,
+body.aurora-dark-active .profile-dropdown.profile-maquette {
+  background: var(--nav-profile-dark-bg) !important;
+  border-color: var(--nav-profile-dark-border) !important;
+  color: var(--nav-profile-dark-text) !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.36) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-dropdown .profile-stat-card,
+body[data-lyx-theme="dark"] .profile-dropdown .profile-stat-card,
+html.theme-dark .profile-dropdown .profile-stat-card,
+body.theme-dark .profile-dropdown .profile-stat-card,
+html.aurora-dark-active .profile-dropdown .profile-stat-card,
+body.aurora-dark-active .profile-dropdown .profile-stat-card {
+  background: linear-gradient(145deg, var(--nav-profile-dark-card-2), var(--nav-profile-dark-card)) !important;
+  border-color: var(--nav-profile-dark-border) !important;
+  color: var(--nav-profile-dark-text) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.035) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-dropdown .profile-stat-card strong,
+body[data-lyx-theme="dark"] .profile-dropdown .profile-stat-card strong,
+html.theme-dark .profile-dropdown .profile-stat-card strong,
+body.theme-dark .profile-dropdown .profile-stat-card strong,
+html.aurora-dark-active .profile-dropdown .profile-stat-card strong,
+body.aurora-dark-active .profile-dropdown .profile-stat-card strong {
+  color: var(--nav-profile-dark-gold) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-dropdown .profile-stat-card span,
+body[data-lyx-theme="dark"] .profile-dropdown .profile-stat-card span,
+html.theme-dark .profile-dropdown .profile-stat-card span,
+body.theme-dark .profile-dropdown .profile-stat-card span,
+html.aurora-dark-active .profile-dropdown .profile-stat-card span,
+body.aurora-dark-active .profile-dropdown .profile-stat-card span {
+  color: var(--nav-profile-dark-muted) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-dropdown .switcheroo-title,
+body[data-lyx-theme="dark"] .profile-dropdown .switcheroo-title,
+html.theme-dark .profile-dropdown .switcheroo-title,
+body.theme-dark .profile-dropdown .switcheroo-title,
+html.aurora-dark-active .profile-dropdown .switcheroo-title,
+body.aurora-dark-active .profile-dropdown .switcheroo-title {
+  color: var(--nav-profile-dark-gold) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-dropdown .switcheroo__squircles,
+body[data-lyx-theme="dark"] .profile-dropdown .switcheroo__squircles,
+html.theme-dark .profile-dropdown .switcheroo__squircles,
+body.theme-dark .profile-dropdown .switcheroo__squircles,
+html.aurora-dark-active .profile-dropdown .switcheroo__squircles,
+body.aurora-dark-active .profile-dropdown .switcheroo__squircles {
+  background: transparent !important;
+}
+
+html[data-lyx-theme="dark"] .profile-dropdown .switcheroo__squircle,
+body[data-lyx-theme="dark"] .profile-dropdown .switcheroo__squircle,
+html.theme-dark .profile-dropdown .switcheroo__squircle,
+body.theme-dark .profile-dropdown .switcheroo__squircle,
+html.aurora-dark-active .profile-dropdown .switcheroo__squircle,
+body.aurora-dark-active .profile-dropdown .switcheroo__squircle {
+  background: var(--nav-profile-dark-card-2) !important;
+  border: 1px solid var(--nav-profile-dark-border) !important;
+  color: var(--nav-profile-dark-text) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-dropdown .switcheroo__squircle.active,
+body[data-lyx-theme="dark"] .profile-dropdown .switcheroo__squircle.active,
+html.theme-dark .profile-dropdown .switcheroo__squircle.active,
+body.theme-dark .profile-dropdown .switcheroo__squircle.active,
+html.aurora-dark-active .profile-dropdown .switcheroo__squircle.active,
+body.aurora-dark-active .profile-dropdown .switcheroo__squircle.active {
+  background: linear-gradient(90deg, #6c4b7c, #3b2748) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-dropdown .switcheroo__squircle--button,
+body[data-lyx-theme="dark"] .profile-dropdown .switcheroo__squircle--button,
+html.theme-dark .profile-dropdown .switcheroo__squircle--button,
+body.theme-dark .profile-dropdown .switcheroo__squircle--button,
+html[data-lyx-theme="dark"] .profile-dropdown [data-action="open-login"],
+body[data-lyx-theme="dark"] .profile-dropdown [data-action="open-login"],
+html.theme-dark .profile-dropdown [data-action="open-login"],
+body.theme-dark .profile-dropdown [data-action="open-login"],
+html.aurora-dark-active .profile-dropdown .switcheroo__squircle--button,
+body.aurora-dark-active .profile-dropdown .switcheroo__squircle--button,
+html.aurora-dark-active .profile-dropdown [data-action="open-login"],
+body.aurora-dark-active .profile-dropdown [data-action="open-login"] {
+  background: #2b1b36 !important;
+  border-color: rgba(216, 181, 111, 0.3) !important;
+  color: var(--nav-profile-dark-gold) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-dropdown .profile-links,
+body[data-lyx-theme="dark"] .profile-dropdown .profile-links,
+html.theme-dark .profile-dropdown .profile-links,
+body.theme-dark .profile-dropdown .profile-links,
+html.aurora-dark-active .profile-dropdown .profile-links,
+body.aurora-dark-active .profile-dropdown .profile-links {
+  background: #1c1024 !important;
+  border-color: rgba(216, 181, 111, 0.14) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-dropdown .profile-links a,
+body[data-lyx-theme="dark"] .profile-dropdown .profile-links a,
+html.theme-dark .profile-dropdown .profile-links a,
+body.theme-dark .profile-dropdown .profile-links a,
+html.aurora-dark-active .profile-dropdown .profile-links a,
+body.aurora-dark-active .profile-dropdown .profile-links a {
+  background: #24152e !important;
+  color: var(--nav-profile-dark-text) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-dropdown .profile-links a:hover,
+body[data-lyx-theme="dark"] .profile-dropdown .profile-links a:hover,
+html.theme-dark .profile-dropdown .profile-links a:hover,
+body.theme-dark .profile-dropdown .profile-links a:hover,
+html.aurora-dark-active .profile-dropdown .profile-links a:hover,
+body.aurora-dark-active .profile-dropdown .profile-links a:hover {
+  background: rgba(216, 181, 111, 0.18) !important;
+  color: var(--nav-profile-dark-gold) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-dropdown .profile-avatar-small,
+body[data-lyx-theme="dark"] .profile-dropdown .profile-avatar-small,
+html[data-lyx-theme="dark"] .profile-dropdown .profile-avatar-large,
+body[data-lyx-theme="dark"] .profile-dropdown .profile-avatar-large,
+html.theme-dark .profile-dropdown .profile-avatar-small,
+body.theme-dark .profile-dropdown .profile-avatar-small,
+html.theme-dark .profile-dropdown .profile-avatar-large,
+body.theme-dark .profile-dropdown .profile-avatar-large,
+html.aurora-dark-active .profile-dropdown .profile-avatar-small,
+body.aurora-dark-active .profile-dropdown .profile-avatar-small,
+html.aurora-dark-active .profile-dropdown .profile-avatar-large,
+body.aurora-dark-active .profile-dropdown .profile-avatar-large {
+  border-color: rgba(255, 255, 255, 0.82) !important;
+}
+
+/* AURORA - Navigation : menu profil en mode sombre
+   A coller tout en bas du CSS.
+   Version robuste : cible data-lyx-theme="dark" + theme-dark. */
+
+html[data-lyx-theme="dark"],
+body[data-lyx-theme="dark"],
+html.theme-dark,
+body.theme-dark,
+html.aurora-dark-active,
+body.aurora-dark-active {
+  --nav-profile-dark-bg: #0e0913;
+  --nav-profile-dark-card: #1b1023;
+  --nav-profile-dark-card-2: #25172f;
+  --nav-profile-dark-border: rgba(216, 181, 111, 0.22);
+  --nav-profile-dark-text: #f6edf8;
+  --nav-profile-dark-muted: rgba(246, 237, 248, 0.68);
+  --nav-profile-dark-gold: #d8b56f;
+}
+
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown.profile-maquette,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown.profile-maquette,
+html.theme-dark .profile-switch-card .profile-dropdown.profile-maquette,
+body.theme-dark .profile-switch-card .profile-dropdown.profile-maquette,
+html.aurora-dark-active .profile-switch-card .profile-dropdown.profile-maquette,
+body.aurora-dark-active .profile-switch-card .profile-dropdown.profile-maquette,
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown.profile-maquette,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown.profile-maquette,
+html.theme-dark .profile-switch-card .profile-dropdown.profile-maquette,
+body.theme-dark .profile-switch-card .profile-dropdown.profile-maquette,
+html.aurora-dark-active .profile-switch-card .profile-dropdown.profile-maquette,
+body.aurora-dark-active .profile-switch-card .profile-dropdown.profile-maquette {
+  background: var(--nav-profile-dark-bg) !important;
+  border-color: var(--nav-profile-dark-border) !important;
+  color: var(--nav-profile-dark-text) !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.36) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-stat-card,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-stat-card,
+html.theme-dark .profile-switch-card .profile-dropdown .profile-stat-card,
+body.theme-dark .profile-switch-card .profile-dropdown .profile-stat-card,
+html.aurora-dark-active .profile-switch-card .profile-dropdown .profile-stat-card,
+body.aurora-dark-active .profile-switch-card .profile-dropdown .profile-stat-card {
+  background: linear-gradient(145deg, var(--nav-profile-dark-card-2), var(--nav-profile-dark-card)) !important;
+  border-color: var(--nav-profile-dark-border) !important;
+  color: var(--nav-profile-dark-text) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.035) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-stat-card strong,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-stat-card strong,
+html.theme-dark .profile-switch-card .profile-dropdown .profile-stat-card strong,
+body.theme-dark .profile-switch-card .profile-dropdown .profile-stat-card strong,
+html.aurora-dark-active .profile-switch-card .profile-dropdown .profile-stat-card strong,
+body.aurora-dark-active .profile-switch-card .profile-dropdown .profile-stat-card strong {
+  color: var(--nav-profile-dark-gold) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-stat-card span,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-stat-card span,
+html.theme-dark .profile-switch-card .profile-dropdown .profile-stat-card span,
+body.theme-dark .profile-switch-card .profile-dropdown .profile-stat-card span,
+html.aurora-dark-active .profile-switch-card .profile-dropdown .profile-stat-card span,
+body.aurora-dark-active .profile-switch-card .profile-dropdown .profile-stat-card span {
+  color: var(--nav-profile-dark-muted) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .switcheroo-title,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .switcheroo-title,
+html.theme-dark .profile-switch-card .profile-dropdown .switcheroo-title,
+body.theme-dark .profile-switch-card .profile-dropdown .switcheroo-title,
+html.aurora-dark-active .profile-switch-card .profile-dropdown .switcheroo-title,
+body.aurora-dark-active .profile-switch-card .profile-dropdown .switcheroo-title {
+  color: var(--nav-profile-dark-gold) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .switcheroo__squircles,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .switcheroo__squircles,
+html.theme-dark .profile-switch-card .profile-dropdown .switcheroo__squircles,
+body.theme-dark .profile-switch-card .profile-dropdown .switcheroo__squircles,
+html.aurora-dark-active .profile-switch-card .profile-dropdown .switcheroo__squircles,
+body.aurora-dark-active .profile-switch-card .profile-dropdown .switcheroo__squircles {
+  background: transparent !important;
+}
+
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .switcheroo__squircle,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .switcheroo__squircle,
+html.theme-dark .profile-switch-card .profile-dropdown .switcheroo__squircle,
+body.theme-dark .profile-switch-card .profile-dropdown .switcheroo__squircle,
+html.aurora-dark-active .profile-switch-card .profile-dropdown .switcheroo__squircle,
+body.aurora-dark-active .profile-switch-card .profile-dropdown .switcheroo__squircle {
+  background: var(--nav-profile-dark-card-2) !important;
+  border: 1px solid var(--nav-profile-dark-border) !important;
+  color: var(--nav-profile-dark-text) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .switcheroo__squircle.active,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .switcheroo__squircle.active,
+html.theme-dark .profile-switch-card .profile-dropdown .switcheroo__squircle.active,
+body.theme-dark .profile-switch-card .profile-dropdown .switcheroo__squircle.active,
+html.aurora-dark-active .profile-switch-card .profile-dropdown .switcheroo__squircle.active,
+body.aurora-dark-active .profile-switch-card .profile-dropdown .switcheroo__squircle.active {
+  background: linear-gradient(90deg, #6c4b7c, #3b2748) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .switcheroo__squircle--button,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .switcheroo__squircle--button,
+html.theme-dark .profile-switch-card .profile-dropdown .switcheroo__squircle--button,
+body.theme-dark .profile-switch-card .profile-dropdown .switcheroo__squircle--button,
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown [data-action="open-login"],
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown [data-action="open-login"],
+html.theme-dark .profile-switch-card .profile-dropdown [data-action="open-login"],
+body.theme-dark .profile-switch-card .profile-dropdown [data-action="open-login"],
+html.aurora-dark-active .profile-switch-card .profile-dropdown .switcheroo__squircle--button,
+body.aurora-dark-active .profile-switch-card .profile-dropdown .switcheroo__squircle--button,
+html.aurora-dark-active .profile-switch-card .profile-dropdown [data-action="open-login"],
+body.aurora-dark-active .profile-switch-card .profile-dropdown [data-action="open-login"] {
+  background: #2b1b36 !important;
+  border-color: rgba(216, 181, 111, 0.3) !important;
+  color: var(--nav-profile-dark-gold) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-links,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-links,
+html.theme-dark .profile-switch-card .profile-dropdown .profile-links,
+body.theme-dark .profile-switch-card .profile-dropdown .profile-links,
+html.aurora-dark-active .profile-switch-card .profile-dropdown .profile-links,
+body.aurora-dark-active .profile-switch-card .profile-dropdown .profile-links {
+  background: #1c1024 !important;
+  border-color: rgba(216, 181, 111, 0.14) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-links a,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-links a,
+html.theme-dark .profile-switch-card .profile-dropdown .profile-links a,
+body.theme-dark .profile-switch-card .profile-dropdown .profile-links a,
+html.aurora-dark-active .profile-switch-card .profile-dropdown .profile-links a,
+body.aurora-dark-active .profile-switch-card .profile-dropdown .profile-links a {
+  background: #24152e !important;
+  color: var(--nav-profile-dark-text) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-links a:hover,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-links a:hover,
+html.theme-dark .profile-switch-card .profile-dropdown .profile-links a:hover,
+body.theme-dark .profile-switch-card .profile-dropdown .profile-links a:hover,
+html.aurora-dark-active .profile-switch-card .profile-dropdown .profile-links a:hover,
+body.aurora-dark-active .profile-switch-card .profile-dropdown .profile-links a:hover {
+  background: rgba(216, 181, 111, 0.18) !important;
+  color: var(--nav-profile-dark-gold) !important;
+}
+
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-avatar-small,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-avatar-small,
+html[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-avatar-large,
+body[data-lyx-theme="dark"] .profile-switch-card .profile-dropdown .profile-avatar-large,
+html.theme-dark .profile-switch-card .profile-dropdown .profile-avatar-small,
+body.theme-dark .profile-switch-card .profile-dropdown .profile-avatar-small,
+html.theme-dark .profile-switch-card .profile-dropdown .profile-avatar-large,
+body.theme-dark .profile-switch-card .profile-dropdown .profile-avatar-large,
+html.aurora-dark-active .profile-switch-card .profile-dropdown .profile-avatar-small,
+body.aurora-dark-active .profile-switch-card .profile-dropdown .profile-avatar-small,
+html.aurora-dark-active .profile-switch-card .profile-dropdown .profile-avatar-large,
+body.aurora-dark-active .profile-switch-card .profile-dropdown .profile-avatar-large {
+  border-color: rgba(255, 255, 255, 0.82) !important;
+}
+
+/* AURORA - Menu profil de navigation en mode sombre
+   A coller tout en bas du CSS.
+   Ne cible que la barre de navigation : .nav .profile-switch-card */
+
+html.theme-dark,
+body.theme-dark,
+html[data-lyx-theme="dark"],
+body[data-lyx-theme="dark"],
+html.aurora-nav-dark,
+body.aurora-nav-dark {
+  --aurora-nav-profile-bg: #0f0a14;
+  --aurora-nav-profile-card: #21152b;
+  --aurora-nav-profile-card-2: #2a1a36;
+  --aurora-nav-profile-link: #2b2034;
+  --aurora-nav-profile-border: rgba(216, 181, 111, 0.28);
+  --aurora-nav-profile-soft-border: rgba(255, 255, 255, 0.08);
+  --aurora-nav-profile-text: #f7edf8;
+  --aurora-nav-profile-muted: rgba(247, 237, 248, 0.68);
+  --aurora-nav-profile-gold: #d8b56f;
+}
+
+html.theme-dark .nav .profile-switch-card,
+body.theme-dark .nav .profile-switch-card,
+html[data-lyx-theme="dark"] .nav .profile-switch-card,
+body[data-lyx-theme="dark"] .nav .profile-switch-card,
+html.aurora-nav-dark .nav .profile-switch-card,
+body.aurora-nav-dark .nav .profile-switch-card,
+html.theme-dark .nav .profile-switch-card .profile-dropdown.profile-maquette,
+body.theme-dark .nav .profile-switch-card .profile-dropdown.profile-maquette,
+html[data-lyx-theme="dark"] .nav .profile-switch-card .profile-dropdown.profile-maquette,
+body[data-lyx-theme="dark"] .nav .profile-switch-card .profile-dropdown.profile-maquette,
+html.aurora-nav-dark .nav .profile-switch-card .profile-dropdown.profile-maquette,
+body.aurora-nav-dark .nav .profile-switch-card .profile-dropdown.profile-maquette {
+  background: var(--aurora-nav-profile-bg) !important;
+  background-image: none !important;
+  border-color: rgba(216, 181, 111, 0.22) !important;
+  color: var(--aurora-nav-profile-text) !important;
+}
+
+html.theme-dark .nav .profile-switch-card .profile-stat-card,
+body.theme-dark .nav .profile-switch-card .profile-stat-card,
+html[data-lyx-theme="dark"] .nav .profile-switch-card .profile-stat-card,
+body[data-lyx-theme="dark"] .nav .profile-switch-card .profile-stat-card,
+html.aurora-nav-dark .nav .profile-switch-card .profile-stat-card,
+body.aurora-nav-dark .nav .profile-switch-card .profile-stat-card {
+  background: linear-gradient(145deg, var(--aurora-nav-profile-card-2), var(--aurora-nav-profile-card)) !important;
+  background-image: linear-gradient(145deg, var(--aurora-nav-profile-card-2), var(--aurora-nav-profile-card)) !important;
+  border-color: var(--aurora-nav-profile-border) !important;
+  box-shadow: inset 0 0 0 1px var(--aurora-nav-profile-soft-border) !important;
+  color: var(--aurora-nav-profile-text) !important;
+}
+
+html.theme-dark .nav .profile-switch-card .profile-stat-card strong,
+body.theme-dark .nav .profile-switch-card .profile-stat-card strong,
+html[data-lyx-theme="dark"] .nav .profile-switch-card .profile-stat-card strong,
+body[data-lyx-theme="dark"] .nav .profile-switch-card .profile-stat-card strong,
+html.aurora-nav-dark .nav .profile-switch-card .profile-stat-card strong,
+body.aurora-nav-dark .nav .profile-switch-card .profile-stat-card strong {
+  color: var(--aurora-nav-profile-gold) !important;
+  text-shadow: none !important;
+}
+
+html.theme-dark .nav .profile-switch-card .profile-stat-card span,
+body.theme-dark .nav .profile-switch-card .profile-stat-card span,
+html[data-lyx-theme="dark"] .nav .profile-switch-card .profile-stat-card span,
+body[data-lyx-theme="dark"] .nav .profile-switch-card .profile-stat-card span,
+html.aurora-nav-dark .nav .profile-switch-card .profile-stat-card span,
+body.aurora-nav-dark .nav .profile-switch-card .profile-stat-card span {
+  color: var(--aurora-nav-profile-muted) !important;
+  text-shadow: none !important;
+}
+
+html.theme-dark .nav .profile-switch-card .switcheroo-title,
+body.theme-dark .nav .profile-switch-card .switcheroo-title,
+html[data-lyx-theme="dark"] .nav .profile-switch-card .switcheroo-title,
+body[data-lyx-theme="dark"] .nav .profile-switch-card .switcheroo-title,
+html.aurora-nav-dark .nav .profile-switch-card .switcheroo-title,
+body.aurora-nav-dark .nav .profile-switch-card .switcheroo-title {
+  color: var(--aurora-nav-profile-gold) !important;
+}
+
+html.theme-dark .nav .profile-switch-card .switcheroo__squircle,
+body.theme-dark .nav .profile-switch-card .switcheroo__squircle,
+html[data-lyx-theme="dark"] .nav .profile-switch-card .switcheroo__squircle,
+body[data-lyx-theme="dark"] .nav .profile-switch-card .switcheroo__squircle,
+html.aurora-nav-dark .nav .profile-switch-card .switcheroo__squircle,
+body.aurora-nav-dark .nav .profile-switch-card .switcheroo__squircle {
+  background: var(--aurora-nav-profile-card-2) !important;
+  background-image: none !important;
+  border-color: var(--aurora-nav-profile-border) !important;
+  box-shadow: inset 0 0 0 1px var(--aurora-nav-profile-soft-border) !important;
+  color: var(--aurora-nav-profile-text) !important;
+}
+
+html.theme-dark .nav .profile-switch-card .switcheroo__squircle.active,
+body.theme-dark .nav .profile-switch-card .switcheroo__squircle.active,
+html[data-lyx-theme="dark"] .nav .profile-switch-card .switcheroo__squircle.active,
+body[data-lyx-theme="dark"] .nav .profile-switch-card .switcheroo__squircle.active,
+html.aurora-nav-dark .nav .profile-switch-card .switcheroo__squircle.active,
+body.aurora-nav-dark .nav .profile-switch-card .switcheroo__squircle.active {
+  background: linear-gradient(90deg, #6f4c82, #372343) !important;
+  background-image: linear-gradient(90deg, #6f4c82, #372343) !important;
+}
+
+html.theme-dark .nav .profile-switch-card .profile-links,
+body.theme-dark .nav .profile-switch-card .profile-links,
+html[data-lyx-theme="dark"] .nav .profile-switch-card .profile-links,
+body[data-lyx-theme="dark"] .nav .profile-switch-card .profile-links,
+html.aurora-nav-dark .nav .profile-switch-card .profile-links,
+body.aurora-nav-dark .nav .profile-switch-card .profile-links {
+  background: var(--aurora-nav-profile-bg) !important;
+  background-image: none !important;
+  border-color: rgba(216, 181, 111, 0.16) !important;
+}
+
+html.theme-dark .nav .profile-switch-card .profile-links a,
+body.theme-dark .nav .profile-switch-card .profile-links a,
+html[data-lyx-theme="dark"] .nav .profile-switch-card .profile-links a,
+body[data-lyx-theme="dark"] .nav .profile-switch-card .profile-links a,
+html.aurora-nav-dark .nav .profile-switch-card .profile-links a,
+body.aurora-nav-dark .nav .profile-switch-card .profile-links a {
+  background: var(--aurora-nav-profile-link) !important;
+  background-image: none !important;
+  color: var(--aurora-nav-profile-text) !important;
+}
+
+html.theme-dark .nav .profile-switch-card .profile-links a:hover,
+body.theme-dark .nav .profile-switch-card .profile-links a:hover,
+html[data-lyx-theme="dark"] .nav .profile-switch-card .profile-links a:hover,
+body[data-lyx-theme="dark"] .nav .profile-switch-card .profile-links a:hover,
+html.aurora-nav-dark .nav .profile-switch-card .profile-links a:hover,
+body.aurora-nav-dark .nav .profile-switch-card .profile-links a:hover {
+  background: rgba(216, 181, 111, 0.18) !important;
+  color: var(--aurora-nav-profile-gold) !important;
+}
+
+/* ==========================================================
+   AURORA - FIX DIRECT MENU PROFIL NAVIGATION MODE SOMBRE
+   A coller TOUT EN BAS du CSS.
+   Corrige uniquement les blocs clairs dans la fenetre profil de la nav.
+   ========================================================== */
+
+/* ==========================================================
+   AURORA - FIX DIRECT MENU PROFIL NAVIGATION MODE SOMBRE
+   A coller TOUT EN BAS du CSS.
+   Corrige uniquement les blocs clairs dans la fenetre profil de la nav.
+   ========================================================== */
+
+html.theme-dark body#top.theme-dark .forum-wrapper .nav .profile-switch-card,
+html.theme-dark body#top.theme-dark .forum-wrapper .nav .profile-switch-card .profile-dropdown.profile-maquette,
+html.aurora-dark-active body#top.aurora-dark-active .forum-wrapper .nav .profile-switch-card,
+html.aurora-dark-active body#top.aurora-dark-active .forum-wrapper .nav .profile-switch-card .profile-dropdown.profile-maquette {
+  background: #0f0a14 !important;
+  background-image: none !important;
+  border-color: rgba(216, 181, 111, 0.24) !important;
+  color: #f7edf8 !important;
+}
+
+html.theme-dark body#top.theme-dark .forum-wrapper .nav .profile-switch-card .profile-stat-card,
+html.aurora-dark-active body#top.aurora-dark-active .forum-wrapper .nav .profile-switch-card .profile-stat-card {
+  background: linear-gradient(145deg, #2a1a36, #1b1023) !important;
+  background-image: linear-gradient(145deg, #2a1a36, #1b1023) !important;
+  background-color: #1b1023 !important;
+  border-color: rgba(216, 181, 111, 0.28) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+  color: #f7edf8 !important;
+}
+
+html.theme-dark body#top.theme-dark .forum-wrapper .nav .profile-switch-card .profile-stat-card strong,
+html.aurora-dark-active body#top.aurora-dark-active .forum-wrapper .nav .profile-switch-card .profile-stat-card strong {
+  color: #d8b56f !important;
+  text-shadow: none !important;
+}
+
+html.theme-dark body#top.theme-dark .forum-wrapper .nav .profile-switch-card .profile-stat-card span,
+html.aurora-dark-active body#top.aurora-dark-active .forum-wrapper .nav .profile-switch-card .profile-stat-card span {
+  color: rgba(247, 237, 248, 0.68) !important;
+  text-shadow: none !important;
+}
+
+html.theme-dark body#top.theme-dark .forum-wrapper .nav .profile-switch-card .switcheroo-title,
+html.aurora-dark-active body#top.aurora-dark-active .forum-wrapper .nav .profile-switch-card .switcheroo-title {
+  color: #d8b56f !important;
+}
+
+html.theme-dark body#top.theme-dark .forum-wrapper .nav .profile-switch-card .switcheroo__squircle,
+html.aurora-dark-active body#top.aurora-dark-active .forum-wrapper .nav .profile-switch-card .switcheroo__squircle {
+  background: #2a1a36 !important;
+  background-image: none !important;
+  background-color: #2a1a36 !important;
+  border-color: rgba(216, 181, 111, 0.28) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+  color: #f7edf8 !important;
+}
+
+html.theme-dark body#top.theme-dark .forum-wrapper .nav .profile-switch-card .switcheroo__squircle.active,
+html.aurora-dark-active body#top.aurora-dark-active .forum-wrapper .nav .profile-switch-card .switcheroo__squircle.active {
+  background: linear-gradient(90deg, #6f4c82, #372343) !important;
+  background-image: linear-gradient(90deg, #6f4c82, #372343) !important;
+}
+
+html.theme-dark body#top.theme-dark .forum-wrapper .nav .profile-switch-card .profile-links,
+html.aurora-dark-active body#top.aurora-dark-active .forum-wrapper .nav .profile-switch-card .profile-links {
+  background: #0f0a14 !important;
+  background-image: none !important;
+  border-color: rgba(216, 181, 111, 0.18) !important;
+}
+
+html.theme-dark body#top.theme-dark .forum-wrapper .nav .profile-switch-card .profile-links a,
+html.aurora-dark-active body#top.aurora-dark-active .forum-wrapper .nav .profile-switch-card .profile-links a {
+  background: #2b2034 !important;
+  background-image: none !important;
+  color: #f7edf8 !important;
+}
+
+html.theme-dark body#top.theme-dark .forum-wrapper .nav .profile-switch-card .profile-links a:hover,
+html.aurora-dark-active body#top.aurora-dark-active .forum-wrapper .nav .profile-switch-card .profile-links a:hover {
+  background: rgba(216, 181, 111, 0.18) !important;
+  color: #d8b56f !important;
+}
+
+/* PA - bouton "Voir tous les personnages" lisible en mode sombre */
+
+html.theme-dark #lyxial-pa .pred-all-link,
+body.theme-dark #lyxial-pa .pred-all-link,
+html.aurora-dark-active #lyxial-pa .pred-all-link,
+body.aurora-dark-active #lyxial-pa .pred-all-link,
+html[data-lyx-theme="dark"] #lyxial-pa .pred-all-link,
+body[data-lyx-theme="dark"] #lyxial-pa .pred-all-link,
+html[data-theme="dark"] #lyxial-pa .pred-all-link,
+body[data-theme="dark"] #lyxial-pa .pred-all-link,
+html.dark #lyxial-pa .pred-all-link,
+body.dark #lyxial-pa .pred-all-link,
+html.dark-mode #lyxial-pa .pred-all-link,
+body.dark-mode #lyxial-pa .pred-all-link {
+  background: linear-gradient(135deg, #7d558f, #3a2748) !important;
+  border-color: rgba(216, 181, 111, 0.72) !important;
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+html.theme-dark #lyxial-pa .pred-all-link:hover,
+body.theme-dark #lyxial-pa .pred-all-link:hover,
+html.aurora-dark-active #lyxial-pa .pred-all-link:hover,
+body.aurora-dark-active #lyxial-pa .pred-all-link:hover,
+html[data-lyx-theme="dark"] #lyxial-pa .pred-all-link:hover,
+body[data-lyx-theme="dark"] #lyxial-pa .pred-all-link:hover,
+html[data-theme="dark"] #lyxial-pa .pred-all-link:hover,
+body[data-theme="dark"] #lyxial-pa .pred-all-link:hover,
+html.dark #lyxial-pa .pred-all-link:hover,
+body.dark #lyxial-pa .pred-all-link:hover,
+html.dark-mode #lyxial-pa .pred-all-link:hover,
+body.dark-mode #lyxial-pa .pred-all-link:hover {
+  background: linear-gradient(135deg, #d8b56f, #7d558f) !important;
+  border-color: #d8b56f !important;
+  color: #160d1d !important;
+  text-shadow: none !important;
+}
