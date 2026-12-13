@@ -1,0 +1,1768 @@
+/* AURORA | Module 22 — theme-clair-sombre-v70-v71
+   Source : lignes 6396–8110. Respecter l’ordre numérique. */
+/* =========================================================
+   AURORA V70  MODE CLAIR / SOMBRE FONCTIONNEL
+   ========================================================= */
+
+html{
+  color-scheme:light;
+}
+
+body,
+.nav,
+.banner,
+.pa,
+.pa-card,
+.pa-intro,
+.category,
+.forum,
+.uniform-card,
+.qeel,
+.footer,
+.profile-switch-card,
+.profile-dropdown,
+.profile-stat-link,
+.switcheroo-character,
+.last-rich,
+.ulast-rich{
+  transition:
+    background-color .55s ease,
+    background .55s ease,
+    color .4s ease,
+    border-color .45s ease,
+    box-shadow .45s ease,
+    filter .45s ease!important;
+}
+
+.icon-mode{
+  cursor:pointer!important;
+  user-select:none!important;
+}
+
+.icon-mode .switch{
+  cursor:pointer!important;
+  overflow:hidden!important;
+  border:1px solid rgba(108,75,124,.28)!important;
+  background:linear-gradient(90deg,#f2c96e,#352842)!important;
+  box-shadow:inset 0 1px 4px rgba(34,23,42,.24)!important;
+  transition:background .45s ease,border-color .45s ease,box-shadow .45s ease!important;
+}
+
+.icon-mode .switch::after{
+  left:2px!important;
+  right:auto!important;
+  background:#fff4cf!important;
+  box-shadow:
+    0 1px 5px rgba(55,36,64,.35),
+    0 0 8px rgba(244,203,102,.42)!important;
+  transition:
+    left .4s cubic-bezier(.2,.8,.2,1),
+    background .4s ease,
+    box-shadow .4s ease!important;
+}
+
+.icon-mode .sun-icon,
+.icon-mode .moon-icon{
+  transition:opacity .35s ease,transform .4s ease,color .4s ease!important;
+}
+
+.icon-mode .sun-icon{
+  opacity:1;
+  transform:scale(1.06);
+  color:#b98535!important;
+}
+
+.icon-mode .moon-icon{
+  opacity:.45;
+  transform:scale(.88);
+}
+
+/* ---------------- MODE SOMBRE ---------------- */
+
+html.theme-dark{
+  color-scheme:dark;
+}
+
+html.theme-dark body{
+  --bg:#17121e;
+  --paper:#241b2d;
+  --ink:#f2eaf5;
+  --muted:#b9aabd;
+  --purple:#c8a7d8;
+  --purple2:#9b75ae;
+  --line:#4a3b54;
+  --night:#100c15;
+  --white:#2c2235;
+  --shadow:0 24px 60px rgba(0,0,0,.4);
+
+  background:
+    radial-gradient(circle at 18% 2%,rgba(123,82,147,.18),transparent 32%),
+    radial-gradient(circle at 82% 12%,rgba(217,177,98,.08),transparent 25%),
+    linear-gradient(180deg,#19131f,#110d16)!important;
+  color:var(--ink)!important;
+}
+
+html.theme-dark .icon-mode .switch::after{
+  left:16px!important;
+  background:#e8d8f2!important;
+  box-shadow:
+    0 1px 5px rgba(0,0,0,.6),
+    0 0 10px rgba(197,156,221,.58)!important;
+}
+
+html.theme-dark .icon-mode .sun-icon{
+  opacity:.4;
+  transform:scale(.86);
+  color:#bcae9a!important;
+}
+
+html.theme-dark .icon-mode .moon-icon{
+  opacity:1;
+  transform:scale(1.08);
+  color:#dfc8ee!important;
+}
+
+html.theme-dark .nav,
+html.theme-dark .topbar{
+  background:rgba(25,18,31,.94)!important;
+  border-color:rgba(204,166,221,.16)!important;
+  box-shadow:0 12px 35px rgba(0,0,0,.32)!important;
+}
+
+html.theme-dark .nav a,
+html.theme-dark .menu a,
+html.theme-dark .tool{
+  color:#eee3f2!important;
+}
+
+html.theme-dark .pa.pa-complete,
+html.theme-dark .category,
+html.theme-dark .qeel,
+html.theme-dark .footer{
+  background:
+    radial-gradient(circle at 8% 8%,rgba(213,173,95,.07),transparent 25%),
+    linear-gradient(145deg,rgba(40,29,49,.96),rgba(25,19,32,.95))!important;
+  border-color:rgba(196,157,214,.2)!important;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.4),
+    inset 0 0 0 1px rgba(255,255,255,.025)!important;
+}
+
+html.theme-dark .pa.pa-complete::before{
+  background:linear-gradient(135deg,#2e2237,#1d1724)!important;
+  color:#d9b56d!important;
+  border-color:rgba(217,181,109,.36)!important;
+}
+
+html.theme-dark .pa-card,
+html.theme-dark .pa-intro,
+html.theme-dark .staff-card-large,
+html.theme-dark .staff-side-visual,
+html.theme-dark .topsites-card,
+html.theme-dark .forum,
+html.theme-dark .uniform-card,
+html.theme-dark .qeel .bloc,
+html.theme-dark .panel{
+  background:
+    linear-gradient(145deg,rgba(48,35,58,.98),rgba(31,23,38,.96))!important;
+  border-color:rgba(192,154,209,.2)!important;
+  box-shadow:
+    0 18px 42px rgba(0,0,0,.34),
+    inset 0 0 0 1px rgba(255,255,255,.025)!important;
+  color:#eee6f1!important;
+}
+
+html.theme-dark .pa-card::before,
+html.theme-dark .pa-intro::before,
+html.theme-dark .staff-card-large::before,
+html.theme-dark .staff-side-visual::before,
+html.theme-dark .topsites-card::before{
+  border-color:rgba(217,181,109,.1)!important;
+}
+
+html.theme-dark .pa-intro{
+  background:
+    radial-gradient(circle at 88% 15%,rgba(213,173,95,.1),transparent 30%),
+    linear-gradient(110deg,rgba(48,35,58,.98),rgba(29,22,36,.98))!important;
+}
+
+html.theme-dark h1,
+html.theme-dark h2,
+html.theme-dark h3,
+html.theme-dark h4,
+html.theme-dark b,
+html.theme-dark strong{
+  color:#f0e6f4;
+}
+
+html.theme-dark p,
+html.theme-dark span,
+html.theme-dark small{
+  color:#bcaebf;
+}
+
+html.theme-dark .pa-card h3,
+html.theme-dark .pa-intro h2,
+html.theme-dark .staff-large-head h3,
+html.theme-dark .topsites-card h3,
+html.theme-dark .pa-top-partners-title,
+html.theme-dark .forum-title,
+html.theme-dark .presentation-forum-link{
+  color:#d0acdF!important;
+}
+
+html.theme-dark .chip,
+html.theme-dark .chips span,
+html.theme-dark .badge,
+html.theme-dark .pa-links span{
+  background:rgba(255,255,255,.055)!important;
+  border-color:rgba(211,178,224,.16)!important;
+  color:#d8cadc!important;
+}
+
+html.theme-dark .profile-switch-card,
+html.theme-dark .profile-dropdown,
+html.theme-dark .profile-stat-link,
+html.theme-dark .switcheroo-character{
+  background:#281f31!important;
+  border-color:#4b3c55!important;
+  color:#eee5f1!important;
+}
+
+html.theme-dark .profile-stat-link:hover,
+html.theme-dark .switcheroo-character:hover{
+  background:#33283d!important;
+}
+
+html.theme-dark .last-avatar{
+  border-color:#33283d!important;
+  box-shadow:0 0 0 1px #6c5478!important;
+}
+
+html.theme-dark .footer-moon-disc{
+  filter:drop-shadow(0 0 18px rgba(221,196,237,.38));
+}
+
+html.theme-dark .banner{
+  filter:brightness(.72) saturate(.9) contrast(1.06);
+}
+
+html.theme-dark .category-character,
+html.theme-dark .qeel-character{
+  filter:brightness(.78) saturate(.88);
+}
+
+/* vite les animations fortes pour les personnes concernes */
+
+@media (prefers-reduced-motion:reduce){
+  body,
+  .nav,
+  .banner,
+  .pa,
+  .pa-card,
+  .pa-intro,
+  .category,
+  .forum,
+  .uniform-card,
+  .qeel,
+  .footer,
+  .icon-mode .switch::after{
+    transition:none!important;
+  }
+}
+
+/* =========================================================
+   AURORA V71  MODE SOMBRE COMPLET
+   Toutes les surfaces claires sont remplaces dans le thme nuit.
+   ========================================================= */
+
+html.theme-dark{
+  --aurora-bg:#120e17;
+  --aurora-surface:#221a29;
+  --aurora-surface-2:#2b2133;
+  --aurora-surface-3:#34283d;
+  --aurora-text:#f2eaf5;
+  --aurora-text-soft:#bcaebf;
+  --aurora-border:#4d3d58;
+  --aurora-purple:#d1addf;
+  --aurora-gold:#d5ad68;
+  --aurora-shadow:0 20px 50px rgba(0,0,0,.38);
+}
+
+/* Fond gnral */
+
+html.theme-dark body{
+  background:
+    radial-gradient(circle at 12% 4%,rgba(121,80,146,.2),transparent 27%),
+    radial-gradient(circle at 88% 10%,rgba(210,169,93,.08),transparent 24%),
+    linear-gradient(180deg,#18111f 0%,#100c14 58%,#0d0a11 100%)!important;
+  color:var(--aurora-text)!important;
+}
+
+/* Toutes les grandes surfaces */
+
+html.theme-dark :is(
+  .nav,
+  .pa,
+  .pa-complete,
+  .category,
+  .qeel,
+  .footer,
+  .aurora-footer-content,
+  .credit,
+  .forum-wrapper
+){
+  border-color:rgba(205,170,220,.18)!important;
+  color:var(--aurora-text)!important;
+}
+
+/* Cartes, blocs et panneaux */
+
+html.theme-dark :is(
+  .pa-card,
+  .pa-intro,
+  .weather,
+  .weather-card-v22,
+  .topsites-card,
+  .topsites-icons-card,
+  .posts,
+  .posts-wide,
+  .pred-wide,
+  .pred-showcase,
+  .pred-big,
+  .staff-card,
+  .staff-card-large,
+  .staff-side-visual,
+  .staff-large-person,
+  .forum,
+  .uniform-card,
+  .rp-zone-card,
+  .qbox,
+  .panel,
+  .qeel .bloc,
+  .profile-switch-card,
+  .profile-dropdown,
+  .profile-main,
+  .profile-stats,
+  .profile-links,
+  .notification-panel,
+  .notification-panel-head,
+  .notification-list,
+  .notification-item,
+  .switcheroo-character,
+  .switcheroo-add,
+  .footer-credits,
+  .footer-navigation,
+  .footer-bottom
+){
+  background:
+    linear-gradient(145deg,rgba(47,35,57,.98),rgba(28,21,35,.98))!important;
+  border-color:rgba(196,159,212,.2)!important;
+  box-shadow:
+    0 18px 42px rgba(0,0,0,.34),
+    inset 0 0 0 1px rgba(255,255,255,.025)!important;
+  color:var(--aurora-text)!important;
+}
+
+/* PA complte */
+
+html.theme-dark .pa.pa-complete{
+  background:
+    radial-gradient(circle at 8% 8%,rgba(218,179,104,.07),transparent 26%),
+    linear-gradient(145deg,rgba(39,29,47,.98),rgba(24,18,30,.98))!important;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.48),
+    inset 0 0 0 5px rgba(255,255,255,.018)!important;
+}
+
+html.theme-dark .pa.pa-complete::before{
+  background:linear-gradient(135deg,#302338,#1d1724)!important;
+  color:#dfbb75!important;
+  border-color:rgba(223,187,117,.36)!important;
+}
+
+/* En-ttes et zones de catgories */
+
+html.theme-dark :is(
+  .cathead,
+  .cathead-roleplay,
+  .cathead-admin,
+  .cathead-hrp,
+  .cathead-presentations,
+  .rp-title-decorated,
+  .pred-head,
+  .staff-large-head,
+  .topsites-head,
+  .qeel-toolbar,
+  .qeel-toolbar-title
+){
+  background:
+    linear-gradient(135deg,rgba(61,44,72,.98),rgba(35,26,42,.98))!important;
+  border-color:rgba(210,175,224,.18)!important;
+  color:#f1e8f4!important;
+}
+
+/* Forums et sous-forums */
+
+html.theme-dark .forums,
+html.theme-dark .uniform-grid,
+html.theme-dark .rp-zone-grid,
+html.theme-dark .qgrid{
+  background:transparent!important;
+}
+
+html.theme-dark :is(.forum,.uniform-card,.rp-zone-card){
+  background:
+    radial-gradient(circle at 92% 12%,rgba(199,159,216,.06),transparent 28%),
+    linear-gradient(145deg,#2b2133,#1c1622)!important;
+}
+
+html.theme-dark :is(.forum:hover,.uniform-card:hover,.rp-zone-card:hover){
+  background:
+    radial-gradient(circle at 92% 12%,rgba(216,179,232,.1),transparent 30%),
+    linear-gradient(145deg,#33273c,#211927)!important;
+  border-color:rgba(211,174,226,.34)!important;
+}
+
+/* Derniers messages */
+
+html.theme-dark :is(.last,.ulast,.last-rich,.ulast-rich){
+  background:rgba(16,12,20,.4)!important;
+  border-color:rgba(203,166,218,.16)!important;
+  color:#eee5f1!important;
+}
+
+html.theme-dark :is(.last-rich b,.ulast-rich b,.last-rich a,.ulast-rich a){
+  color:#ecdff1!important;
+}
+
+html.theme-dark :is(.last-rich small,.ulast-rich small,.ucopy,.piccopy,.sub){
+  color:#a99baa!important;
+}
+
+/* Profil, switcheroo, notifications */
+
+html.theme-dark .profile-switch-card,
+html.theme-dark .profile-dropdown{
+  background:#241b2c!important;
+}
+
+html.theme-dark :is(
+  .profile-stat-link,
+  .profile-links a,
+  .switcheroo-character,
+  .switcheroo-add,
+  .notification-item,
+  .notification-footer-link,
+  .notification-close
+){
+  background:#2b2133!important;
+  border-color:#4a3a54!important;
+  color:#eee5f1!important;
+}
+
+html.theme-dark :is(
+  .profile-stat-link:hover,
+  .profile-links a:hover,
+  .switcheroo-character:hover,
+  .switcheroo-add:hover,
+  .notification-item:hover,
+  .notification-footer-link:hover
+){
+  background:#382a42!important;
+  border-color:#6a5276!important;
+}
+
+html.theme-dark .notification-panel-head{
+  background:#1f1826!important;
+}
+
+html.theme-dark .notification-dot{
+  box-shadow:0 0 0 4px rgba(209,173,223,.12)!important;
+}
+
+/* Boutons, badges, chips et liens */
+
+html.theme-dark :is(
+  button,
+  .btn,
+  .badge,
+  .chip,
+  .chips span,
+  .pa-links span,
+  .qeel-tool,
+  .topsite-icon-link,
+  .presentation-forum-link,
+  .pa-partner,
+  .partner
+){
+  background:rgba(255,255,255,.055)!important;
+  border-color:rgba(211,177,225,.18)!important;
+  color:#e8dced!important;
+}
+
+html.theme-dark :is(
+  button:hover,
+  .btn:hover,
+  .chip:hover,
+  .chips span:hover,
+  .pa-links span:hover,
+  .qeel-tool:hover,
+  .topsite-icon-link:hover,
+  .presentation-forum-link:hover
+){
+  background:rgba(211,174,226,.11)!important;
+  border-color:rgba(220,184,233,.38)!important;
+  color:#fff6ff!important;
+}
+
+/* Textes */
+
+html.theme-dark :is(
+  h1,h2,h3,h4,h5,h6,
+  .forum-title,
+  .presentation-forum-link,
+  .pa-top-partners-title,
+  .footer-credits-heading,
+  .footer-brand,
+  .qeel-toolbar-title,
+  .admin-title-mini-deco
+){
+  color:#f1e7f5!important;
+}
+
+html.theme-dark :is(
+  p,
+  small,
+  .ucopy,
+  .piccopy,
+  .notification-content,
+  .profile-info span,
+  .switcheroo-character span,
+  .footer-tagline,
+  .footer-credits-textarea
+){
+  color:#b8a9bc!important;
+}
+
+html.theme-dark a{
+  color:#d7b9e3;
+}
+
+html.theme-dark a:hover{
+  color:#efd7a1!important;
+}
+
+/* Champs et zones de texte */
+
+html.theme-dark :is(input,textarea,select){
+  background:#1b151f!important;
+  border-color:#4b3b55!important;
+  color:#f1e8f4!important;
+}
+
+html.theme-dark :is(input,textarea,select)::placeholder{
+  color:#928497!important;
+}
+
+/* lments visuels qui gardaient un voile blanc */
+
+html.theme-dark :is(
+  .pa-card::before,
+  .pa-intro::before,
+  .staff-card-large::before,
+  .staff-side-visual::before,
+  .topsites-card::before
+){
+  border-color:rgba(218,177,106,.09)!important;
+}
+
+html.theme-dark .staff-side-visual::after{
+  background:
+    radial-gradient(circle at 90% 20%,rgba(161,116,184,.18),transparent 32%),
+    linear-gradient(145deg,rgba(43,31,52,.97),rgba(25,19,31,.98))!important;
+}
+
+html.theme-dark .pa-card.event.event-large::after{
+  background:
+    linear-gradient(180deg,rgba(16,12,20,.08) 0%,rgba(16,12,20,.24) 44%,rgba(16,12,20,.82) 78%,rgba(12,9,15,.98) 100%)!important;
+}
+
+html.theme-dark .pa-card.event.event-large .event-text button{
+  background:#2d2235!important;
+  border-color:rgba(231,206,240,.34)!important;
+  color:#f2e8f5!important;
+}
+
+/* QEEL */
+
+html.theme-dark .qeel{
+  background:
+    radial-gradient(circle at 15% 8%,rgba(148,103,169,.12),transparent 28%),
+    linear-gradient(145deg,#261c2e,#17121c)!important;
+}
+
+html.theme-dark :is(.qbox,.qbox-last-member,.qbox-member-overview){
+  background:rgba(255,255,255,.035)!important;
+  border-color:rgba(210,174,224,.16)!important;
+}
+
+html.theme-dark :is(.qeel-count-line,.names,.newmember,.groups){
+  color:#d8cadc!important;
+}
+
+/* Footer */
+
+html.theme-dark .footer,
+html.theme-dark .aurora-footer-immersive{
+  background:
+    radial-gradient(circle at 50% 0%,rgba(101,70,119,.18),transparent 34%),
+    linear-gradient(180deg,#1a1320,#0e0a12)!important;
+  color:#e9dfee!important;
+}
+
+html.theme-dark .footer-credits-textarea{
+  background:rgba(255,255,255,.04)!important;
+  border-color:rgba(208,170,221,.15)!important;
+}
+
+/* Navigation */
+
+html.theme-dark .nav{
+  background:rgba(22,16,28,.96)!important;
+  border-color:rgba(206,168,220,.18)!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.42)!important;
+}
+
+html.theme-dark :is(.nav .menu a,.nav .tool,.nav-actions button){
+  color:#eee3f2!important;
+}
+
+/* Visuels et avatars */
+
+html.theme-dark .banner{
+  filter:brightness(.68) saturate(.82) contrast(1.08)!important;
+}
+
+html.theme-dark :is(
+  .category-character,
+  .qeel-character,
+  .category-admin-character,
+  .category-hrp-character,
+  .category-presentations-character
+){
+  filter:brightness(.74) saturate(.82)!important;
+}
+
+html.theme-dark :is(.last-avatar,.av,.profile-avatar-large,.switcheroo-avatar){
+  border-color:#574561!important;
+  box-shadow:0 0 0 1px rgba(211,174,225,.24)!important;
+}
+
+/* Neutralisation finale des blancs rsiduels les plus frquents */
+
+html.theme-dark [style*="background:#fff"],
+html.theme-dark [style*="background: #fff"],
+html.theme-dark [style*="background:white"],
+html.theme-dark [style*="background: white"]{
+  background:#2a2032!important;
+}
+
+html.theme-dark [style*="color:#291f31"],
+html.theme-dark [style*="color: #291f31"]{
+  color:#f1e8f4!important;
+}
+
+/* =========================================================
+   AURORA V71C  CORRECTIONS CIBLES SANS CASSER LES CATGORIES
+   ========================================================= */
+
+/* Retire uniquement le grand fond extrieur des catgories.
+   Les dimensions, marges, paddings et structures restent intactes. */
+
+html.theme-dark .category{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+
+/* Conserve les en-ttes et les grilles tels quels pour viter
+   de casser la mise en page des catgories. */
+
+/* PA : blocs encore trop clairs */
+
+html.theme-dark .pred-showcase{
+  background:#18121e!important;
+  border-color:rgba(196,159,212,.14)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.28)!important;
+}
+
+html.theme-dark .pred-big{
+  background:linear-gradient(180deg,#281e30,#17111c)!important;
+  border-color:rgba(196,159,212,.13)!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .staff-side-visual{
+  background:#19121f!important;
+  border-color:rgba(196,159,212,.14)!important;
+}
+
+html.theme-dark .staff-side-visual::after{
+  background:
+    radial-gradient(circle at 90% 20%,rgba(146,101,168,.11),transparent 32%),
+    linear-gradient(145deg,#221929,#16101b)!important;
+}
+
+html.theme-dark .topsites-icons-card{
+  background:#19121f!important;
+  border-color:rgba(196,159,212,.14)!important;
+  box-shadow:none!important;
+}
+
+/* Profil : retire les blancs et les doubles fonds */
+
+html.theme-dark .profile-switch-card{
+  background:#1a141f!important;
+  border-color:rgba(196,159,212,.18)!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.32)!important;
+}
+
+html.theme-dark .profile-main{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .profile-dropdown{
+  background:#15101a!important;
+  border-color:rgba(196,159,212,.18)!important;
+}
+
+html.theme-dark .profile-stats{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .profile-stat-link{
+  background:#241b2b!important;
+  border-color:#554260!important;
+  box-shadow:none!important;
+}
+
+/* Les deux boutons blancs de la navigation */
+
+html.theme-dark .search-btn,
+html.theme-dark .notification-btn{
+  background:#1d1623!important;
+  border:1px solid rgba(196,159,212,.18)!important;
+  color:#d8bde3!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .search-btn:hover,
+html.theme-dark .notification-btn:hover{
+  background:#2a2032!important;
+  border-color:rgba(218,178,233,.34)!important;
+}
+
+/* Dernier inscrit : retire uniquement le fond rectangulaire clair */
+
+html.theme-dark .qbox-last-member{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .qbox-last-member > *{
+  background:transparent!important;
+}
+
+/* Footer : retire les deux bandes claires sans modifier la disposition */
+
+html.theme-dark .footer-navigation{
+  border-color:transparent!important;
+}
+
+html.theme-dark .footer-bottom{
+  border-left-color:transparent!important;
+  border-right-color:transparent!important;
+  border-bottom-color:transparent!important;
+  border-top-color:rgba(213,176,226,.1)!important;
+}
+
+/* Cartes de forums : harmonisation sombre, sans toucher  leur gomtrie */
+
+html.theme-dark .forum,
+html.theme-dark .uniform-card,
+html.theme-dark .rp-zone-card,
+html.theme-dark .picforum,
+html.theme-dark .editorial{
+  background:linear-gradient(145deg,#211824,#17111c)!important;
+  border-color:rgba(197,159,212,.16)!important;
+  box-shadow:0 9px 22px rgba(0,0,0,.22)!important;
+}
+
+html.theme-dark .forum:hover,
+html.theme-dark .uniform-card:hover,
+html.theme-dark .rp-zone-card:hover,
+html.theme-dark .picforum:hover,
+html.theme-dark .editorial:hover{
+  background:linear-gradient(145deg,#2a1f32,#1b1421)!important;
+  border-color:rgba(213,174,226,.28)!important;
+}
+
+/* Derniers messages */
+
+html.theme-dark .last,
+html.theme-dark .ulast,
+html.theme-dark .last-rich,
+html.theme-dark .ulast-rich{
+  background:#130f18!important;
+  border-color:rgba(203,166,218,.14)!important;
+  box-shadow:none!important;
+}
+
+/* Rduit les contrastes des blocs secondaires */
+
+html.theme-dark .qbox,
+html.theme-dark .panel,
+html.theme-dark .qeel .bloc{
+  background:rgba(255,255,255,.025)!important;
+  border-color:rgba(210,174,224,.12)!important;
+  box-shadow:none!important;
+}
+
+/* =========================================================
+   AURORA V71D  SUPPRESSION DES DERNIRES ZONES CLAIRES
+   ========================================================= */
+
+/* Bouton clair/sombre : la capsule blanche devient sombre */
+
+html.theme-dark .icon-mode{
+  background:#1c1522!important;
+  border:1px solid rgba(196,159,212,.18)!important;
+  box-shadow:none!important;
+  color:#d8bde3!important;
+}
+
+/* Le rail reste lisible sans fond blanc autour */
+
+html.theme-dark .icon-mode .switch{
+  border-color:rgba(221,185,234,.22)!important;
+}
+
+/* Navigation : aucune action ne conserve de fond blanc */
+
+html.theme-dark .nav-actions .tool,
+html.theme-dark .nav-actions button{
+  background:#1c1522!important;
+  border-color:rgba(196,159,212,.18)!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .nav-actions .tool:hover,
+html.theme-dark .nav-actions button:hover{
+  background:#281e30!important;
+}
+
+/* Bandes claires de la PA : fondues dans le fond gnral */
+
+html.theme-dark .pred-showcase,
+html.theme-dark .staff-side-visual,
+html.theme-dark .topsites-icons-card,
+html.theme-dark .posts-wide,
+html.theme-dark .pred-wide{
+  background:#17111c!important;
+  border-color:rgba(196,159,212,.12)!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .pred-showcase::before,
+html.theme-dark .staff-side-visual::before,
+html.theme-dark .topsites-icons-card::before,
+html.theme-dark .posts-wide::before,
+html.theme-dark .pred-wide::before{
+  border-color:rgba(218,177,106,.06)!important;
+}
+
+/* Cartes internes moins contrastes pour supprimer l'effet de bandes */
+
+html.theme-dark .pred-big{
+  background:#201726!important;
+  border-color:rgba(196,159,212,.12)!important;
+}
+
+html.theme-dark .staff-large-person{
+  background:#201726!important;
+  border-color:rgba(196,159,212,.12)!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .topsite-icon-link{
+  background:#201726!important;
+  border-color:rgba(196,159,212,.12)!important;
+}
+
+/* Profil : le bloc des statistiques ne forme plus une bande claire */
+
+html.theme-dark .profile-dropdown{
+  background:#140f19!important;
+}
+
+html.theme-dark .profile-stats,
+html.theme-dark .switcheroo-list,
+html.theme-dark .profile-links{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .profile-stat-link{
+  background:#201726!important;
+}
+
+/* Dernier inscrit : suppression du panneau rectangulaire plus clair */
+
+html.theme-dark .qbox-last-member,
+html.theme-dark .qbox-last-member .newmember{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+
+/* Footer : aucune grande bande pleine */
+
+html.theme-dark .footer-navigation,
+html.theme-dark .footer-bottom{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .footer-navigation{
+  border:0!important;
+}
+
+html.theme-dark .footer-bottom{
+  border-left:0!important;
+  border-right:0!important;
+  border-bottom:0!important;
+  border-top:1px solid rgba(213,176,226,.08)!important;
+}
+
+/* QEEL : enlve les aplats plus clairs en forme de bande */
+
+html.theme-dark .qeel-content,
+html.theme-dark .qgrid,
+html.theme-dark .qbox{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .qbox{
+  border-color:rgba(210,174,224,.1)!important;
+}
+
+/* Scurit : neutralise les deux blancs les plus probables */
+
+html.theme-dark .search-btn,
+html.theme-dark .notification-btn{
+  background:#1c1522!important;
+  color:#d8bde3!important;
+}
+
+html.theme-dark .search-btn svg,
+html.theme-dark .notification-btn svg,
+html.theme-dark .search-btn i,
+html.theme-dark .notification-btn i{
+  color:#d8bde3!important;
+  fill:currentColor!important;
+}
+
+/* Harmonisation des bandes internes restantes */
+
+html.theme-dark .pa-card,
+html.theme-dark .uniform-card,
+html.theme-dark .rp-zone-card,
+html.theme-dark .forum{
+  background-color:#1b1421!important;
+}
+
+html.theme-dark .pa-card:hover,
+html.theme-dark .uniform-card:hover,
+html.theme-dark .rp-zone-card:hover,
+html.theme-dark .forum:hover{
+  background-color:#241a2c!important;
+}
+
+/* =========================================================
+   AURORA V71E  SUPPRESSION DES BANDES VISUELLES RSIDUELLES
+   Modifications uniquement sur la maquette UI.
+   ========================================================= */
+
+/* --- FOOTER : plus aucune bande pleine --- */
+
+html.theme-dark .footer-navigation,
+html.theme-dark .footer-bottom,
+html.theme-dark .footer-credits,
+html.theme-dark .footer-credits-heading,
+html.theme-dark .footer-credits-textarea{
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .footer-navigation,
+html.theme-dark .footer-bottom{
+  border:0!important;
+}
+
+html.theme-dark .footer-bottom{
+  border-top:1px solid rgba(209,171,222,.08)!important;
+}
+
+html.theme-dark .footer-credits{
+  border:0!important;
+}
+
+html.theme-dark .footer-credits-textarea{
+  border:1px solid rgba(209,171,222,.15)!important;
+}
+
+/* --- TITRES DE CATGORIES : retire la grande barre derrire le titre --- */
+
+html.theme-dark .cathead,
+html.theme-dark .cat-title-wrap,
+html.theme-dark .cathead-roleplay,
+html.theme-dark .cathead-admin,
+html.theme-dark .cathead-hrp,
+html.theme-dark .cathead-presentations,
+html.theme-dark .rp-title-decorated{
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .cathead,
+html.theme-dark .cathead-roleplay,
+html.theme-dark .cathead-admin,
+html.theme-dark .cathead-hrp,
+html.theme-dark .cathead-presentations{
+  border:0!important;
+}
+
+/* garde seulement le dcor fin autour du texte */
+
+html.theme-dark .cat-title-wrap{
+  border-color:rgba(205,166,220,.12)!important;
+}
+
+/* --- PA : Prdfinis / Staff / Top-sites sans sparation en bande --- */
+
+html.theme-dark .pred-wide,
+html.theme-dark .pred-showcase,
+html.theme-dark .staff-side-visual,
+html.theme-dark .topsites-icons-card,
+html.theme-dark .topsites-card,
+html.theme-dark .posts-wide{
+  background:#17111c!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .pred-wide::before,
+html.theme-dark .pred-wide::after,
+html.theme-dark .pred-showcase::before,
+html.theme-dark .pred-showcase::after,
+html.theme-dark .staff-side-visual::before,
+html.theme-dark .topsites-icons-card::before,
+html.theme-dark .topsites-icons-card::after,
+html.theme-dark .topsites-card::before,
+html.theme-dark .topsites-card::after{
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border-color:transparent!important;
+}
+
+html.theme-dark .pred-head,
+html.theme-dark .staff-large-head,
+html.theme-dark .topsites-head{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+/* cartes internes uniformes */
+
+html.theme-dark .pred-big,
+html.theme-dark .staff-large-person,
+html.theme-dark .topsite-icon-link{
+  background:#1d1623!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border-color:rgba(203,165,218,.12)!important;
+}
+
+/* --- PROFIL : retire les bandes au-dessus et sous la carte --- */
+
+html.theme-dark .profile-switch-card,
+html.theme-dark .profile-main,
+html.theme-dark .profile-dropdown,
+html.theme-dark .profile-stats,
+html.theme-dark .switcheroo-title,
+html.theme-dark .switcheroo-list,
+html.theme-dark .profile-links{
+  background:#17111c!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .profile-main,
+html.theme-dark .profile-stats,
+html.theme-dark .switcheroo-title,
+html.theme-dark .switcheroo-list,
+html.theme-dark .profile-links{
+  border:0!important;
+}
+
+html.theme-dark .profile-switch-card{
+  border:1px solid rgba(203,165,218,.16)!important;
+}
+
+html.theme-dark .profile-dropdown{
+  border:1px solid rgba(203,165,218,.16)!important;
+}
+
+html.theme-dark .profile-stat-link{
+  background:#1d1623!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border-color:rgba(203,165,218,.14)!important;
+}
+
+/* vite la bande blanche du bloc d'ajout */
+
+html.theme-dark .profile-dropdown .switcheroo-add{
+  background:#1d1623!important;
+  border-color:rgba(203,165,218,.18)!important;
+}
+
+/* --- NAVIGATION : aucun fond blanc rsiduel autour des outils --- */
+
+html.theme-dark .nav-actions,
+html.theme-dark .tools{
+  background:transparent!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .search-btn,
+html.theme-dark .notification-btn,
+html.theme-dark .icon-mode{
+  background:#19121f!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  border:1px solid rgba(203,165,218,.16)!important;
+}
+
+/* --- neutralisation des halos rectangulaires internes --- */
+
+html.theme-dark .pa-card::before,
+html.theme-dark .pa-card::after,
+html.theme-dark .footer-navigation::before,
+html.theme-dark .footer-navigation::after,
+html.theme-dark .footer-bottom::before,
+html.theme-dark .footer-bottom::after,
+html.theme-dark .footer-credits::before,
+html.theme-dark .footer-credits::after{
+  box-shadow:none!important;
+}
+
+/* mme tonalit partout pour supprimer l'effet de bande */
+
+html.theme-dark .pa-card,
+html.theme-dark .footer,
+html.theme-dark .aurora-footer-content{
+  --band-dark:#17111c;
+}
+
+/* =========================================================
+   AURORA V71F  DERNIERS BLOCS CLAIRS CORRIGS
+   ========================================================= */
+
+/* FOOTER : bandes totalement fondues dans le fond */
+
+html.theme-dark .footer-navigation,
+html.theme-dark .footer-bottom{
+  background:#100c14!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .footer-navigation{
+  padding-top:0!important;
+  padding-bottom:0!important;
+}
+
+html.theme-dark .footer-bottom{
+  border-top:1px solid rgba(205,166,220,.07)!important;
+}
+
+/* CRDITS : retire le grand rectangle plus clair */
+
+html.theme-dark .footer-credits{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .footer-credits-textarea{
+  background:#17111c!important;
+  background-image:none!important;
+  border:1px solid rgba(205,166,220,.14)!important;
+  box-shadow:none!important;
+}
+
+/* PRDFINIS : retire le fond clair derrire les quatre cartes */
+
+html.theme-dark .pred-showcase{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .pred-big{
+  background:#18121e!important;
+  background-image:none!important;
+  border:1px solid rgba(205,166,220,.10)!important;
+  box-shadow:none!important;
+}
+
+/* PROFIL : retire les bandes internes trop claires */
+
+html.theme-dark .profile-dropdown{
+  background:#100c14!important;
+  background-image:none!important;
+  border:1px solid rgba(205,166,220,.16)!important;
+  box-shadow:0 18px 42px rgba(0,0,0,.45)!important;
+}
+
+html.theme-dark .profile-stats,
+html.theme-dark .switcheroo-title,
+html.theme-dark .switcheroo-list,
+html.theme-dark .profile-links{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .switcheroo-title{
+  border-top:1px solid rgba(205,166,220,.07)!important;
+  border-bottom:1px solid rgba(205,166,220,.07)!important;
+  padding-top:7px!important;
+  padding-bottom:7px!important;
+}
+
+html.theme-dark .switcheroo-character{
+  background:#18121e!important;
+  background-image:none!important;
+  border:1px solid rgba(205,166,220,.14)!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .switcheroo-character:hover{
+  background:#211827!important;
+}
+
+html.theme-dark .profile-stat-link{
+  background:#18121e!important;
+  background-image:none!important;
+  border:1px solid rgba(205,166,220,.14)!important;
+  box-shadow:none!important;
+}
+
+/* vite toute bande parasite cre par pseudo-lments */
+
+html.theme-dark .footer-navigation::before,
+html.theme-dark .footer-navigation::after,
+html.theme-dark .footer-bottom::before,
+html.theme-dark .footer-bottom::after,
+html.theme-dark .footer-credits::before,
+html.theme-dark .footer-credits::after,
+html.theme-dark .pred-showcase::before,
+html.theme-dark .pred-showcase::after,
+html.theme-dark .profile-dropdown::before,
+html.theme-dark .profile-dropdown::after{
+  content:none!important;
+  display:none!important;
+}
+
+/* =========================================================
+   AURORA V71G  SUPPRESSION FORCE DES BANDES RESTANTES
+   ========================================================= */
+
+/* FOOTER IMMERSIF : un seul fond continu */
+
+html.theme-dark .aurora-footer-immersive,
+html.theme-dark .aurora-footer-content{
+  background:#100c14!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .aurora-footer-content > *,
+html.theme-dark .footer-navigation,
+html.theme-dark .footer-bottom{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border-left:0!important;
+  border-right:0!important;
+  border-bottom:0!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .footer-navigation{
+  border-top:0!important;
+}
+
+html.theme-dark .footer-bottom{
+  border-top:1px solid rgba(205,166,220,.06)!important;
+}
+
+/* FOOTER CRDITS : un seul fond continu */
+
+html.theme-dark .footer,
+html.theme-dark .footer-credits{
+  background:#100c14!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .footer-credits-heading{
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .footer-credits-textarea{
+  background:#15101a!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+
+/* PRDFINIS : retire la bande derrire les cartes */
+
+html.theme-dark .pred-wide{
+  background:#17111c!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .pred-showcase{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .pred-showcase > .pred-big{
+  background:#17111c!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+
+/* PROFIL : un seul fond, aucune bande horizontale */
+
+html.theme-dark .profile-switch-card,
+html.theme-dark .profile-dropdown{
+  background:#100c14!important;
+  background-image:none!important;
+}
+
+html.theme-dark .profile-dropdown > *,
+html.theme-dark .profile-stats,
+html.theme-dark .switcheroo-title,
+html.theme-dark .switcheroo-list,
+html.theme-dark .switcheroo-add,
+html.theme-dark .profile-links{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .switcheroo-title{
+  border:0!important;
+  padding-top:5px!important;
+  padding-bottom:5px!important;
+}
+
+html.theme-dark .switcheroo-character,
+html.theme-dark .profile-stat-link{
+  background:#17111c!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+
+/* Neutralise tout pseudo-lment pouvant recrer une bande */
+
+html.theme-dark .aurora-footer-content::before,
+html.theme-dark .aurora-footer-content::after,
+html.theme-dark .footer-navigation::before,
+html.theme-dark .footer-navigation::after,
+html.theme-dark .footer-bottom::before,
+html.theme-dark .footer-bottom::after,
+html.theme-dark .footer::before,
+html.theme-dark .footer::after,
+html.theme-dark .footer-credits::before,
+html.theme-dark .footer-credits::after,
+html.theme-dark .pred-wide::before,
+html.theme-dark .pred-wide::after,
+html.theme-dark .pred-showcase::before,
+html.theme-dark .pred-showcase::after,
+html.theme-dark .profile-dropdown::before,
+html.theme-dark .profile-dropdown::after{
+  content:none!important;
+  display:none!important;
+  background:none!important;
+  box-shadow:none!important;
+}
+
+/* =========================================================
+   AURORA V71H  CORRECTION ULTRA CIBLE DES BANDES
+   ========================================================= */
+
+/* FOOTER : neutralisation avec forte spcificit */
+
+html.theme-dark body footer.aurora-footer-immersive,
+html.theme-dark body footer.aurora-footer-immersive .aurora-footer-content,
+html.theme-dark body footer.aurora-footer-immersive .aurora-footer-content nav.footer-navigation,
+html.theme-dark body footer.aurora-footer-immersive .aurora-footer-content .footer-bottom{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:none!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
+
+html.theme-dark body footer.aurora-footer-immersive .aurora-footer-content .footer-bottom{
+  border-top:1px solid rgba(205,166,220,.06)!important;
+}
+
+/* CRDITS : suppression du grand rectangle extrieur */
+
+html.theme-dark body footer.footer,
+html.theme-dark body footer.footer .footer-credits,
+html.theme-dark body footer.footer .footer-credits-heading{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:none!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
+
+html.theme-dark body footer.footer .footer-credits-textarea{
+  background:#0f0b13!important;
+  background-image:none!important;
+  border:1px solid rgba(205,166,220,.12)!important;
+  box-shadow:none!important;
+}
+
+/* QEEL : barre LIENS UTILES retire */
+
+html.theme-dark body .qeel .qeel-content .qeel-toolbar,
+html.theme-dark body .qeel .qeel-content .qeel-toolbar-title{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:none!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
+
+/* PRDFINIS : aucune bande derrire ou autour des cartes */
+
+html.theme-dark body .pa.pa-complete article.pa-card.pred-wide,
+html.theme-dark body .pa.pa-complete article.pa-card.pred-wide .pred-showcase{
+  background:transparent!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:none!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
+
+html.theme-dark body .pa.pa-complete article.pa-card.pred-wide .pred-showcase .pred-big{
+  background:#100c14!important;
+  background-image:none!important;
+  border:1px solid rgba(205,166,220,.10)!important;
+  box-shadow:none!important;
+}
+
+/* PROFIL : aucune bande extrieure ou intermdiaire */
+
+html.theme-dark body nav.nav .profile-switch-card,
+html.theme-dark body nav.nav .profile-switch-card .profile-main,
+html.theme-dark body nav.nav .profile-switch-card .profile-dropdown,
+html.theme-dark body nav.nav .profile-switch-card .profile-dropdown .profile-stats,
+html.theme-dark body nav.nav .profile-switch-card .profile-dropdown .switcheroo-title,
+html.theme-dark body nav.nav .profile-switch-card .profile-dropdown .switcheroo-list,
+html.theme-dark body nav.nav .profile-switch-card .profile-dropdown .switcheroo-add,
+html.theme-dark body nav.nav .profile-switch-card .profile-dropdown .profile-links{
+  background:#100c14!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark body nav.nav .profile-switch-card .profile-main,
+html.theme-dark body nav.nav .profile-switch-card .profile-dropdown .profile-stats,
+html.theme-dark body nav.nav .profile-switch-card .profile-dropdown .switcheroo-title,
+html.theme-dark body nav.nav .profile-switch-card .profile-dropdown .switcheroo-list,
+html.theme-dark body nav.nav .profile-switch-card .profile-dropdown .profile-links{
+  border:none!important;
+}
+
+html.theme-dark body nav.nav .profile-switch-card .profile-dropdown .profile-stat-link,
+html.theme-dark body nav.nav .profile-switch-card .profile-dropdown .switcheroo-character{
+  background:#17111c!important;
+  background-image:none!important;
+  border:1px solid rgba(205,166,220,.12)!important;
+  box-shadow:none!important;
+}
+
+/* Pseudo-lments responsables de bandes ventuelles */
+
+html.theme-dark body footer.aurora-footer-immersive *,
+html.theme-dark body footer.footer *,
+html.theme-dark body .qeel .qeel-toolbar *,
+html.theme-dark body .pa .pred-wide *,
+html.theme-dark body nav.nav .profile-switch-card *{
+  --band-bg:transparent;
+}
+
+html.theme-dark body footer.aurora-footer-immersive .footer-navigation::before,
+html.theme-dark body footer.aurora-footer-immersive .footer-navigation::after,
+html.theme-dark body footer.aurora-footer-immersive .footer-bottom::before,
+html.theme-dark body footer.aurora-footer-immersive .footer-bottom::after,
+html.theme-dark body footer.footer .footer-credits::before,
+html.theme-dark body footer.footer .footer-credits::after,
+html.theme-dark body .qeel .qeel-toolbar::before,
+html.theme-dark body .qeel .qeel-toolbar::after,
+html.theme-dark body .pa .pred-wide::before,
+html.theme-dark body .pa .pred-wide::after,
+html.theme-dark body nav.nav .profile-dropdown::before,
+html.theme-dark body nav.nav .profile-dropdown::after{
+  content:none!important;
+  display:none!important;
+}
+
+/* =========================================================
+   AURORA V71I  RESTAURATION DES FONDS UTILES
+   ========================================================= */
+
+/* FOOTER PRINCIPAL :
+   remet un vrai panneau sombre derrire partenaires, coups de cur,
+   meilleur membre, meilleur RP et crdits, sans recrer une bande plate. */
+
+html.theme-dark body footer.footer{
+  background:
+    radial-gradient(circle at 18% 0%,rgba(116,77,137,.11),transparent 31%),
+    linear-gradient(145deg,#18121e,#0f0b13)!important;
+  border:1px solid rgba(205,166,220,.13)!important;
+  border-radius:24px!important;
+  box-shadow:
+    0 20px 48px rgba(0,0,0,.34),
+    inset 0 0 0 1px rgba(255,255,255,.018)!important;
+}
+
+html.theme-dark body footer.footer .footer-credits{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+/* Le champ crdits reste lgrement distinct et lisible */
+
+html.theme-dark body footer.footer .footer-credits-textarea{
+  background:#100c14!important;
+  border:1px solid rgba(205,166,220,.15)!important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.015)!important;
+}
+
+/* QEEL  LIENS UTILES :
+   remet le fond arrondi du bandeau, mais sans le grand aplat clair. */
+
+html.theme-dark body .qeel .qeel-content .qeel-toolbar{
+  background:
+    linear-gradient(145deg,rgba(44,32,53,.96),rgba(25,19,31,.96))!important;
+  border:1px solid rgba(205,166,220,.17)!important;
+  border-radius:16px!important;
+  box-shadow:
+    0 10px 26px rgba(0,0,0,.24),
+    inset 0 0 0 1px rgba(255,255,255,.018)!important;
+}
+
+html.theme-dark body .qeel .qeel-content .qeel-toolbar-title{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  color:#efe4f3!important;
+}
+
+/* Les icnes restent dans le mme panneau */
+
+html.theme-dark body .qeel .qeel-content .qeel-toolbar .qeel-tool{
+  background:#6f4f80!important;
+  border-color:rgba(225,194,236,.15)!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark body .qeel .qeel-content .qeel-toolbar .qeel-tool:hover{
+  background:#816092!important;
+}
+
+/* =========================================================
+   AURORA V71J  INFOBULLES ET BOTE DES PRDFINIS
+   ========================================================= */
+
+/* Liens utiles : aucune infobulle native sous les icnes */
+
+html.theme-dark .qeel-tool{
+  position:relative!important;
+}
+
+html.theme-dark .qeel-tool::before,
+html.theme-dark .qeel-tool::after{
+  content:none!important;
+  display:none!important;
+}
+
+/* Prdfinis : restauration du panneau principal sombre */
+
+html.theme-dark body .pa.pa-complete article.pa-card.pred-wide{
+  background:
+    radial-gradient(circle at 10% 0%,rgba(128,85,149,.09),transparent 30%),
+    linear-gradient(145deg,#1d1623,#120e17)!important;
+  border:1px solid rgba(205,166,220,.15)!important;
+  border-radius:22px!important;
+  box-shadow:
+    0 16px 36px rgba(0,0,0,.3),
+    inset 0 0 0 1px rgba(255,255,255,.018)!important;
+  padding:22px!important;
+}
+
+html.theme-dark body .pa.pa-complete article.pa-card.pred-wide::before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:7px!important;
+  border:1px solid rgba(218,177,106,.07)!important;
+  border-radius:15px!important;
+  background:transparent!important;
+  pointer-events:none!important;
+}
+
+html.theme-dark body .pa.pa-complete article.pa-card.pred-wide .pred-showcase{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark body .pa.pa-complete article.pa-card.pred-wide .pred-big{
+  background:#100c14!important;
+  border:1px solid rgba(205,166,220,.11)!important;
+  box-shadow:none!important;
+}
+
+/* =========================================================
+   AURORA V71K  LIENS UTILES SANS EFFET PARASITE
+   ========================================================= */
+
+.qeel-toolbar .qeel-tool{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  position:relative!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  outline:0!important;
+  cursor:pointer!important;
+  font:inherit!important;
+  text-decoration:none!important;
+}
+
+.qeel-toolbar .qeel-tool::before,
+.qeel-toolbar .qeel-tool::after,
+.qeel-toolbar .qeel-tool:hover::before,
+.qeel-toolbar .qeel-tool:hover::after,
+.qeel-toolbar .qeel-tool:focus::before,
+.qeel-toolbar .qeel-tool:focus::after{
+  content:none!important;
+  display:none!important;
+}
+
+.qeel-toolbar .qeel-tool:focus,
+.qeel-toolbar .qeel-tool:focus-visible,
+.qeel-toolbar .qeel-tool:active{
+  outline:none!important;
+  box-shadow:none!important;
+}
+
+html.theme-dark .qeel-toolbar .qeel-tool{
+  background:#6f4f80!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+
+/* =========================================================
+   AURORA V71L  SUPPRESSION DU DCALAGE AU SURVOL
+   ========================================================= */
+
+/* Le bouton ne bouge plus et ne dpasse plus du panneau */
+
+.qeel-toolbar .qeel-tool,
+.qeel-toolbar .qeel-tool:hover,
+.qeel-toolbar .qeel-tool:focus,
+.qeel-toolbar .qeel-tool:focus-visible,
+.qeel-toolbar .qeel-tool:active{
+  transform:none!important;
+  translate:none!important;
+  top:auto!important;
+  bottom:auto!important;
+  box-shadow:none!important;
+  outline:none!important;
+}
+
+/* Licne ne se soulve plus non plus */
+
+.qeel-toolbar .qeel-tool-icon,
+.qeel-toolbar .qeel-tool:hover .qeel-tool-icon,
+.qeel-toolbar .qeel-tool:focus .qeel-tool-icon,
+.qeel-toolbar .qeel-tool:active .qeel-tool-icon{
+  transform:none!important;
+  translate:none!important;
+}
+
+/* Survol limit  un simple changement de teinte */
+
+html.theme-dark .qeel-toolbar .qeel-tool:hover,
+html.theme-dark .qeel-toolbar .qeel-tool:focus-visible{
+  background:#816092!important;
+}
+
+/* Garantit que rien ne dpasse du bandeau */
+
+.qeel-toolbar{
+  overflow:hidden!important;
+}
