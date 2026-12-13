@@ -1,0 +1,11 @@
+/* AURORA | Module 43 — categories-illustrations-finales
+   Source : lignes 21160–21169. Respecter l’ordre numérique. */
+/* Illustrations de gauche : un peu plus à gauche */
+.fa-category-1 > .aurora-cat-side-figure,
+.fa-category-6 > .aurora-cat-side-figure {
+  translate: -60px 0 !important;
+}
+/* Illustration de droite : un peu plus à droite */
+.fa-category-2 > .aurora-cat-side-figure {
+  translate: 60px 0 !important;
+}
