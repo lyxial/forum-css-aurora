@@ -1,0 +1,1336 @@
+/* AURORA | Module 30 — categories-v77-v81
+   Source : lignes 15267–16620. Respecter l’ordre numérique. */
+/* ==========================================================
+   LYXIAL V77 - categories et zone administrative
+   A coller tout en bas du CSS, apres les versions precedentes.
+   ========================================================== */
+
+:root {
+  /* Images a remplacer. Ce sont les personnages colles aux categories,
+     pas les images des forums dans le panneau Forumactif. */
+  --cat-side-img-1: url("https://www.zupimages.net/up/26/29/k04r.png"); /* Zone administrative : url("URL_PERSONNAGE_GAUCHE") */
+  --cat-side-img-2: url("https://www.zupimages.net/up/26/30/wi52.png"); /* Presentations : url("URL_PERSONNAGE_DROITE") */
+  --cat-side-img-6: url("https://www.zupimages.net/up/26/30/lwx1.png"); /* Zone HRP : url("URL_PERSONNAGE_GAUCHE") */
+
+  /* Fonds de secours des blocs, utilises seulement si Forumactif ne fournit pas d'image. */
+  --cat-img-1: linear-gradient(180deg,#bfa0cf 0%,#8b64a0 52%,#25162f 100%);
+  --cat-img-2: linear-gradient(180deg,#cbb1d9 0%,#8e69a1 55%,#201328 100%);
+  --cat-img-3: linear-gradient(180deg,#b493c6 0%,#725280 55%,#201328 100%);
+  --cat-img-4: linear-gradient(180deg,#b493c6 0%,#725280 55%,#201328 100%);
+  --cat-img-5: linear-gradient(180deg,#b493c6 0%,#725280 55%,#201328 100%);
+  --cat-img-6: linear-gradient(180deg,#a784b9 0%,#684978 55%,#201328 100%);
+
+  --v77-purple: #78558b;
+  --v77-deep: #211428;
+  --v77-gold: #b99059;
+  --v77-line: rgba(126, 85, 144, .22);
+  --v77-title-bg: linear-gradient(135deg, rgba(255,255,255,.98), rgba(249,242,251,.94));
+  --v77-title-border: rgba(218,180,120,.45);
+  --v77-admin-card-bg: rgba(255,255,255,.96);
+  --v77-admin-card-text: #2f2737;
+  --v77-admin-card-muted: #74687c;
+  --v77-admin-card-border: rgba(154,126,169,.28);
+  --v77-admin-last-bg: rgba(255,255,255,.78);
+  --v77-admin-last-text: #2f2737;
+  --v77-shadow: 0 22px 50px rgba(48,33,58,.16);
+  --v77-font-title: var(--font-tarot, "Times New Roman", Georgia, serif);
+}
+
+html.theme-dark,
+html.dark,
+html[data-theme="dark"],
+html[data-lyx-theme="dark"],
+body.theme-dark,
+body.dark,
+body[data-theme="dark"],
+body[data-lyx-theme="dark"] {
+  --v77-title-bg: linear-gradient(135deg, rgba(38,26,48,.95), rgba(26,17,34,.95));
+  --v77-title-border: rgba(185,144,89,.32);
+  --v77-admin-card-bg: rgba(31,21,39,.96);
+  --v77-admin-card-text: #f8effb;
+  --v77-admin-card-muted: rgba(248,239,251,.72);
+  --v77-admin-card-border: rgba(191,153,207,.28);
+  --v77-admin-last-bg: rgba(14,9,18,.86);
+  --v77-admin-last-text: #fff;
+}
+
+.fa-category.fa-category-1,
+.fa-category.fa-category-2,
+.fa-category.fa-category-3,
+.fa-category.fa-category-4,
+.fa-category.fa-category-5,
+.fa-category.fa-category-6 {
+  width: min(1220px, calc(100% - 32px)) !important;
+  margin: 110px auto 125px !important;
+  position: relative !important;
+  overflow: visible !important;
+  isolation: isolate !important;
+  color: #f8f3fb !important;
+  box-sizing: border-box !important;
+}
+
+.fa-category.fa-category-1 { padding: 0 0 0 150px !important; --cat-current-img: var(--cat-img-1); }
+
+.fa-category.fa-category-2 { padding: 0 165px 0 0 !important; --cat-current-img: var(--cat-img-2); }
+
+.fa-category.fa-category-3 { padding: 0 !important; --cat-current-img: var(--cat-img-3); }
+
+.fa-category.fa-category-4 { padding: 0 !important; --cat-current-img: var(--cat-img-4); }
+
+.fa-category.fa-category-5 { padding: 0 !important; --cat-current-img: var(--cat-img-5); }
+
+.fa-category.fa-category-6 { padding: 0 0 0 170px !important; --cat-current-img: var(--cat-img-6); }
+
+.fa-category.fa-category-1 *,
+.fa-category.fa-category-2 *,
+.fa-category.fa-category-3 *,
+.fa-category.fa-category-4 *,
+.fa-category.fa-category-5 *,
+.fa-category.fa-category-6 * {
+  box-sizing: border-box !important;
+}
+
+.fa-v77-source-hidden {
+  display: none !important;
+}
+
+/* Personnages colles aux categories. Central Town et les zones RP n'en ont pas. */
+
+/* Titres de categories. */
+
+.fa-category .cathead {
+  position: relative !important;
+  z-index: 12 !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-height: 108px !important;
+  margin: 0 0 34px !important;
+  padding: 0 44px !important;
+  border: 1px solid var(--v77-title-border) !important;
+  border-radius: 18px 18px 10px 10px !important;
+  background: var(--v77-title-bg) !important;
+  box-shadow:
+    0 18px 46px rgba(60,42,72,.12),
+    inset 0 0 0 6px rgba(255,255,255,.36) !important;
+  overflow: hidden !important;
+}
+
+.fa-category.fa-category-1 .cathead {
+  margin-left: -150px !important;
+  width: calc(100% + 150px) !important;
+}
+
+.fa-category.fa-category-2 .cathead {
+  margin-right: -165px !important;
+  width: calc(100% + 165px) !important;
+}
+
+.fa-category.fa-category-6 .cathead {
+  margin-left: -170px !important;
+  width: calc(100% + 170px) !important;
+}
+
+.fa-category .cathead::before {
+  content: "" !important;
+  display: block !important;
+  width: 62px !important;
+  height: 1px !important;
+  flex: 0 0 62px !important;
+  margin-right: 24px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(90deg, transparent, var(--v77-gold)) !important;
+  box-shadow: 0 0 10px rgba(185,144,89,.35) !important;
+}
+
+.fa-category .cathead::after {
+  content: "*  *  *" !important;
+  position: absolute !important;
+  right: 34px !important;
+  top: 25px !important;
+  font: 24px/1 Georgia, serif !important;
+  letter-spacing: 9px !important;
+  color: rgba(185,144,89,.78) !important;
+  text-shadow: 0 0 13px rgba(203,166,105,.34) !important;
+}
+
+.fa-category .cat-title-wrap,
+.fa-category .cat-title-wrap-right {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  gap: 0 !important;
+}
+
+.fa-category .cat-title-wrap::before,
+.fa-category .cat-title-wrap::after,
+.fa-category .cat-title-wrap-right::before,
+.fa-category .cat-title-wrap-right::after {
+  display: none !important;
+  content: none !important;
+}
+
+.fa-category .cat-deco,
+.fa-category .rp-title-deco {
+  display: none !important;
+}
+
+.fa-category .cathead h2,
+.fa-category .cathead h2 a {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--v77-purple) !important;
+  font-family: var(--v77-font-title) !important;
+  font-size: 76px !important;
+  font-weight: 400 !important;
+  line-height: .86 !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  text-shadow: 0 2px 0 rgba(255,255,255,.82), 0 10px 24px rgba(74,48,87,.15) !important;
+}
+
+.fa-category .cathead h2::after,
+.fa-category .fa-forum-title::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Base des forums. */
+
+.fa-category .fa-forums {
+  position: relative !important;
+  z-index: 10 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  display: grid !important;
+  gap: 16px !important;
+  align-items: stretch !important;
+}
+
+.fa-category .fa-forum {
+  position: relative !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid var(--v77-line) !important;
+  border-radius: 26px !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.04), rgba(25,18,32,.82) 62%, rgba(18,11,23,.96)),
+    var(--forum-img, var(--cat-current-img)) center / cover no-repeat !important;
+  box-shadow: var(--v77-shadow), inset 0 0 0 1px rgba(255,255,255,.24) !important;
+}
+
+.fa-category .fa-forum-copy {
+  position: absolute !important;
+  z-index: 8 !important;
+  left: 22px !important;
+  right: 22px !important;
+  bottom: 20px !important;
+}
+
+.fa-category .fa-forum-title,
+.fa-category .fa-forum-title a {
+  margin: 0 !important;
+  color: #fff !important;
+  font-family: var(--v77-font-title) !important;
+  font-size: 34px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+.fa-category .fa-forum-title::after {
+  content: "" !important;
+  display: block !important;
+  width: 48px !important;
+  height: 1px !important;
+  margin-top: 9px !important;
+  background: linear-gradient(90deg, var(--v77-gold), transparent) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.fa-category .fa-forum-description {
+  margin-top: 8px !important;
+  max-width: 92% !important;
+  max-height: 52px !important;
+  overflow: hidden !important;
+  color: rgba(255,255,255,.86) !important;
+  font: 12px/1.45 Arial, sans-serif !important;
+}
+
+.fa-category .fa-forum-description img:not(.fa-cat-side-img),
+.fa-category .fa-hidden-forum-img {
+  display: none !important;
+}
+
+.fa-category .fa-forum-meta {
+  position: absolute !important;
+  z-index: 9 !important;
+  top: 18px !important;
+  left: 18px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 7px !important;
+}
+
+.fa-category .fa-forum-meta span {
+  padding: 5px 8px !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.1) !important;
+  color: rgba(255,255,255,.78) !important;
+  font: 700 9px/1 Arial, sans-serif !important;
+}
+
+.fa-category .last-rich {
+  position: absolute !important;
+  z-index: 9 !important;
+  left: 18px !important;
+  right: 44px !important;
+  bottom: 18px !important;
+  min-height: 56px !important;
+  display: grid !important;
+  grid-template-columns: 42px minmax(0,1fr) !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 7px 10px !important;
+  border: 1px solid rgba(255,255,255,.13) !important;
+  border-radius: 8px !important;
+  background: rgba(12,8,15,.9) !important;
+}
+
+.fa-category .last-avatar {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  border: 2px solid rgba(255,255,255,.72) !important;
+  background: linear-gradient(145deg,#eadcf4,#704c82) !important;
+}
+
+.fa-category .last-avatar img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: inherit !important;
+}
+
+.fa-category .last-post-content {
+  min-width: 0 !important;
+  color: rgba(255,255,255,.72) !important;
+  font: 9px/1.25 Arial, sans-serif !important;
+}
+
+.fa-category .last-post-content b,
+.fa-category .last-post-content b a {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  color: #fff !important;
+  font: 700 10px/1.2 Arial, sans-serif !important;
+  text-decoration: none !important;
+}
+
+.fa-category .last-post-content span,
+.fa-category .last-post-content small {
+  display: block !important;
+  color: inherit !important;
+  font-size: 8px !important;
+}
+
+.fa-category .forum-status {
+  position: absolute !important;
+  z-index: 11 !important;
+  right: 12px !important;
+  bottom: 22px !important;
+  width: 30px !important;
+  height: 30px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: rgba(245,240,248,.92) !important;
+  text-decoration: none !important;
+}
+
+.fa-category .forum-status img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+/* Zone administrative : le premier forum est le grand bloc, les suivants sont les petites cartes. */
+
+.fa-category.fa-category-1 .fa-forums {
+  grid-template-columns: minmax(0,1.12fr) minmax(0,.44fr) minmax(0,.44fr) !important;
+  grid-template-rows: 207px 207px !important;
+  gap: 16px !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:first-child {
+  grid-row: 1 / 3 !important;
+  min-height: 430px !important;
+  border-radius: 30px !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.02), rgba(32,22,40,.28) 44%, rgba(28,18,36,.88)),
+    var(--forum-img, var(--cat-img-1)) center / cover no-repeat !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:first-child .fa-forum-title,
+.fa-category.fa-category-1 .fa-forum:first-child .fa-forum-title a {
+  font-size: 34px !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:first-child .fa-forum-meta,
+.fa-category.fa-category-1 .fa-forum:first-child .last-rich,
+.fa-category.fa-category-1 .fa-forum:first-child .forum-status {
+  display: none !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) {
+  min-height: auto !important;
+  padding: 0 !important;
+  background: var(--v77-admin-card-bg) !important;
+  color: var(--v77-admin-card-text) !important;
+  border: 1px solid var(--v77-admin-card-border) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    0 10px 26px rgba(48,31,57,.07),
+    inset 0 0 0 1px rgba(255,255,255,.38) !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .fa-forum-hit {
+  z-index: 1 !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .fa-forum-copy {
+  top: 18px !important;
+  left: 18px !important;
+  right: 18px !important;
+  bottom: auto !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .fa-forum-title,
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .fa-forum-title a {
+  color: var(--v77-admin-card-text) !important;
+  font-family: Georgia, serif !important;
+  font-size: 24px !important;
+  line-height: 1.05 !important;
+  text-transform: none !important;
+  text-shadow: none !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .fa-forum-title::after {
+  width: 34px !important;
+  margin-top: 9px !important;
+  background: linear-gradient(90deg, var(--v77-gold), transparent) !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .fa-forum-description {
+  display: block !important;
+  max-height: 46px !important;
+  max-width: 100% !important;
+  color: var(--v77-admin-card-muted) !important;
+  font: 12px/1.55 Arial, sans-serif !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .fa-forum-meta {
+  top: 104px !important;
+  left: 18px !important;
+  right: 18px !important;
+  display: flex !important;
+  gap: 6px !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .fa-forum-meta span {
+  background: rgba(120,85,139,.08) !important;
+  color: var(--v77-admin-card-muted) !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .last-rich {
+  left: 18px !important;
+  right: 18px !important;
+  bottom: 16px !important;
+  min-height: 58px !important;
+  display: grid !important;
+  grid-template-columns: 42px minmax(0,1fr) !important;
+  background: var(--v77-admin-last-bg) !important;
+  border: 1px solid var(--v77-admin-card-border) !important;
+  border-radius: 11px !important;
+  color: var(--v77-admin-last-text) !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .last-post-content,
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .last-post-content span,
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .last-post-content small {
+  color: var(--v77-admin-card-muted) !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .last-post-content b,
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .last-post-content b a {
+  color: var(--v77-admin-card-text) !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .forum-status {
+  right: 14px !important;
+  bottom: 20px !important;
+}
+
+/* Presentations : premier forum large a gauche, autres forums en tuiles image. */
+
+.fa-category.fa-category-2 .fa-forums {
+  grid-template-columns: 1.25fr .75fr .75fr !important;
+  grid-template-rows: 250px 225px !important;
+  gap: 15px !important;
+}
+
+.fa-category.fa-category-2 .fa-forum {
+  min-height: auto !important;
+}
+
+.fa-category.fa-category-2 .fa-forum:first-child {
+  grid-row: 1 / 3 !important;
+}
+
+.fa-category.fa-category-2 .fa-forum:first-child .fa-forum-title,
+.fa-category.fa-category-2 .fa-forum:first-child .fa-forum-title a {
+  font-size: 34px !important;
+}
+
+.fa-category.fa-category-2 .fa-forum:not(:first-child) .fa-forum-title,
+.fa-category.fa-category-2 .fa-forum:not(:first-child) .fa-forum-title a {
+  font-size: 30px !important;
+}
+
+.fa-category.fa-category-2 .last-rich,
+.fa-category.fa-category-2 .forum-status,
+.fa-category.fa-category-2 .fa-forum-meta {
+  display: none !important;
+}
+
+/* Categories RP : grilles simples sans personnage colle. */
+
+.fa-category.fa-category-3 .fa-forums,
+.fa-category.fa-category-4 .fa-forums,
+.fa-category.fa-category-5 .fa-forums {
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 16px !important;
+}
+
+.fa-category.fa-category-3 .fa-forum,
+.fa-category.fa-category-4 .fa-forum,
+.fa-category.fa-category-5 .fa-forum {
+  min-height: 315px !important;
+}
+
+/* Zone HRP : grille uniforme comme la maquette. */
+
+.fa-category.fa-category-6 .fa-forums {
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 16px !important;
+}
+
+.fa-category.fa-category-6 .fa-forum {
+  min-height: 315px !important;
+}
+
+/* QEEL : les images de groupes doivent se poser sur deux lignes horizontales. */
+
+.qeel-groups,
+.fa-qeel-groups,
+.groups-icons,
+.qeel-group-list {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 20px 28px !important;
+  max-width: 760px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.qeel-groups a,
+.fa-qeel-groups a,
+.groups-icons a,
+.qeel-group-list a {
+  flex: 0 0 56px !important;
+}
+
+.qeel-groups img,
+.fa-qeel-groups img,
+.groups-icons img,
+.qeel-group-list img {
+  display: block !important;
+  width: 56px !important;
+  height: 56px !important;
+  object-fit: contain !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 1100px) {
+  .fa-category.fa-category-1,
+  .fa-category.fa-category-2,
+  .fa-category.fa-category-3,
+  .fa-category.fa-category-4,
+  .fa-category.fa-category-5,
+  .fa-category.fa-category-6 {
+    width: min(100%, calc(100% - 24px)) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .fa-category.fa-category-1 .cathead,
+  .fa-category.fa-category-2 .cathead,
+  .fa-category.fa-category-6 .cathead {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+  }
+
+  .fa-category.fa-category-1::before,
+  .fa-category.fa-category-2::before,
+  .fa-category.fa-category-6::before {
+    opacity: .32 !important;
+  }
+
+  .fa-category.fa-category-1 .fa-forums,
+  .fa-category.fa-category-2 .fa-forums,
+  .fa-category.fa-category-3 .fa-forums,
+  .fa-category.fa-category-4 .fa-forums,
+  .fa-category.fa-category-5 .fa-forums,
+  .fa-category.fa-category-6 .fa-forums {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows: auto !important;
+  }
+
+  .fa-category.fa-category-1 .fa-forum:first-child,
+  .fa-category.fa-category-2 .fa-forum:first-child {
+    grid-row: auto !important;
+    grid-column: 1 / -1 !important;
+    min-height: 360px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .fa-category.fa-category-1,
+  .fa-category.fa-category-2,
+  .fa-category.fa-category-3,
+  .fa-category.fa-category-4,
+  .fa-category.fa-category-5,
+  .fa-category.fa-category-6 {
+    margin: 76px auto 90px !important;
+  }
+
+  .fa-category .cathead {
+    min-height: 92px !important;
+    padding: 0 22px !important;
+  }
+
+  .fa-category .cathead::before,
+  .fa-category .cathead::after {
+    display: none !important;
+  }
+
+  .fa-category .cathead h2,
+  .fa-category .cathead h2 a {
+    font-size: 40px !important;
+    white-space: normal !important;
+  }
+
+  .fa-category.fa-category-1 .fa-forums,
+  .fa-category.fa-category-2 .fa-forums,
+  .fa-category.fa-category-3 .fa-forums,
+  .fa-category.fa-category-4 .fa-forums,
+  .fa-category.fa-category-5 .fa-forums,
+  .fa-category.fa-category-6 .fa-forums {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ==========================================================
+   LYXIAL V78 - correctif apres V77
+   A coller tout en bas du CSS, apres V77.
+   ========================================================== */
+
+:root {
+  --v78-last-bg: rgba(255,255,255,.86);
+  --v78-last-border: rgba(126,85,144,.2);
+  --v78-last-text: #2e2436;
+  --v78-last-muted: #77687f;
+  --v78-last-avatar-bg: linear-gradient(145deg,#eadcf4,#704c82);
+}
+
+html.theme-dark,
+html.dark,
+html[data-theme="dark"],
+html[data-lyx-theme="dark"],
+body.theme-dark,
+body.dark,
+body[data-theme="dark"],
+body[data-lyx-theme="dark"] {
+  --v78-last-bg: rgba(12,8,15,.9);
+  --v78-last-border: rgba(255,255,255,.13);
+  --v78-last-text: #fff;
+  --v78-last-muted: rgba(255,255,255,.68);
+}
+
+/* L'ancien JS mettait parfois l'image du forum comme personnage.
+   V78 force les vraies variables de personnages a passer devant. */
+
+.fa-category.fa-category-1::before {
+  background-image: var(--cat-side-img-1, none) !important;
+}
+
+.fa-category.fa-category-2::before {
+  background-image: var(--cat-side-img-2, none) !important;
+}
+
+.fa-category.fa-category-6::before {
+  background-image: var(--cat-side-img-6, none) !important;
+}
+
+.fa-category.fa-category-1.fa-v78-has-side-source::before {
+  background-image: var(--cat-side-img-local, var(--cat-side-img-1, none)) !important;
+}
+
+.fa-category.fa-category-2.fa-v78-has-side-source::before {
+  background-image: var(--cat-side-img-local, var(--cat-side-img-2, none)) !important;
+}
+
+.fa-category.fa-category-6.fa-v78-has-side-source::before {
+  background-image: var(--cat-side-img-local, var(--cat-side-img-6, none)) !important;
+}
+
+/* Tous les titres prennent exactement la largeur des blocs en dessous. */
+
+body .fa-category.fa-category-1 .cathead,
+body .fa-category.fa-category-2 .cathead,
+body .fa-category.fa-category-3 .cathead,
+body .fa-category.fa-category-4 .cathead,
+body .fa-category.fa-category-5 .cathead,
+body .fa-category.fa-category-6 .cathead {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  transform: none !important;
+}
+
+/* Sous-forums : liens en petites capsules comme sur la maquette. */
+
+.fa-category .fa-forum-links {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 12px !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  position: relative !important;
+  z-index: 14 !important;
+}
+
+.fa-category .fa-forum-links:empty {
+  display: none !important;
+}
+
+.fa-category .fa-forum-links a,
+.fa-category .fa-forum-links .gensmall {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 28px !important;
+  padding: 7px 13px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(126,85,144,.16) !important;
+  background: rgba(255,255,255,.92) !important;
+  color: var(--v77-purple, #78558b) !important;
+  box-shadow: 0 7px 16px rgba(41,27,49,.1) !important;
+  font: 700 9px/1 Arial, sans-serif !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+
+html.theme-dark .fa-category .fa-forum-links a,
+html.theme-dark .fa-category .fa-forum-links .gensmall,
+body.theme-dark .fa-category .fa-forum-links a,
+body.theme-dark .fa-category .fa-forum-links .gensmall,
+html[data-lyx-theme="dark"] .fa-category .fa-forum-links a,
+html[data-lyx-theme="dark"] .fa-category .fa-forum-links .gensmall,
+body[data-lyx-theme="dark"] .fa-category .fa-forum-links a,
+body[data-lyx-theme="dark"] .fa-category .fa-forum-links .gensmall {
+  background: rgba(255,255,255,.12) !important;
+  color: #fff !important;
+  border-color: rgba(255,255,255,.18) !important;
+}
+
+.fa-category.fa-category-2 .fa-forum:first-child .fa-forum-links {
+  position: absolute !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  justify-content: flex-end !important;
+  margin: 0 !important;
+}
+
+.fa-category.fa-category-2 .fa-forum:first-child .fa-forum-description {
+  padding-right: 150px !important;
+}
+
+/* Derniers messages : clair en mode clair, sombre en mode sombre. */
+
+.fa-category .last-rich,
+.fa-category .ulast-rich {
+  background: var(--v78-last-bg) !important;
+  border-color: var(--v78-last-border) !important;
+  color: var(--v78-last-text) !important;
+}
+
+.fa-category .last-post-content,
+.fa-category .last-post-content span,
+.fa-category .last-post-content small,
+.fa-category .ulast-rich,
+.fa-category .ulast-rich span,
+.fa-category .ulast-rich small {
+  color: var(--v78-last-muted) !important;
+}
+
+.fa-category .last-post-content b,
+.fa-category .last-post-content b a,
+.fa-category .ulast-rich b,
+.fa-category .ulast-rich b a {
+  color: var(--v78-last-text) !important;
+}
+
+/* Etoile en orbite autour de l'avatar du dernier posteur. */
+
+.fa-category .last-avatar {
+  position: relative !important;
+  overflow: visible !important;
+  background: var(--v78-last-avatar-bg) !important;
+}
+
+.fa-category .last-avatar img {
+  position: relative !important;
+  z-index: 2 !important;
+  border-radius: 50% !important;
+}
+
+.fa-category .last-avatar::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 3 !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 8px !important;
+  height: 8px !important;
+  margin: -4px 0 0 -4px !important;
+  background: #d7b675 !important;
+  clip-path: polygon(50% 0, 62% 34%, 100% 50%, 62% 66%, 50% 100%, 38% 66%, 0 50%, 38% 34%) !important;
+  filter: drop-shadow(0 0 6px rgba(215,182,117,.72)) !important;
+  animation: lyx-v78-orbit 4.2s linear infinite !important;
+  transform-origin: center center !important;
+  pointer-events: none !important;
+}
+
+@keyframes lyx-v78-orbit {
+  from {
+    transform: rotate(0deg) translateX(26px) rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg) translateX(26px) rotate(-360deg);
+  }
+}
+
+/* Statuts new / no new / lock : seulement l'image Forumactif, sans fond ni cadre. */
+
+.fa-category .forum-status,
+.fa-category .forum-status.has-status-img {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+.fa-category .forum-status::before,
+.fa-category .forum-status::after {
+  display: none !important;
+  content: none !important;
+}
+
+.fa-category .forum-status img {
+  display: block !important;
+  width: 30px !important;
+  height: 30px !important;
+  object-fit: contain !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Footer : tous les textes en blanc. */
+
+.footer,
+.footer *,
+.footer h3,
+.footer b,
+.footer p,
+.footer a,
+.footer span,
+.footer small,
+.footer .footer-credits,
+.footer .footer-credits * {
+  color: #fff !important;
+}
+
+/* ==========================================================
+   LYXIAL V79 - sous-forums, avatars, descriptions admin
+   A coller tout en bas du CSS, apres V78.
+   ========================================================== */
+
+/* Avatar du dernier posteur : l'image reste bien ronde, sans tache en dessous,
+   pendant que l'etoile peut continuer son orbite autour. */
+
+.fa-category .last-avatar {
+  overflow: visible !important;
+  border-radius: 50% !important;
+  aspect-ratio: 1 / 1 !important;
+  isolation: isolate !important;
+}
+
+.fa-category .last-avatar img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 50% !important;
+  clip-path: circle(50% at 50% 50%) !important;
+}
+
+/* Le bloc dernier message ne doit pas cacher les sous-forums. */
+
+.fa-category .fa-forum.has-subforums .fa-forum-copy {
+  bottom: 104px !important;
+}
+
+.fa-category .fa-forum.has-subforums .fa-forum-links {
+  display: flex !important;
+  position: relative !important;
+  z-index: 35 !important;
+  margin-top: 12px !important;
+  pointer-events: auto !important;
+}
+
+.fa-category .fa-forum.has-subforums .fa-forum-links a,
+.fa-category .fa-forum.has-subforums .fa-forum-links .gensmall {
+  position: relative !important;
+  z-index: 36 !important;
+}
+
+.fa-category .fa-forum.has-subforums .last-rich {
+  z-index: 18 !important;
+}
+
+/* Presentations : on remet le bloc dernier message sur Admissions,
+   Predefinis, RP & Liens et Fiches. */
+
+.fa-category.fa-category-2 .last-rich {
+  display: grid !important;
+  left: 18px !important;
+  right: 18px !important;
+  bottom: 18px !important;
+  min-height: 58px !important;
+  grid-template-columns: 42px minmax(0,1fr) !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 7px 10px !important;
+  border-radius: 11px !important;
+  background: var(--v78-last-bg) !important;
+  border: 1px solid var(--v78-last-border) !important;
+  color: var(--v78-last-text) !important;
+}
+
+.fa-category.fa-category-2 .fa-forum .fa-forum-copy {
+  bottom: 102px !important;
+}
+
+.fa-category.fa-category-2 .fa-forum:first-child .fa-forum-copy {
+  bottom: 108px !important;
+}
+
+.fa-category.fa-category-2 .fa-forum:first-child .fa-forum-links {
+  position: relative !important;
+  right: auto !important;
+  bottom: auto !important;
+  justify-content: flex-start !important;
+  margin-top: 12px !important;
+}
+
+.fa-category.fa-category-2 .fa-forum-description {
+  padding-right: 0 !important;
+}
+
+.fa-category.fa-category-2 .last-post-content,
+.fa-category.fa-category-2 .last-post-content span,
+.fa-category.fa-category-2 .last-post-content small {
+  color: var(--v78-last-muted) !important;
+}
+
+.fa-category.fa-category-2 .last-post-content b,
+.fa-category.fa-category-2 .last-post-content b a {
+  color: var(--v78-last-text) !important;
+}
+
+/* Zone administrative : les descriptions doivent venir du champ Description
+   Forumactif, pas d'un texte force dans le CSS. */
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .fa-forum-description {
+  min-height: 0 !important;
+}
+
+/* En mobile, on evite que les sous-forums remontent trop haut. */
+
+@media (max-width: 760px) {
+  .fa-category .fa-forum.has-subforums .fa-forum-copy,
+  .fa-category.fa-category-2 .fa-forum .fa-forum-copy,
+  .fa-category.fa-category-2 .fa-forum:first-child .fa-forum-copy {
+    bottom: 96px !important;
+  }
+}
+
+/* ==========================================================
+   LYXIAL V80 - titres sombres, archives, switcheroo, PA
+   A coller tout en bas du CSS, apres V79.
+   ========================================================== */
+
+/* Titres de categories en mode sombre : fond sombre, texte clair,
+   comme la maquette sombre. */
+
+html.theme-dark .fa-category .cathead,
+html.dark .fa-category .cathead,
+html[data-theme="dark"] .fa-category .cathead,
+html[data-lyx-theme="dark"] .fa-category .cathead,
+body.theme-dark .fa-category .cathead,
+body.dark .fa-category .cathead,
+body[data-theme="dark"] .fa-category .cathead,
+body[data-lyx-theme="dark"] .fa-category .cathead {
+  background: rgba(17,10,22,.48) !important;
+  border-color: rgba(185,144,89,.2) !important;
+  box-shadow:
+    0 18px 42px rgba(0,0,0,.24),
+    inset 0 0 0 1px rgba(255,255,255,.035) !important;
+}
+
+html.theme-dark .fa-category .cathead h2,
+html.theme-dark .fa-category .cathead h2 a,
+html.dark .fa-category .cathead h2,
+html.dark .fa-category .cathead h2 a,
+html[data-theme="dark"] .fa-category .cathead h2,
+html[data-theme="dark"] .fa-category .cathead h2 a,
+html[data-lyx-theme="dark"] .fa-category .cathead h2,
+html[data-lyx-theme="dark"] .fa-category .cathead h2 a,
+body.theme-dark .fa-category .cathead h2,
+body.theme-dark .fa-category .cathead h2 a,
+body.dark .fa-category .cathead h2,
+body.dark .fa-category .cathead h2 a,
+body[data-theme="dark"] .fa-category .cathead h2,
+body[data-theme="dark"] .fa-category .cathead h2 a,
+body[data-lyx-theme="dark"] .fa-category .cathead h2,
+body[data-lyx-theme="dark"] .fa-category .cathead h2 a {
+  color: #c9c3cf !important;
+  text-shadow:
+    0 2px 0 rgba(255,255,255,.13),
+    0 0 18px rgba(213,199,224,.12) !important;
+}
+
+html.theme-dark .fa-category .cathead::after,
+html.dark .fa-category .cathead::after,
+html[data-theme="dark"] .fa-category .cathead::after,
+html[data-lyx-theme="dark"] .fa-category .cathead::after,
+body.theme-dark .fa-category .cathead::after,
+body.dark .fa-category .cathead::after,
+body[data-theme="dark"] .fa-category .cathead::after,
+body[data-lyx-theme="dark"] .fa-category .cathead::after {
+  color: rgba(210,178,115,.78) !important;
+  text-shadow: 0 0 14px rgba(210,178,115,.18) !important;
+}
+
+/* Les forums avec un bloc dernier message gardent leur titre au-dessus.
+   Cela corrige Archives trop bas et libere la place des sous-forums. */
+
+.fa-category .fa-forum.has-last-block .fa-forum-copy {
+  bottom: 108px !important;
+  overflow: visible !important;
+}
+
+.fa-category .fa-forum.has-last-block.has-subforums .fa-forum-copy {
+  bottom: 132px !important;
+}
+
+.fa-category .fa-forum.has-last-block .fa-forum-title,
+.fa-category .fa-forum.has-last-block .fa-forum-title a {
+  line-height: .96 !important;
+}
+
+.fa-category .fa-forum.has-last-block .fa-forum-links {
+  margin-top: 11px !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:first-child .fa-forum-copy {
+  bottom: 20px !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:first-child {
+  padding-bottom: 0 !important;
+}
+
+.fa-category .last-rich {
+  z-index: 16 !important;
+}
+
+/* Switcheroo dans le profil : avatar centre et nom moins colle. */
+
+.profile-dropdown .switcheroo,
+.profile-maquette .switcheroo,
+.switcheroo-list .switcheroo {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.profile-dropdown .switcheroo__squircles,
+.profile-maquette .switcheroo__squircles,
+.switcheroo-list .switcheroo__squircles {
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 8px !important;
+}
+
+.profile-dropdown .switcheroo__squircle,
+.profile-maquette .switcheroo__squircle,
+.switcheroo-list .switcheroo__squircle {
+  box-sizing: border-box !important;
+}
+
+.profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button),
+.profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button),
+.switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) {
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 46px !important;
+  min-height: 46px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  padding: 5px 12px !important;
+  border-radius: 10px !important;
+  text-align: left !important;
+  overflow: hidden !important;
+}
+
+.profile-dropdown .switcheroo__squircle > a,
+.profile-dropdown .switcheroo__squircle > button,
+.profile-maquette .switcheroo__squircle > a,
+.profile-maquette .switcheroo__squircle > button,
+.switcheroo-list .switcheroo__squircle > a,
+.switcheroo-list .switcheroo__squircle > button {
+  width: 100% !important;
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  text-align: left !important;
+}
+
+.profile-dropdown .switcheroo__squircle img,
+.profile-dropdown .switcheroo__avatar,
+.profile-dropdown .switcheroo__avatar img,
+.profile-maquette .switcheroo__squircle img,
+.profile-maquette .switcheroo__avatar,
+.profile-maquette .switcheroo__avatar img,
+.switcheroo-list .switcheroo__squircle img,
+.switcheroo-list .switcheroo__avatar,
+.switcheroo-list .switcheroo__avatar img {
+  flex: 0 0 34px !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  display: block !important;
+  margin: 0 10px 0 0 !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 50% !important;
+}
+
+.profile-dropdown .switcheroo__squircle span,
+.profile-dropdown .switcheroo__squircle strong,
+.profile-dropdown .switcheroo__squircle .switcheroo__name,
+.profile-dropdown .switcheroo__squircle .switcheroo__username,
+.profile-dropdown .switcheroo__squircle .switcheroo__label,
+.profile-maquette .switcheroo__squircle span,
+.profile-maquette .switcheroo__squircle strong,
+.profile-maquette .switcheroo__squircle .switcheroo__name,
+.profile-maquette .switcheroo__squircle .switcheroo__username,
+.profile-maquette .switcheroo__squircle .switcheroo__label,
+.switcheroo-list .switcheroo__squircle span,
+.switcheroo-list .switcheroo__squircle strong,
+.switcheroo-list .switcheroo__squircle .switcheroo__name,
+.switcheroo-list .switcheroo__squircle .switcheroo__username,
+.switcheroo-list .switcheroo__squircle .switcheroo__label {
+  min-width: 0 !important;
+  margin-left: 4px !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.profile-dropdown .switcheroo__squircle--button,
+.profile-maquette .switcheroo__squircle--button,
+.switcheroo-list .switcheroo__squircle--button {
+  width: 100% !important;
+}
+
+@media (max-width: 760px) {
+  .fa-category .fa-forum.has-last-block .fa-forum-copy {
+    bottom: 102px !important;
+  }
+
+  .fa-category .fa-forum.has-last-block.has-subforums .fa-forum-copy {
+    bottom: 122px !important;
+  }
+}
+
+/* ==========================================================
+   LYXIAL V81 - avatar Switcheroo + placement titres forums
+   A coller tout en bas du CSS, apres V80.
+   ========================================================== */
+
+/* Switcheroo : l'avatar du compte reste entier et centre dans une vraie case. */
+
+.profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button),
+.profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button),
+.switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) {
+  position: relative !important;
+  min-height: 46px !important;
+  height: 46px !important;
+  width: 100% !important;
+  padding: 0 14px 0 60px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+}
+
+.profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) > a,
+.profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) > button,
+.profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) > a,
+.profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) > button,
+.switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) > a,
+.switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) > button {
+  position: static !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+}
+
+.profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) img,
+.profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__avatar,
+.profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__avatar img,
+.profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) img,
+.profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__avatar,
+.profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__avatar img,
+.switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) img,
+.switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__avatar,
+.switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__avatar img {
+  position: absolute !important;
+  left: 14px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 34px !important;
+  height: 34px !important;
+  min-width: 34px !important;
+  min-height: 34px !important;
+  max-width: 34px !important;
+  max-height: 34px !important;
+  margin: 0 !important;
+  display: block !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+}
+
+.profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) span,
+.profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) strong,
+.profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__name,
+.profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__username,
+.profile-dropdown .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__label,
+.profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) span,
+.profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) strong,
+.profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__name,
+.profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__username,
+.profile-maquette .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__label,
+.switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) span,
+.switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) strong,
+.switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__name,
+.switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__username,
+.switcheroo-list .switcheroo__squircle:not(.switcheroo__squircle--button) .switcheroo__label {
+  margin-left: 0 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* Forums avec dernier message : V80 remontait trop le titre.
+   V81 le redescend et laisse les sujets/messages visibles. */
+
+.fa-category:not(.fa-category-1) .fa-forum.has-last-block .fa-forum-copy {
+  bottom: 88px !important;
+  top: auto !important;
+}
+
+.fa-category:not(.fa-category-1) .fa-forum.has-last-block.has-subforums .fa-forum-copy {
+  bottom: 100px !important;
+}
+
+/* Correction : fermeture du bloc .fa-forum-copy. */
