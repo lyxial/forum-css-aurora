@@ -1,0 +1,9 @@
+/* AURORA | Module 03 — banniere-base
+   Source : lignes 130–132. Respecter l’ordre numérique. */
+.banner{height:420px;border-radius:28px;overflow:hidden;position:relative;background:var(--fa-img-temp) center/cover;box-shadow:var(--shadow)}
+.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,19,35,.82),rgba(28,19,35,.15) 58%,transparent)}
+.banner-copy{position:absolute;z-index:2;left:58px;top:75px;width:430px;color:#fff}
+.banner-copy .over{font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.banner-copy h1{font:64px/1 Georgia,serif;margin:16px 0 18px}
+.banner-copy p{line-height:1.7;color:#eee4f1}
+.banner-copy button{margin-top:12px;border:1px solid rgba(255,255,255,.6);color:white;background:rgba(255,255,255,.08);padding:13px 18px;border-radius:10px}
