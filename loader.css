@@ -1,28 +1,49 @@
 
-/* ==================================================
-   AURORA RPG — LOADER CSS
-   ================================================== */
 
-/* VARIABLES ET STRUCTURE GENERALE */
+/* =========================================
+   AURORA RPG — LOADER PRINCIPAL
+========================================= */
+
 @import url("general.css");
-
-/* NAVIGATION */
-@import url("navigation.css");
-
-/* BANNIERE */
+@import url("navbase.css");
 @import url("banniere.css");
-
-/* PAGE D'ACCUEIL */
 @import url("accueil.css");
-
-/* CATEGORIES ET SOUS-FORUMS */
 @import url("categories.css");
-
-/* QEEL ET PIED DE PAGE */
 @import url("qeelfooter.css");
-
-/* GESTION DES MULTICOMPTES */
-@import url("switcheroo.css");
-
-/* ADAPTATION DES ECRANS */
 @import url("responsive.css");
+@import url("switcheroo.css");
+@import url("categories2.css");
+@import url("categoriescorectifs.css");
+@import url("accueilpa.css");
+@import url("categories3.css");
+@import url("qeelgroups.css");
+@import url("credits.css");
+@import url("categorieresfonte.css");
+@import url("partenairesrefonte.css");
+@import url("qeelrefonte.css");
+@import url("footerimmersif.css");
+@import url("animations.css");
+@import url("profilnav.css");
+@import url("derniersposts.css");
+@import url("modesombre.css");
+@import url("accessibilites.css");
+@import url("raccords.css");
+@import url("switcheroo1.css");
+@import url("compatibilites.css");
+@import url("qeel2.css");
+@import url("imgcat.css");
+@import url("img.css");
+@import url("img2.css");
+@import url("catqeel.css");
+@import url("bann.css");
+@import url("navbann.css");
+@import url("acc.css");
+@import url("sousforums.css");
+@import url("notifs.css");
+@import url("navsombre.css");
+@import url("parametres.css");
+@import url("touches.css");
+@import url("infobulles.css");
+@import url("catstatuts.css");
+@import url("notifsdetailles.css");
+@import url("illustrationscat.css");
