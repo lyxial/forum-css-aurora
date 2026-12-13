@@ -1,0 +1,21 @@
+/* AURORA | Module 04 — accueil-base
+   Source : lignes 133–137. Respecter l’ordre numérique. */
+.pa{margin:20px 0 55px;background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:24px;padding:18px;display:grid;grid-template-columns:1.35fr .7fr .8fr .9fr 1.1fr;gap:14px}
+.pa-card{min-height:205px;border-radius:18px;background:var(--paper);border:1px solid #e2d8e7;padding:18px;position:relative;overflow:hidden}
+.pa-card h3{font:20px Georgia,serif;margin:0 0 13px;color:#553b61}
+.event{padding:0;background:var(--fa-img-temp) center/cover}
+.event:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(31,22,39,.84))}
+.event-text{position:absolute;z-index:2;left:20px;right:20px;bottom:17px;color:#fff}
+.event-text h3{color:#fff;margin-bottom:5px}
+.weather strong{font:44px Georgia}
+.weather div{font-size:12px;color:var(--muted);margin-top:4px}
+.avatars{display:flex;gap:8px}
+.av{width:45px;height:45px;border-radius:50%;background:linear-gradient(145deg,#cbb6d3,#685273);border:3px solid white}
+.staffname{font-size:10px;margin-top:7px}
+.posts{font-size:12px;line-height:1.55}
+.posts a{display:block;padding:7px 0;border-bottom:1px solid #e2d9e6}
+.posts a:last-child{border:0}
+.preds{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pred{height:70px;border-radius:10px;background:var(--fa-img-temp) center/cover}
+.pred:nth-child(2){background-image:var(--fa-img-temp)}
+.pred:nth-child(3){background-image:var(--fa-img-temp)}
