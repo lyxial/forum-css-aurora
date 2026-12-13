@@ -1,0 +1,247 @@
+/* AURORA | Module 15 — categories-refonte-v55
+   Source : lignes 2922–3155. Respecter l’ordre numérique. */
+/* =========================================================
+   AURORA V55  REFONTE VISUELLE DES CATGORIES
+   ========================================================= */
+
+/* Plus de respiration entre les grandes sections */
+
+.category{
+  position:relative;
+  margin:110px 0 125px!important;
+  isolation:isolate;
+}
+
+/* Bandeau de titre premium */
+
+.cathead{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  min-height:118px;
+  margin:0 0 26px!important;
+  padding:0 44px!important;
+  border:1px solid rgba(166,134,94,.34);
+  border-radius:30px 30px 14px 14px;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.92),rgba(241,232,246,.82)),
+    radial-gradient(circle at 15% 20%,rgba(232,207,155,.22),transparent 34%);
+  box-shadow:
+    0 20px 50px rgba(60,42,72,.12),
+    inset 0 0 0 5px rgba(255,255,255,.35);
+  overflow:hidden;
+}
+
+/* Double liser intrieur */
+
+.cathead::before{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid rgba(155,120,76,.24);
+  border-radius:22px 22px 9px 9px;
+  pointer-events:none;
+}
+
+/* toiles dcoratives */
+
+.cathead::after{
+  content: "*  .  *  .  *";
+  position:absolute;
+  right:34px;
+  top:19px;
+  font:16px/1 Georgia,serif;
+  letter-spacing:8px;
+  color:rgba(160,125,78,.66);
+  text-shadow:0 0 14px rgba(229,197,137,.4);
+}
+
+/* Bloc titre */
+
+.cat-title-wrap,
+.cat-title-wrap-right{
+  position:relative!important;
+  z-index:2;
+  display:flex!important;
+  align-items:center!important;
+  gap:24px!important;
+  width:auto!important;
+  max-width:100%!important;
+}
+
+/* Trait dcoratif  gauche du titre */
+
+.cat-title-wrap::before,
+.cat-title-wrap-right::before{
+  content:"";
+  width:58px;
+  height:1px;
+  flex:0 0 58px;
+  background:linear-gradient(90deg,transparent,#b99059);
+  box-shadow:0 0 10px rgba(185,144,89,.35);
+}
+
+/* Grand titre Tarot */
+
+.cathead h2,
+.cat-title-wrap h2,
+.cat-title-wrap-right h2,
+.rp-category .cat-title-wrap h2{
+  position:relative;
+  z-index:2;
+  margin:0!important;
+  font-family:"Tarot",serif!important;
+  font-size:78px!important;
+  font-weight:400!important;
+  line-height:.88!important;
+  letter-spacing:.015em!important;
+  color:var(--purple)!important;
+  text-shadow:
+    0 2px 0 rgba(255,255,255,.85),
+    0 10px 24px rgba(74,48,87,.15);
+}
+
+/* Petite toile aprs chaque titre */
+
+.cathead h2::after,
+.cat-title-wrap h2::after,
+.cat-title-wrap-right h2::after{
+  content: "*  .  *  .  *";
+  display:inline-block;
+  margin-left:18px;
+  font:22px/1 Georgia,serif;
+  vertical-align:middle;
+  color:#b78c55;
+  text-shadow:0 0 12px rgba(203,166,105,.45);
+}
+
+/* Masque les anciens lments dcoratifs trop redondants */
+
+.cat-deco{
+  display:none!important;
+}
+
+/* Cartes de forums plus haut de gamme */
+
+.picforum,
+.forum-card,
+.uniform-grid > *,
+.presentation > *{
+  border:1px solid rgba(154,126,169,.3)!important;
+  box-shadow:
+    0 22px 50px rgba(48,33,58,.16),
+    inset 0 0 0 1px rgba(255,255,255,.45)!important;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+.picforum:hover,
+.forum-card:hover,
+.uniform-grid > *:hover,
+.presentation > *:hover{
+  transform:translateY(-6px);
+  border-color:rgba(184,142,82,.62)!important;
+  box-shadow:
+    0 30px 65px rgba(48,33,58,.22),
+    0 0 0 4px rgba(220,194,151,.09),
+    inset 0 0 0 1px rgba(255,255,255,.55)!important;
+}
+
+/* Titres des forums */
+
+.piccopy h4,
+.forum-title,
+.editorial h3,
+.covercopy h3{
+  font-family:"Tarot",serif!important;
+  font-size:34px!important;
+  line-height:1!important;
+  letter-spacing:.02em!important;
+}
+
+/* Sparateur discret sous les titres de forums */
+
+.piccopy h4::after,
+.forum-title::after,
+.editorial h3::after,
+.covercopy h3::after{
+  content:"";
+  display:block;
+  width:48px;
+  height:1px;
+  margin-top:9px;
+  background:linear-gradient(90deg,#d7b675,transparent);
+}
+
+/* Responsive */
+
+@media(max-width:1100px){
+  .cathead h2,
+  .cat-title-wrap h2,
+  .cat-title-wrap-right h2,
+  .rp-category .cat-title-wrap h2{
+    font-size:64px!important;
+  }
+}
+
+@media(max-width:760px){
+  .category{
+    margin:76px 0 90px!important;
+  }
+
+  .cathead{
+    min-height:100px;
+    padding:0 24px!important;
+  }
+
+  .cathead::after{
+    display:none;
+  }
+
+  .cat-title-wrap::before,
+  .cat-title-wrap-right::before{
+    width:30px;
+    flex-basis:30px;
+  }
+
+  .cathead h2,
+  .cat-title-wrap h2,
+  .cat-title-wrap-right h2,
+  .rp-category .cat-title-wrap h2{
+    font-size:48px!important;
+  }
+}
+
+@media(max-width:480px){
+  .cathead{
+    min-height:86px;
+    padding:0 16px!important;
+    border-radius:22px 22px 12px 12px;
+  }
+
+  .cat-title-wrap,
+  .cat-title-wrap-right{
+    gap:12px!important;
+  }
+
+  .cat-title-wrap::before,
+  .cat-title-wrap-right::before{
+    display:none;
+  }
+
+  .cathead h2,
+  .cat-title-wrap h2,
+  .cat-title-wrap-right h2,
+  .rp-category .cat-title-wrap h2{
+    font-size:38px!important;
+  }
+
+  .cathead h2::after,
+  .cat-title-wrap h2::after,
+  .cat-title-wrap-right h2::after{
+    margin-left:9px;
+    font-size:15px;
+  }
+}
