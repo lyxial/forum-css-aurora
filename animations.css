@@ -1,0 +1,855 @@
+/* AURORA | Module 19 — navigation-et-animations-v66-v67
+   Source : lignes 4886–5721. Respecter l’ordre numérique. */
+/* =========================================================
+   AURORA V66  EFFET SOULIGN SUR LA BARRE DE NAVIGATION
+   Inspir de l'exemple fourni : trait dor fin sous le lien.
+   ========================================================= */
+
+.nav .menu span{
+  position:relative!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:10px 0 9px!important;
+  cursor:pointer!important;
+  transition:
+    color .25s ease,
+    transform .25s ease,
+    text-shadow .25s ease!important;
+}
+
+.nav .menu span::after{
+  content:""!important;
+  position:absolute!important;
+  left:50%!important;
+  right:50%!important;
+  bottom:2px!important;
+  height:1px!important;
+  background:#d7b579!important;
+  box-shadow:0 0 7px rgba(215,181,121,.22)!important;
+  transition:
+    left .28s cubic-bezier(.2,.75,.3,1),
+    right .28s cubic-bezier(.2,.75,.3,1),
+    opacity .25s ease!important;
+  opacity:0!important;
+}
+
+.nav .menu span:hover{
+  color:#fff!important;
+  transform:translateY(-1px)!important;
+  text-shadow:0 0 8px rgba(255,255,255,.16)!important;
+}
+
+.nav .menu span:hover::after{
+  left:0!important;
+  right:0!important;
+  opacity:1!important;
+}
+
+/* Accueil affich comme onglet actif, comme sur l'image d'exemple */
+
+.nav .menu span:first-child{
+  color:#fff!important;
+}
+
+.nav .menu span:first-child::after{
+  left:0!important;
+  right:0!important;
+  opacity:1!important;
+}
+
+/* Classe disponible pour le futur codage Forumactif */
+
+.nav .menu span.active::after,
+.nav .menu a.active::after{
+  left:0!important;
+  right:0!important;
+  opacity:1!important;
+}
+
+@media(max-width:700px){
+  .nav .menu span{
+    padding-bottom:7px!important;
+  }
+}
+
+/* =========================================================
+   AURORA V66B  TEXTE VIOLET AU SURVOL DE LA NAVIGATION
+   ========================================================= */
+
+.nav .menu span:hover{
+  color:#8d6aa3!important;
+  text-shadow:0 0 8px rgba(141,106,163,.28)!important;
+}
+
+/* L'onglet actif reste violet pour tre lisible sur fond clair */
+
+.nav .menu span:first-child,
+.nav .menu span.active,
+.nav .menu a.active{
+  color:#8d6aa3!important;
+}
+
+/* =========================================================
+   AURORA V67  MICRO-INTERACTIONS GLOBALES CHOISIES
+   Structure inchange, uniquement des effets subtils.
+   ========================================================= */
+
+/* 1) Catgories : lgre monte, halo et bordure plus lumineuse */
+
+.category,
+.forum-category,
+.cat-row,
+.forum-row{
+  transition:
+    transform .28s cubic-bezier(.2,.8,.25,1),
+    box-shadow .28s ease,
+    filter .28s ease,
+    border-color .28s ease!important;
+  will-change:transform,filter!important;
+}
+
+.category:hover,
+.forum-category:hover,
+.cat-row:hover,
+.forum-row:hover{
+  transform:translateY(-3px)!important;
+  filter:brightness(1.02)!important;
+  box-shadow:
+    0 12px 24px rgba(42,27,52,.11),
+    0 0 0 1px rgba(215,181,121,.2),
+    0 0 18px rgba(141,106,163,.11)!important;
+}
+
+/* Petite rotation dcorative si une lune/toile est prsente */
+
+.category:hover .moon,
+.forum-category:hover .moon,
+.cat-row:hover .moon,
+.forum-row:hover .moon,
+.category:hover .category-icon,
+.forum-category:hover .category-icon{
+  transform:rotate(5deg) scale(1.025)!important;
+}
+
+.moon,
+.category-icon{
+  transition:transform .34s ease!important;
+}
+
+/* 2) Avatars : mme langage visuel que les partenaires */
+
+.avatar,
+.av,
+.lastpost-avatar,
+.qeel-avatar,
+.member-avatar{
+  transition:
+    transform .28s cubic-bezier(.2,.8,.25,1),
+    box-shadow .28s ease,
+    filter .28s ease!important;
+  will-change:transform,filter!important;
+}
+
+.avatar:hover,
+.av:hover,
+.lastpost-avatar:hover,
+.qeel-avatar:hover,
+.member-avatar:hover{
+  transform:translateY(-3px) scale(1.045)!important;
+  filter:brightness(1.06) saturate(1.05)!important;
+  box-shadow:
+    0 9px 18px rgba(34,21,43,.2),
+    0 0 0 2px rgba(220,190,135,.45),
+    0 0 18px rgba(153,102,190,.3)!important;
+}
+
+/* 3) Statistiques du QEEL : micro-zoom et halo */
+
+.qeel-stats > *,
+.stats > *,
+.statistics > *,
+.qeel .stat,
+.qeel .number{
+  transition:
+    transform .24s ease,
+    color .24s ease,
+    text-shadow .24s ease!important;
+}
+
+.qeel-stats > *:hover,
+.stats > *:hover,
+.statistics > *:hover,
+.qeel .stat:hover,
+.qeel .number:hover{
+  transform:scale(1.025)!important;
+  color:#8d6aa3!important;
+  text-shadow:0 0 9px rgba(141,106,163,.26)!important;
+}
+
+/* 4) Lune du footer : respiration presque imperceptible */
+
+.footer-moon-wrap,
+.aurora-footer .moon,
+.footer .moon-large{
+  animation:auroraMoonBreath 12s ease-in-out infinite!important;
+  transform-origin:center!important;
+}
+
+@keyframes auroraMoonBreath{
+  0%,100%{
+    transform:scale(1);
+    filter:drop-shadow(0 0 0 rgba(215,181,121,0));
+  }
+  50%{
+    transform:scale(1.012);
+    filter:drop-shadow(0 0 8px rgba(215,181,121,.12));
+  }
+}
+
+/* 5) Quelques toiles : scintillement lent et dsynchronis */
+
+.star,
+.footer-star,
+.sparkle,
+.aurora-star{
+  animation:auroraStarTwinkle 7s ease-in-out infinite!important;
+  transform-origin:center!important;
+}
+
+.star:nth-child(2n),
+.footer-star:nth-child(2n),
+.sparkle:nth-child(2n),
+.aurora-star:nth-child(2n){
+  animation-delay:-2.4s!important;
+}
+
+.star:nth-child(3n),
+.footer-star:nth-child(3n),
+.sparkle:nth-child(3n),
+.aurora-star:nth-child(3n){
+  animation-delay:-4.6s!important;
+}
+
+@keyframes auroraStarTwinkle{
+  0%,100%{
+    opacity:.55;
+    transform:scale(.96);
+  }
+  50%{
+    opacity:1;
+    transform:scale(1.08);
+  }
+}
+
+/* 6) Logo Aurora : apparition douce et reflet unique au chargement */
+
+.logo,
+.site-logo,
+.aurora-logo,
+.header-logo{
+  position:relative!important;
+  overflow:hidden!important;
+  animation:auroraLogoReveal .8s ease-out both!important;
+}
+
+.logo::after,
+.site-logo::after,
+.aurora-logo::after,
+.header-logo::after{
+  content:""!important;
+  position:absolute!important;
+  top:-45%!important;
+  left:-38%!important;
+  width:20%!important;
+  height:190%!important;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.1),
+    rgba(255,245,215,.58),
+    rgba(255,255,255,.1),
+    transparent
+  )!important;
+  transform:rotate(18deg)!important;
+  pointer-events:none!important;
+  animation:auroraLogoShine 1.15s .35s ease-out 1 both!important;
+}
+
+@keyframes auroraLogoReveal{
+  from{
+    opacity:0;
+    transform:translateY(8px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes auroraLogoShine{
+  0%{
+    left:-38%;
+    opacity:0;
+  }
+  20%{
+    opacity:.8;
+  }
+  100%{
+    left:125%;
+    opacity:0;
+  }
+}
+
+/* 7) Boutons et liens importants : transitions uniformises */
+
+button,
+.button,
+.btn,
+input[type="submit"],
+input[type="button"],
+.main-content a,
+.pa a,
+.qeel a,
+.footer a{
+  transition:
+    color .24s ease,
+    background-color .24s ease,
+    border-color .24s ease,
+    box-shadow .24s ease,
+    transform .24s ease!important;
+}
+
+button:hover,
+.button:hover,
+.btn:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover{
+  transform:translateY(-2px)!important;
+  box-shadow:0 8px 16px rgba(43,28,54,.14)!important;
+}
+
+/* Accessibilit : dsactive les animations si demand par le systme */
+
+@media(prefers-reduced-motion:reduce){
+  *,
+  *::before,
+  *::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+
+/* =========================================================
+   AURORA V67B  AJUSTEMENTS APRS RETOUR
+   Valid : avatars + transitions boutons/liens
+   Retir : effet de remonte/halo sur les catgories
+   Corrig : QEEL, lune, toiles et logo
+   ========================================================= */
+
+/* 1) Suppression complte de l'effet sur les catgories */
+
+.category,
+.forum-category,
+.cat-row,
+.forum-row,
+.category:hover,
+.forum-category:hover,
+.cat-row:hover,
+.forum-row:hover{
+  transform:none!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
+
+.category:hover .moon,
+.forum-category:hover .moon,
+.cat-row:hover .moon,
+.forum-row:hover .moon,
+.category:hover .category-icon,
+.forum-category:hover .category-icon{
+  transform:none!important;
+}
+
+/* 2) Statistiques QEEL : cible exacte et effet plus visible */
+
+.qeel-count-line{
+  position:relative!important;
+  transform-origin:center!important;
+  transition:
+    transform .28s cubic-bezier(.2,.8,.25,1),
+    background-color .28s ease,
+    box-shadow .28s ease!important;
+}
+
+.qeel-count-line strong{
+  display:inline-block!important;
+  transition:
+    transform .28s cubic-bezier(.2,.8,.25,1),
+    color .28s ease,
+    text-shadow .28s ease!important;
+}
+
+.qeel-count-line:hover{
+  transform:translateY(-2px) scale(1.035)!important;
+  background:rgba(255,255,255,.045)!important;
+  box-shadow:0 7px 16px rgba(17,10,24,.14)!important;
+}
+
+.qeel-count-line:hover strong{
+  transform:scale(1.09)!important;
+  color:#efd9ff!important;
+  text-shadow:
+    0 0 8px rgba(225,190,255,.48),
+    0 0 18px rgba(141,106,163,.34)!important;
+}
+
+/* 3) La lune reste parfaitement centre.
+      L'animation passe sur le disque, pas sur le conteneur. */
+
+.footer-moon-wrap{
+  animation:none!important;
+  left:50%!important;
+  transform:translateX(-50%)!important;
+}
+
+.footer-moon-disc{
+  transform-origin:center center!important;
+  animation:auroraMoonBreathVisible 7s ease-in-out infinite!important;
+  will-change:transform,filter!important;
+}
+
+@keyframes auroraMoonBreathVisible{
+  0%,100%{
+    transform:translate(-50%,-50%) scale(1);
+    filter:drop-shadow(0 0 0 rgba(226,190,121,0));
+  }
+  50%{
+    transform:translate(-50%,-50%) scale(1.035);
+    filter:drop-shadow(0 0 13px rgba(226,190,121,.32));
+  }
+}
+
+/* 4) toiles de la lune : cible exacte et scintillement visible */
+
+.footer-moon-star{
+  animation:auroraFooterStarTwinkle 3.8s ease-in-out infinite!important;
+  transform-origin:center!important;
+  will-change:transform,opacity,filter!important;
+}
+
+.footer-star-two{
+  animation-delay:-1.3s!important;
+}
+
+.footer-star-three{
+  animation-delay:-2.5s!important;
+}
+
+@keyframes auroraFooterStarTwinkle{
+  0%,100%{
+    opacity:.38;
+    transform:scale(.78) rotate(0deg);
+    filter:drop-shadow(0 0 0 rgba(232,201,142,0));
+  }
+  48%{
+    opacity:1;
+    transform:scale(1.24) rotate(10deg);
+    filter:drop-shadow(0 0 7px rgba(232,201,142,.72));
+  }
+  62%{
+    opacity:.72;
+    transform:scale(1.04) rotate(4deg);
+  }
+}
+
+/* 5) Logo Aurora : effet visible au chargement */
+
+.logo{
+  position:relative!important;
+  display:inline-block!important;
+  overflow:hidden!important;
+  animation:auroraLogoRevealVisible .9s cubic-bezier(.2,.8,.25,1) both!important;
+}
+
+.logo::after{
+  content:""!important;
+  position:absolute!important;
+  z-index:3!important;
+  top:-55%!important;
+  left:-42%!important;
+  width:28%!important;
+  height:220%!important;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.12),
+    rgba(255,238,190,.9),
+    rgba(255,255,255,.16),
+    transparent
+  )!important;
+  transform:rotate(18deg)!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  animation:auroraLogoShineVisible 1.25s .55s ease-out 1 both!important;
+}
+
+@keyframes auroraLogoRevealVisible{
+  0%{
+    opacity:0;
+    transform:translateY(12px) scale(.97);
+    letter-spacing:.22em;
+  }
+  100%{
+    opacity:1;
+    transform:translateY(0) scale(1);
+    letter-spacing:.16em;
+  }
+}
+
+@keyframes auroraLogoShineVisible{
+  0%{
+    left:-42%;
+    opacity:0;
+  }
+  18%{
+    opacity:1;
+  }
+  100%{
+    left:128%;
+    opacity:0;
+  }
+}
+
+/* =========================================================
+   AURORA V67C  AJUSTEMENTS QEEL / LUNE / LOGO
+   ========================================================= */
+
+/* 1) Statistiques QEEL :
+      suppression du bloc clair et animation contenue dans la carte */
+
+.qeel-count-line,
+.qeel-count-line:hover{
+  background:transparent!important;
+  box-shadow:none!important;
+  transform:none!important;
+  overflow:hidden!important;
+}
+
+.qeel-count-line strong{
+  display:inline-block!important;
+  max-width:100%!important;
+  transform-origin:left center!important;
+  transition:
+    transform .26s cubic-bezier(.2,.8,.25,1),
+    color .26s ease,
+    text-shadow .26s ease!important;
+}
+
+.qeel-count-line:hover strong{
+  transform:scale(1.035)!important;
+  color:#f0dcff!important;
+  text-shadow:
+    0 0 7px rgba(225,190,255,.42),
+    0 0 14px rgba(141,106,163,.24)!important;
+}
+
+/* 2) Lune : respiration lgrement plus marque,
+      sans dplacer son centrage */
+
+.footer-moon-disc{
+  animation:auroraMoonBreathVisibleV2 6.5s ease-in-out infinite!important;
+}
+
+@keyframes auroraMoonBreathVisibleV2{
+  0%,100%{
+    transform:translate(-50%,-50%) scale(1);
+    filter:
+      drop-shadow(0 0 2px rgba(226,190,121,.10))
+      drop-shadow(0 0 0 rgba(166,111,201,0));
+  }
+  50%{
+    transform:translate(-50%,-50%) scale(1.055);
+    filter:
+      drop-shadow(0 0 15px rgba(226,190,121,.42))
+      drop-shadow(0 0 24px rgba(166,111,201,.18));
+  }
+}
+
+/* 3) Logo AURORA :
+      le reflet se joue au chargement ET au survol pour tre observable */
+
+.nav .logo{
+  position:relative!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  overflow:hidden!important;
+  animation:auroraLogoRevealV2 .9s cubic-bezier(.2,.8,.25,1) both!important;
+}
+
+.nav .logo::after{
+  content:""!important;
+  position:absolute!important;
+  z-index:5!important;
+  top:-60%!important;
+  left:-48%!important;
+  width:30%!important;
+  height:230%!important;
+  background:linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.16),
+    rgba(255,235,184,.95),
+    rgba(255,255,255,.2),
+    transparent
+  )!important;
+  transform:rotate(18deg)!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  animation:auroraLogoShineV2 1.3s .7s ease-out 1 both!important;
+}
+
+.nav .logo:hover::after{
+  animation:auroraLogoShineHover 1s ease-out 1!important;
+}
+
+@keyframes auroraLogoRevealV2{
+  0%{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  100%{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes auroraLogoShineV2{
+  0%{
+    left:-48%;
+    opacity:0;
+  }
+  20%{
+    opacity:1;
+  }
+  100%{
+    left:132%;
+    opacity:0;
+  }
+}
+
+@keyframes auroraLogoShineHover{
+  0%{
+    left:-48%;
+    opacity:0;
+  }
+  18%{
+    opacity:1;
+  }
+  100%{
+    left:132%;
+    opacity:0;
+  }
+}
+
+/* =========================================================
+   AURORA V67D  EFFET DU LOGO RENDU CLAIREMENT VISIBLE
+   Le reflet est dsormais testable au survol du mot AURORA.
+   ========================================================= */
+
+.nav .logo{
+  position:relative!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  width:max-content!important;
+  overflow:visible!important;
+  cursor:default!important;
+  color:#765789!important;
+  transform-origin:center!important;
+  transition:
+    transform .35s cubic-bezier(.2,.8,.25,1),
+    color .35s ease,
+    text-shadow .35s ease,
+    letter-spacing .35s ease!important;
+}
+
+/* Halo discret derrire le texte */
+
+.nav .logo::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:-1!important;
+  left:50%!important;
+  top:50%!important;
+  width:112%!important;
+  height:70%!important;
+  border-radius:50%!important;
+  background:radial-gradient(
+    ellipse,
+    rgba(153,102,190,.24) 0%,
+    rgba(215,181,121,.09) 42%,
+    transparent 72%
+  )!important;
+  transform:translate(-50%,-50%) scale(.72)!important;
+  opacity:0!important;
+  filter:blur(7px)!important;
+  transition:
+    opacity .35s ease,
+    transform .35s ease!important;
+  pointer-events:none!important;
+}
+
+/* Reflet qui traverse rellement le texte */
+
+.nav .logo::after{
+  content:"AURORA"!important;
+  position:absolute!important;
+  z-index:2!important;
+  inset:0!important;
+  display:flex!important;
+  align-items:center!important;
+  color:transparent!important;
+  background:
+    linear-gradient(
+      105deg,
+      transparent 0%,
+      transparent 35%,
+      #fff7dc 46%,
+      #e7c981 50%,
+      #fff7dc 54%,
+      transparent 65%,
+      transparent 100%
+    )!important;
+  background-size:250% 100%!important;
+  background-position:145% 0!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+
+/* Effet clairement visible au passage de la souris */
+
+.nav .logo:hover{
+  color:#8d6aa3!important;
+  transform:translateY(-2px) scale(1.035)!important;
+  letter-spacing:.18em!important;
+  text-shadow:
+    0 0 8px rgba(141,106,163,.32),
+    0 0 18px rgba(141,106,163,.18)!important;
+}
+
+.nav .logo:hover::before{
+  opacity:1!important;
+  transform:translate(-50%,-50%) scale(1)!important;
+}
+
+.nav .logo:hover::after{
+  opacity:1!important;
+  animation:auroraLogoTextSweep 1.05s ease-out 1!important;
+}
+
+/* Une fois au chargement, mais avec un dlai suffisant pour tre remarqu */
+
+.nav .logo{
+  animation:auroraLogoArrival .9s .35s cubic-bezier(.2,.8,.25,1) both!important;
+}
+
+.nav .logo::after{
+  animation:auroraLogoTextSweepAuto 1.15s 1.35s ease-out 1 both!important;
+}
+
+@keyframes auroraLogoArrival{
+  0%{
+    opacity:0;
+    transform:translateY(10px) scale(.96);
+  }
+  100%{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+@keyframes auroraLogoTextSweep{
+  0%{
+    background-position:145% 0;
+    opacity:0;
+  }
+  14%{
+    opacity:1;
+  }
+  100%{
+    background-position:-45% 0;
+    opacity:0;
+  }
+}
+
+@keyframes auroraLogoTextSweepAuto{
+  0%{
+    background-position:145% 0;
+    opacity:0;
+  }
+  18%{
+    opacity:1;
+  }
+  100%{
+    background-position:-45% 0;
+    opacity:0;
+  }
+}
+
+/* =========================================================
+   AURORA V67E  SUPPRESSION DE LA LUEUR SOUS LE LOGO
+   Le reflet sur les lettres est conserv.
+   ========================================================= */
+
+.nav .logo::before{
+  content:none!important;
+  display:none!important;
+}
+
+.nav .logo:hover::before{
+  opacity:0!important;
+  transform:none!important;
+}
+
+/* =========================================================
+   AURORA V67F  LOGO SANS AUCUN REFLET NI LUEUR
+   ========================================================= */
+
+.nav .logo,
+.nav .logo:hover{
+  filter:none!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  overflow:visible!important;
+}
+
+/* Supprime dfinitivement tous les effets dcoratifs du logo */
+
+.nav .logo::before,
+.nav .logo::after,
+.nav .logo:hover::before,
+.nav .logo:hover::after{
+  content:none!important;
+  display:none!important;
+  animation:none!important;
+  opacity:0!important;
+}
+
+/* Conserve uniquement une micro-animation propre au survol */
+
+.nav .logo{
+  transition:
+    color .28s ease,
+    transform .28s ease,
+    letter-spacing .28s ease!important;
+}
+
+.nav .logo:hover{
+  color:#8d6aa3!important;
+  transform:translateY(-1px) scale(1.015)!important;
+  letter-spacing:.17em!important;
+}
