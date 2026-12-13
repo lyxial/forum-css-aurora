@@ -1,0 +1,953 @@
+/* AURORA | Module 35 — sous-forums-v89-v90
+   Source : lignes 18063–19399. Respecter l’ordre numérique. */
+/* ==========================================================
+   AURORA V89 - pages forum / sous-forums
+   A coller tout en bas du CSS, apres V88.
+   ========================================================== */
+
+:root {
+  /* Image de secours des cartes de sous-forums, si un forum n'a pas d'image. */
+  --img-viewforum-card-fallback: url("https://zupimages.net/up/23/05/00ps.png");
+}
+
+/* Sur les pages /c... et /f..., on ne garde pas la PA/QEEL de l'index. */
+
+html.aurora-viewforum-page body header.banner,
+html.aurora-viewforum-page body .banner,
+html.aurora-viewforum-page body .pa.pa-complete,
+html.aurora-viewforum-page body #lyxial-pa,
+html.aurora-viewforum-page body .qeel.qeel-with-character,
+html.aurora-viewforum-page body section.qeel,
+html.aurora-viewforum-page body footer.footer,
+html.aurora-viewforum-page body .sub-header,
+html.aurora-viewforum-page body .topic-actions,
+html.aurora-viewforum-page body #info_open,
+html.aurora-viewforum-page body #picture_legend,
+html.aurora-viewforum-page body .jumpbox,
+html.aurora-viewforum-page body form[name="jumpbox"],
+html.aurora-viewforum-page body main.index-content > form,
+html.aurora-viewforum-page body form[action*="/f"],
+html.aurora-viewforum-page body form[action*="/viewforum"],
+html.aurora-viewforum-page body .lyx-hidden-between-banner-pa,
+html.aurora-viewforum-page body div[id^="prebid"],
+html.aurora-viewforum-page body iframe[id^="google_ads_iframe"] {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+}
+
+html.aurora-viewforum-page body main.index-content {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 42px 0 80px !important;
+}
+
+/* Le personnage colle aux categories de l'index, pas aux pages internes. */
+
+/* Grille de sous-forums : chaque carte a la meme importance sur les pages internes. */
+
+/* Les sujets restent accessibles sous les cartes, mais sans le rendu brut ModernBB. */
+
+html.aurora-viewforum-page body .forumbg.announcement {
+  width: min(1168px, calc(100% - 48px)) !important;
+  margin: 34px auto 0 !important;
+  padding: 22px !important;
+  border: 1px solid rgba(126,89,145,.22) !important;
+  border-radius: 18px !important;
+  background: rgba(255,255,255,.68) !important;
+  box-shadow: 0 18px 40px rgba(60,42,72,.08) !important;
+}
+
+html[data-lyx-theme="dark"].aurora-viewforum-page body .forumbg.announcement,
+html.dark.aurora-viewforum-page body .forumbg.announcement {
+  background: rgba(29,19,37,.72) !important;
+  border-color: rgba(255,255,255,.08) !important;
+}
+
+html.aurora-viewforum-page body .forumbg.announcement .topiclist.topics {
+  background: none !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+html.aurora-viewforum-page body .forumbg.announcement .topiclist.topics:first-child {
+  display: none !important;
+}
+
+html.aurora-viewforum-page body .forumbg.announcement li.row {
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: rgba(255,255,255,.7) !important;
+}
+
+@media (max-width: 980px) {
+  html.aurora-viewforum-page body .fa-category .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-1 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-2 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-3 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-4 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-5 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-6 .fa-forums {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 680px) {
+  html.aurora-viewforum-page body main.index-content {
+    padding-top: 24px !important;
+  }
+
+  html.aurora-viewforum-page body .fa-category {
+    width: min(100% - 24px, 1168px) !important;
+  }
+
+  html.aurora-viewforum-page body .fa-category .cathead {
+    min-height: 82px !important;
+    padding: 0 22px !important;
+  }
+
+  html.aurora-viewforum-page body .fa-category .cathead h2,
+  html.aurora-viewforum-page body .fa-category .cathead h2 a {
+    font-size: clamp(34px, 12vw, 54px) !important;
+    white-space: normal !important;
+  }
+
+  html.aurora-viewforum-page body .fa-category .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-1 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-2 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-3 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-4 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-5 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-6 .fa-forums {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ==========================================================
+   AURORA V90 - pages forum / sous-forums
+   A coller tout en bas du CSS, apres V88/V89.
+   ========================================================== */
+
+:root {
+  /* Image de secours des cartes de sous-forums, si un forum n'a pas d'image. */
+  --img-viewforum-card-fallback: url("https://zupimages.net/up/23/05/00ps.png");
+}
+
+html.aurora-viewforum-page body {
+  background: var(--bg, #eef0f3) !important;
+}
+
+/* Sur les pages /c... et /f..., on ne garde pas la PA/QEEL de l'index. */
+
+html.aurora-viewforum-page body .pa.pa-complete,
+html.aurora-viewforum-page body #lyxial-pa,
+html.aurora-viewforum-page body .qeel.qeel-with-character,
+html.aurora-viewforum-page body section.qeel,
+html.aurora-viewforum-page body .lyx-hidden-between-banner-pa,
+html.aurora-viewforum-page body div[id^="prebid"],
+html.aurora-viewforum-page body iframe[id^="google_ads_iframe"] {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+}
+
+html.aurora-viewforum-page body header.banner,
+html.aurora-viewforum-page body .forum-wrapper > header.banner,
+html.aurora-viewforum-page body .forum-wrapper .banner,
+html.aurora-viewforum-page body .banner {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  filter: none !important;
+  width: min(1200px, calc(100% - 50px)) !important;
+  height: 420px !important;
+  min-height: 420px !important;
+  margin: 34px auto 34px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border-radius: 32px !important;
+  background-image: var(--img-banner, url("https://zupimages.net/up/26/29/377c.png")) !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-color: transparent !important;
+}
+
+html.aurora-viewforum-page body footer.footer,
+html.aurora-viewforum-page body footer.aurora-footer-immersive,
+html.aurora-viewforum-page body .aurora-footer-immersive {
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: min(1200px, calc(100% - 12px)) !important;
+  max-width: 1200px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  overflow: visible !important;
+}
+
+html.aurora-viewforum-page body footer.footer {
+  display: grid !important;
+}
+
+html.aurora-viewforum-page body footer.aurora-footer-immersive,
+html.aurora-viewforum-page body .aurora-footer-immersive {
+  display: block !important;
+}
+
+html.aurora-viewforum-page body main.index-content {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+  padding: 24px 0 80px !important;
+}
+
+/* Le personnage colle aux categories de l'index, pas aux pages internes. */
+
+html.aurora-viewforum-page body .fa-category::before,
+html.aurora-viewforum-page body .fa-category::after,
+html.aurora-viewforum-page body .fa-cat-side-img,
+html.aurora-viewforum-page body .category-character,
+html.aurora-viewforum-page body [data-cat-side-img] {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+
+html.aurora-viewforum-page body .fa-category {
+  position: relative !important;
+  z-index: 3 !important;
+  width: min(1168px, calc(100% - 48px)) !important;
+  max-width: 1168px !important;
+  margin: 0 auto 64px !important;
+  padding: 0 !important;
+  display: block !important;
+}
+
+html.aurora-viewforum-page body .fa-category .cathead,
+html.aurora-viewforum-page body .fa-category.fa-category-1 .cathead,
+html.aurora-viewforum-page body .fa-category.fa-category-2 .cathead,
+html.aurora-viewforum-page body .fa-category.fa-category-6 .cathead {
+  position: relative !important;
+  z-index: 4 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 108px !important;
+  margin: 0 0 34px !important;
+  padding: 0 46px !important;
+  display: flex !important;
+  align-items: center !important;
+  border: 1px solid rgba(205,166,93,.42) !important;
+  border-radius: 16px 16px 8px 8px !important;
+  background:
+    radial-gradient(circle at 94% 22%, rgba(205,166,93,.14), transparent 18%),
+    linear-gradient(135deg, rgba(255,255,255,.98), rgba(250,244,252,.96)) !important;
+  box-shadow:
+    0 18px 46px rgba(60,42,72,.12),
+    inset 0 0 0 6px rgba(255,255,255,.34) !important;
+  overflow: hidden !important;
+}
+
+html[data-lyx-theme="dark"].aurora-viewforum-page body .fa-category .cathead,
+html.dark.aurora-viewforum-page body .fa-category .cathead,
+html.aurora-viewforum-page body[data-lyx-theme="dark"] .fa-category .cathead,
+html.aurora-viewforum-page body.theme-dark .fa-category .cathead,
+body.aurora-viewforum-page[data-lyx-theme="dark"] .fa-category .cathead,
+body.aurora-viewforum-page.theme-dark .fa-category .cathead {
+  background:
+    radial-gradient(circle at 94% 22%, rgba(205,166,93,.12), transparent 18%),
+    linear-gradient(135deg, rgba(30,21,38,.98), rgba(22,14,28,.96)) !important;
+  border-color: rgba(205,166,93,.24) !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.04) !important;
+}
+
+html.aurora-viewforum-page body .fa-category .cathead::before {
+  content: "" !important;
+  display: block !important;
+  width: 62px !important;
+  height: 1px !important;
+  flex: 0 0 62px !important;
+  margin-right: 24px !important;
+  background: linear-gradient(90deg, transparent, #cda65d) !important;
+}
+
+html.aurora-viewforum-page body .fa-category .cathead::after {
+  content: "*  *  *" !important;
+  position: absolute !important;
+  right: 36px !important;
+  top: 25px !important;
+  display: block !important;
+  font: 24px/1 Georgia, serif !important;
+  letter-spacing: 9px !important;
+  color: rgba(185,144,89,.82) !important;
+}
+
+html.aurora-viewforum-page body .fa-category .cat-title-wrap,
+html.aurora-viewforum-page body .fa-category .cat-title-wrap-right {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html.aurora-viewforum-page body .fa-category .cathead h2,
+html.aurora-viewforum-page body .fa-category .cathead h2 a {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #7d5791 !important;
+  font-family: var(--v77-font-title, Georgia, serif) !important;
+  font-size: clamp(50px, 6vw, 76px) !important;
+  font-weight: 400 !important;
+  line-height: .86 !important;
+  letter-spacing: 0 !important;
+  text-align: center !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  text-shadow: 0 2px 0 rgba(255,255,255,.82), 0 10px 24px rgba(74,48,87,.16) !important;
+}
+
+html[data-lyx-theme="dark"].aurora-viewforum-page body .fa-category .cathead h2,
+html[data-lyx-theme="dark"].aurora-viewforum-page body .fa-category .cathead h2 a,
+html.dark.aurora-viewforum-page body .fa-category .cathead h2,
+html.dark.aurora-viewforum-page body .fa-category .cathead h2 a {
+  color: rgba(231,223,236,.86) !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.12), 0 10px 24px rgba(0,0,0,.38) !important;
+}
+
+/* Grille de sous-forums : chaque carte a la meme importance sur les pages internes. */
+
+html.aurora-viewforum-page body .fa-category .fa-forums,
+html.aurora-viewforum-page body .fa-category.fa-category-1 .fa-forums,
+html.aurora-viewforum-page body .fa-category.fa-category-2 .fa-forums,
+html.aurora-viewforum-page body .fa-category.fa-category-3 .fa-forums,
+html.aurora-viewforum-page body .fa-category.fa-category-4 .fa-forums,
+html.aurora-viewforum-page body .fa-category.fa-category-5 .fa-forums,
+html.aurora-viewforum-page body .fa-category.fa-category-6 .fa-forums {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+  align-items: stretch !important;
+}
+
+html.aurora-viewforum-page body .fa-category .fa-forum,
+html.aurora-viewforum-page body .fa-category.fa-category-1 .fa-forum,
+html.aurora-viewforum-page body .fa-category.fa-category-1 .fa-forum:first-child,
+html.aurora-viewforum-page body .fa-category.fa-category-2 .fa-forum,
+html.aurora-viewforum-page body .fa-category.fa-category-2 .fa-forum:first-child,
+html.aurora-viewforum-page body .fa-category.fa-category-3 .fa-forum,
+html.aurora-viewforum-page body .fa-category.fa-category-4 .fa-forum,
+html.aurora-viewforum-page body .fa-category.fa-category-5 .fa-forum,
+html.aurora-viewforum-page body .fa-category.fa-category-6 .fa-forum {
+  position: relative !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: 312px !important;
+  min-height: 312px !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(126,89,145,.34) !important;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.08), rgba(31,22,39,.34) 42%, rgba(20,12,26,.92)),
+    var(--vf-card-bg, var(--forum-img, var(--img-viewforum-card-fallback))) !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  box-shadow: 0 22px 40px rgba(42,28,54,.16), inset 0 0 0 1px rgba(255,255,255,.25) !important;
+}
+
+html.aurora-viewforum-page body .fa-category .fa-forum-hit {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 5 !important;
+}
+
+html.aurora-viewforum-page body .fa-category .fa-forum-meta {
+  position: absolute !important;
+  z-index: 8 !important;
+  top: 18px !important;
+  left: 20px !important;
+  right: auto !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+html.aurora-viewforum-page body .fa-category .fa-forum-meta span {
+  padding: 5px 9px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.14) !important;
+  color: rgba(255,255,255,.9) !important;
+  font: 800 10px/1 Arial, sans-serif !important;
+  text-shadow: 0 1px 5px rgba(0,0,0,.28) !important;
+}
+
+html.aurora-viewforum-page body .fa-category .fa-forum-copy,
+html.aurora-viewforum-page body .fa-category.fa-category-1 .fa-forum:first-child .fa-forum-copy,
+html.aurora-viewforum-page body .fa-category:not(.fa-category-1) .fa-forum.has-last-block .fa-forum-copy {
+  position: absolute !important;
+  z-index: 8 !important;
+  left: 22px !important;
+  right: 22px !important;
+  bottom: 92px !important;
+  top: auto !important;
+}
+
+html.aurora-viewforum-page body .fa-category .fa-forum:not(.has-last-block) .fa-forum-copy {
+  bottom: 28px !important;
+}
+
+html.aurora-viewforum-page body .fa-category .fa-forum-title,
+html.aurora-viewforum-page body .fa-category .fa-forum-title a {
+  margin: 0 !important;
+  color: #fff !important;
+  font-family: var(--v77-font-title, Georgia, serif) !important;
+  font-size: clamp(28px, 2.7vw, 36px) !important;
+  font-weight: 400 !important;
+  line-height: .98 !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,.3) !important;
+}
+
+html.aurora-viewforum-page body .fa-category .fa-forum-title::after {
+  content: "" !important;
+  display: block !important;
+  width: 58px !important;
+  height: 1px !important;
+  margin-top: 12px !important;
+  background: linear-gradient(90deg, #cda65d, transparent) !important;
+}
+
+html.aurora-viewforum-page body .fa-category .fa-forum-description {
+  margin-top: 8px !important;
+  max-width: 95% !important;
+  max-height: 46px !important;
+  overflow: hidden !important;
+  color: rgba(255,255,255,.88) !important;
+  font: 12px/1.45 Arial, sans-serif !important;
+}
+
+html.aurora-viewforum-page body .fa-category .fa-forum-links {
+  position: absolute !important;
+  z-index: 9 !important;
+  left: 22px !important;
+  right: 22px !important;
+  bottom: 98px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  max-height: 34px !important;
+  overflow: hidden !important;
+}
+
+html.aurora-viewforum-page body .fa-category .fa-forum.has-last-block .fa-forum-links {
+  bottom: 86px !important;
+}
+
+html.aurora-viewforum-page body .fa-category .fa-forum-links:empty {
+  display: none !important;
+}
+
+html.aurora-viewforum-page body .fa-category .fa-forum-links a,
+html.aurora-viewforum-page body .fa-category .fa-forum-links .gensmall {
+  position: relative !important;
+  z-index: 10 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 28px !important;
+  padding: 0 16px !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.92) !important;
+  color: #7d5791 !important;
+  font: 800 10px/1 Arial, sans-serif !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+html.aurora-viewforum-page body .fa-category .last-rich,
+html.aurora-viewforum-page body .fa-category.fa-category-1 .fa-forum:first-child .last-rich,
+html.aurora-viewforum-page body .fa-category:not(.fa-category-1) .fa-forum.has-last-block .last-rich {
+  position: absolute !important;
+  z-index: 9 !important;
+  left: 20px !important;
+  right: 44px !important;
+  bottom: 18px !important;
+  min-height: 64px !important;
+  display: grid !important;
+  grid-template-columns: 46px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 11px !important;
+  padding: 8px 12px !important;
+  border: 1px solid rgba(255,255,255,.5) !important;
+  border-radius: 8px !important;
+  background: rgba(255,255,255,.88) !important;
+  box-shadow: 0 12px 28px rgba(0,0,0,.12) !important;
+}
+
+html[data-lyx-theme="dark"].aurora-viewforum-page body .fa-category .last-rich,
+html.dark.aurora-viewforum-page body .fa-category .last-rich {
+  background: rgba(13,8,17,.88) !important;
+  border-color: rgba(255,255,255,.12) !important;
+}
+
+html.aurora-viewforum-page body .fa-category .last-avatar {
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  border-radius: 50% !important;
+  overflow: visible !important;
+  border: 2px solid rgba(255,255,255,.88) !important;
+  background: linear-gradient(145deg, #eadcf4, #704c82) !important;
+}
+
+html.aurora-viewforum-page body .fa-category .last-avatar::after {
+  content: "*" !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  width: 60px !important;
+  height: 60px !important;
+  margin: -30px 0 0 -30px !important;
+  display: block !important;
+  color: #cda65d !important;
+  font: 18px/1 Georgia, serif !important;
+  animation: lyx-v78-orbit 4.2s linear infinite !important;
+  pointer-events: none !important;
+}
+
+html.aurora-viewforum-page body .fa-category .last-avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  object-fit: cover !important;
+  border-radius: 50% !important;
+}
+
+html.aurora-viewforum-page body .fa-category .last-post-content,
+html.aurora-viewforum-page body .fa-category .last-post-content span,
+html.aurora-viewforum-page body .fa-category .last-post-content small {
+  min-width: 0 !important;
+  color: #3f3049 !important;
+  font: 10px/1.25 Arial, sans-serif !important;
+}
+
+html[data-lyx-theme="dark"].aurora-viewforum-page body .fa-category .last-post-content,
+html[data-lyx-theme="dark"].aurora-viewforum-page body .fa-category .last-post-content span,
+html[data-lyx-theme="dark"].aurora-viewforum-page body .fa-category .last-post-content small,
+html.dark.aurora-viewforum-page body .fa-category .last-post-content,
+html.dark.aurora-viewforum-page body .fa-category .last-post-content span,
+html.dark.aurora-viewforum-page body .fa-category .last-post-content small {
+  color: rgba(255,255,255,.78) !important;
+}
+
+html.aurora-viewforum-page body .fa-category .last-post-content b,
+html.aurora-viewforum-page body .fa-category .last-post-content b a {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  color: #241a2d !important;
+  font: 800 11px/1.2 Arial, sans-serif !important;
+  text-decoration: none !important;
+}
+
+html[data-lyx-theme="dark"].aurora-viewforum-page body .fa-category .last-post-content b,
+html[data-lyx-theme="dark"].aurora-viewforum-page body .fa-category .last-post-content b a,
+html.dark.aurora-viewforum-page body .fa-category .last-post-content b,
+html.dark.aurora-viewforum-page body .fa-category .last-post-content b a {
+  color: #fff !important;
+}
+
+html.aurora-viewforum-page body .fa-category .forum-status,
+html.aurora-viewforum-page body .fa-category .forum-status.has-status-img {
+  position: absolute !important;
+  z-index: 11 !important;
+  right: 16px !important;
+  bottom: 20px !important;
+  width: 32px !important;
+  height: 32px !important;
+  display: block !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+html.aurora-viewforum-page body .fa-category .forum-status img {
+  width: 32px !important;
+  height: 32px !important;
+  display: block !important;
+  object-fit: contain !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* Outils Forumactif utiles sur les pages internes : chemin, boutons, sujets, moderation. */
+
+html.aurora-viewforum-page body .sub-header,
+html.aurora-viewforum-page body .topic-actions,
+html.aurora-viewforum-page body .forumbg,
+html.aurora-viewforum-page body .forabg,
+html.aurora-viewforum-page body #info_open,
+html.aurora-viewforum-page body #info_close,
+html.aurora-viewforum-page body #picture_legend,
+html.aurora-viewforum-page body .jumpbox,
+html.aurora-viewforum-page body form[name="jumpbox"],
+html.aurora-viewforum-page body main.index-content > form,
+html.aurora-viewforum-page body form[action*="/f"],
+html.aurora-viewforum-page body form[action*="/viewforum"],
+html.aurora-viewforum-page body form[action*="/modcp"] {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  width: min(1168px, calc(100% - 48px)) !important;
+  max-width: 1168px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  overflow: visible !important;
+}
+
+html.aurora-viewforum-page body .sub-header,
+html.aurora-viewforum-page body .topic-actions {
+  margin-top: 0 !important;
+  margin-bottom: 16px !important;
+  padding: 12px 16px !important;
+  border: 1px solid rgba(126,89,145,.2) !important;
+  border-radius: 14px !important;
+  background: rgba(255,255,255,.72) !important;
+  box-shadow: 0 12px 30px rgba(60,42,72,.08) !important;
+}
+
+html.aurora-viewforum-page body .sub-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 18px !important;
+}
+
+html[data-lyx-theme="dark"].aurora-viewforum-page body .sub-header,
+html[data-lyx-theme="dark"].aurora-viewforum-page body .topic-actions,
+html.dark.aurora-viewforum-page body .sub-header,
+html.dark.aurora-viewforum-page body .topic-actions {
+  background: rgba(24,16,31,.78) !important;
+  border-color: rgba(255,255,255,.1) !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.18) !important;
+}
+
+html.aurora-viewforum-page body .sub-header h1,
+html.aurora-viewforum-page body .sub-header .page-title,
+html.aurora-viewforum-page body h1.page-title {
+  display: none !important;
+}
+
+html.aurora-viewforum-page body .sub-header .sub-header-info,
+html.aurora-viewforum-page body .sub-header .sub-header-buttons,
+html.aurora-viewforum-page body .topic-actions .buttons,
+html.aurora-viewforum-page body .topic-actions .search-box {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+html.aurora-viewforum-page body .breadcrumbs,
+html.aurora-viewforum-page body .pathname-box,
+html.aurora-viewforum-page body .sub-header-path,
+html.aurora-viewforum-page body p.path,
+html.aurora-viewforum-page body p.breadcrumbs {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 7px !important;
+  margin: 0 !important;
+  color: #7d5791 !important;
+  font: 800 10px/1.4 Arial, sans-serif !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+}
+
+html.aurora-viewforum-page body .sub-header a,
+html.aurora-viewforum-page body .breadcrumbs a,
+html.aurora-viewforum-page body .pathname-box a,
+html.aurora-viewforum-page body a.nav {
+  color: #7d5791 !important;
+  text-decoration: none !important;
+}
+
+html[data-lyx-theme="dark"].aurora-viewforum-page body .breadcrumbs,
+html[data-lyx-theme="dark"].aurora-viewforum-page body .pathname-box,
+html[data-lyx-theme="dark"].aurora-viewforum-page body .sub-header a,
+html[data-lyx-theme="dark"].aurora-viewforum-page body a.nav,
+html.dark.aurora-viewforum-page body .breadcrumbs,
+html.dark.aurora-viewforum-page body .pathname-box,
+html.dark.aurora-viewforum-page body .sub-header a,
+html.dark.aurora-viewforum-page body a.nav {
+  color: rgba(238,224,246,.88) !important;
+}
+
+html.aurora-viewforum-page body .topic-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+
+html.aurora-viewforum-page body .topic-actions a,
+html.aurora-viewforum-page body .topic-actions button,
+html.aurora-viewforum-page body .topic-actions input[type="submit"],
+html.aurora-viewforum-page body .sub-header-buttons a,
+html.aurora-viewforum-page body .sub-header-buttons button,
+html.aurora-viewforum-page body .sub-header-buttons input[type="submit"],
+html.aurora-viewforum-page body a.button1,
+html.aurora-viewforum-page body a.button2,
+html.aurora-viewforum-page body input.button1,
+html.aurora-viewforum-page body input.button2,
+html.aurora-viewforum-page body .button,
+html.aurora-viewforum-page body .button1,
+html.aurora-viewforum-page body .button2 {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 34px !important;
+  padding: 0 16px !important;
+  border: 1px solid rgba(126,89,145,.2) !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, rgba(255,255,255,.96), rgba(240,226,246,.92)) !important;
+  color: #7d5791 !important;
+  font: 900 10px/1 Arial, sans-serif !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  box-shadow: 0 10px 20px rgba(60,42,72,.08) !important;
+  cursor: pointer !important;
+}
+
+html.aurora-viewforum-page body .topic-actions a:hover,
+html.aurora-viewforum-page body .sub-header-buttons a:hover,
+html.aurora-viewforum-page body a.button1:hover,
+html.aurora-viewforum-page body a.button2:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 14px 24px rgba(60,42,72,.14) !important;
+}
+
+html.aurora-viewforum-page body .forumbg,
+html.aurora-viewforum-page body .forabg {
+  margin-top: 22px !important;
+  padding: 16px !important;
+  border: 1px solid rgba(126,89,145,.22) !important;
+  border-radius: 18px !important;
+  background: rgba(255,255,255,.72) !important;
+  box-shadow: 0 18px 40px rgba(60,42,72,.08) !important;
+}
+
+html[data-lyx-theme="dark"].aurora-viewforum-page body .forumbg,
+html[data-lyx-theme="dark"].aurora-viewforum-page body .forabg,
+html.dark.aurora-viewforum-page body .forumbg,
+html.dark.aurora-viewforum-page body .forabg {
+  background: rgba(29,19,37,.76) !important;
+  border-color: rgba(255,255,255,.09) !important;
+}
+
+html.aurora-viewforum-page body .forumbg .topiclist,
+html.aurora-viewforum-page body .forabg .topiclist {
+  margin: 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  background: none !important;
+  border: 0 !important;
+}
+
+html.aurora-viewforum-page body .forumbg .topiclist:first-child,
+html.aurora-viewforum-page body .forabg .topiclist:first-child,
+html.aurora-viewforum-page body .forumbg.announcement .topiclist.topics:first-child {
+  display: block !important;
+}
+
+html.aurora-viewforum-page body .forumbg .topiclist li.header,
+html.aurora-viewforum-page body .forabg .topiclist li.header,
+html.aurora-viewforum-page body .forumbg > .inner > ul:first-child > li:first-child {
+  min-height: 40px !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: rgba(126,89,145,.78) !important;
+  color: #fff !important;
+  font: 900 11px/1 Arial, sans-serif !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+}
+
+html.aurora-viewforum-page body .forumbg li.row,
+html.aurora-viewforum-page body .forabg li.row,
+html.aurora-viewforum-page body .topiclist.topics li.row {
+  display: grid !important;
+  grid-template-columns: 42px minmax(0, 1fr) 92px 92px 76px !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-height: 62px !important;
+  margin: 10px 0 0 !important;
+  padding: 10px 12px !important;
+  border: 1px solid rgba(126,89,145,.12) !important;
+  border-radius: 12px !important;
+  background: rgba(255,255,255,.76) !important;
+  box-shadow: none !important;
+}
+
+html[data-lyx-theme="dark"].aurora-viewforum-page body .forumbg li.row,
+html[data-lyx-theme="dark"].aurora-viewforum-page body .forabg li.row,
+html.dark.aurora-viewforum-page body .forumbg li.row,
+html.dark.aurora-viewforum-page body .forabg li.row {
+  background: rgba(13,8,17,.62) !important;
+  border-color: rgba(255,255,255,.08) !important;
+}
+
+html.aurora-viewforum-page body .forumbg li.row a,
+html.aurora-viewforum-page body .forabg li.row a {
+  color: #6f4a83 !important;
+  text-decoration: none !important;
+}
+
+html[data-lyx-theme="dark"].aurora-viewforum-page body .forumbg li.row a,
+html[data-lyx-theme="dark"].aurora-viewforum-page body .forabg li.row a,
+html.dark.aurora-viewforum-page body .forumbg li.row a,
+html.dark.aurora-viewforum-page body .forabg li.row a {
+  color: rgba(239,213,144,.92) !important;
+}
+
+html.aurora-viewforum-page body .forumbg li.row .dterm,
+html.aurora-viewforum-page body .forabg li.row .dterm {
+  min-width: 0 !important;
+}
+
+html.aurora-viewforum-page body .forumbg li.row .posts,
+html.aurora-viewforum-page body .forumbg li.row .views,
+html.aurora-viewforum-page body .forabg li.row .posts,
+html.aurora-viewforum-page body .forabg li.row .views {
+  text-align: center !important;
+  color: #7d5791 !important;
+  font: 900 10px/1.2 Arial, sans-serif !important;
+  text-transform: uppercase !important;
+}
+
+html.aurora-viewforum-page body #info_open,
+html.aurora-viewforum-page body #info_close,
+html.aurora-viewforum-page body #picture_legend,
+html.aurora-viewforum-page body .jumpbox,
+html.aurora-viewforum-page body form[name="jumpbox"],
+html.aurora-viewforum-page body form[action*="/viewforum"],
+html.aurora-viewforum-page body form[action*="/modcp"] {
+  margin-top: 14px !important;
+  margin-bottom: 0 !important;
+  padding: 14px 16px !important;
+  border: 1px solid rgba(126,89,145,.18) !important;
+  border-radius: 14px !important;
+  background: rgba(255,255,255,.62) !important;
+  color: #3f3049 !important;
+}
+
+html[data-lyx-theme="dark"].aurora-viewforum-page body #info_open,
+html[data-lyx-theme="dark"].aurora-viewforum-page body #info_close,
+html[data-lyx-theme="dark"].aurora-viewforum-page body #picture_legend,
+html[data-lyx-theme="dark"].aurora-viewforum-page body .jumpbox,
+html[data-lyx-theme="dark"].aurora-viewforum-page body form[name="jumpbox"],
+html[data-lyx-theme="dark"].aurora-viewforum-page body form[action*="/viewforum"],
+html[data-lyx-theme="dark"].aurora-viewforum-page body form[action*="/modcp"],
+html.dark.aurora-viewforum-page body #info_open,
+html.dark.aurora-viewforum-page body #info_close,
+html.dark.aurora-viewforum-page body #picture_legend,
+html.dark.aurora-viewforum-page body .jumpbox,
+html.dark.aurora-viewforum-page body form[name="jumpbox"],
+html.dark.aurora-viewforum-page body form[action*="/viewforum"],
+html.dark.aurora-viewforum-page body form[action*="/modcp"] {
+  background: rgba(24,16,31,.76) !important;
+  border-color: rgba(255,255,255,.08) !important;
+  color: rgba(255,255,255,.82) !important;
+}
+
+html.aurora-viewforum-page body select,
+html.aurora-viewforum-page body input[type="text"],
+html.aurora-viewforum-page body input[type="search"] {
+  min-height: 32px !important;
+  border: 1px solid rgba(126,89,145,.22) !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.9) !important;
+  color: #3f3049 !important;
+  padding: 0 12px !important;
+}
+
+@media (max-width: 980px) {
+  html.aurora-viewforum-page body .fa-category .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-1 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-2 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-3 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-4 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-5 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-6 .fa-forums {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 680px) {
+  html.aurora-viewforum-page body main.index-content {
+    padding-top: 24px !important;
+  }
+
+  html.aurora-viewforum-page body .fa-category {
+    width: min(100% - 24px, 1168px) !important;
+  }
+
+  html.aurora-viewforum-page body .fa-category .cathead {
+    min-height: 82px !important;
+    padding: 0 22px !important;
+  }
+
+  html.aurora-viewforum-page body .fa-category .cathead h2,
+  html.aurora-viewforum-page body .fa-category .cathead h2 a {
+    font-size: clamp(34px, 12vw, 54px) !important;
+    white-space: normal !important;
+  }
+
+  html.aurora-viewforum-page body .fa-category .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-1 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-2 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-3 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-4 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-5 .fa-forums,
+  html.aurora-viewforum-page body .fa-category.fa-category-6 .fa-forums {
+    grid-template-columns: 1fr !important;
+  }
+}
