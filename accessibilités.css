@@ -1,0 +1,407 @@
+/* AURORA | Module 23 — finitions-responsive-accessibilite-v72
+   Source : lignes 8111–8504. Respecter l’ordre numérique. */
+/* =========================================================
+   AURORA V72  PASSE DE FINITION UI/UX
+   ========================================================= */
+
+/* ---------- Variables de finition ---------- */
+
+html.theme-dark{
+  --ui-border-soft:rgba(205,166,220,.14);
+  --ui-border-gold:rgba(218,177,106,.13);
+  --ui-shadow-soft:0 10px 24px rgba(0,0,0,.24);
+  --ui-shadow-card:0 16px 36px rgba(0,0,0,.30);
+}
+
+/* ---------- Cohrence gnrale ---------- */
+
+*,
+*::before,
+*::after{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+
+a,
+button,
+input,
+textarea,
+select{
+  transition:
+    color var(--ui-speed) ease,
+    background-color var(--ui-speed) ease,
+    border-color var(--ui-speed) ease,
+    box-shadow var(--ui-speed) ease,
+    opacity var(--ui-speed) ease,
+    transform var(--ui-speed) var(--ui-ease)!important;
+}
+
+/* ---------- Focus clavier propre ---------- */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible{
+  outline:2px solid rgba(184,143,201,.65)!important;
+  outline-offset:3px!important;
+}
+
+html.theme-dark a:focus-visible,
+html.theme-dark button:focus-visible,
+html.theme-dark input:focus-visible,
+html.theme-dark textarea:focus-visible,
+html.theme-dark select:focus-visible{
+  outline-color:rgba(222,188,235,.72)!important;
+}
+
+/* ---------- Navigation ---------- */
+
+.nav{
+  align-items:center!important;
+}
+
+.nav .menu{
+  align-items:center!important;
+}
+
+.nav .menu a{
+  line-height:1!important;
+}
+
+.nav-actions{
+  align-items:center!important;
+}
+
+.search-btn,
+.notification-btn,
+.icon-mode{
+  flex-shrink:0!important;
+}
+
+/* ---------- PA ---------- */
+
+.pa.pa-complete{
+  gap:20px!important;
+}
+
+.pa-card,
+.pa-intro,
+.staff-card-large,
+.staff-side-visual,
+.topsites-card{
+  border-radius:var(--ui-radius-lg)!important;
+}
+
+.pa-card h3,
+.pa-intro h2,
+.staff-large-head h3,
+.topsites-card h3,
+.pa-top-partners-title{
+  text-wrap:balance;
+}
+
+.pa-intro p,
+.event-text,
+.weather-main,
+.ucopy,
+.piccopy{
+  text-wrap:pretty;
+}
+
+/* ---------- Prdfinis ---------- */
+
+.pred-showcase{
+  align-items:stretch!important;
+}
+
+.pred-big{
+  min-height:160px!important;
+  border-radius:14px!important;
+  overflow:hidden!important;
+}
+
+.pred-big > div{
+  min-height:100%!important;
+  display:flex!important;
+  align-items:flex-end!important;
+}
+
+/* ---------- Catgories ---------- */
+
+.category{
+  isolation:isolate;
+}
+
+.cathead,
+.cat-title-wrap{
+  min-width:0!important;
+}
+
+.forum,
+.uniform-card,
+.rp-zone-card,
+.picforum,
+.editorial{
+  border-radius:var(--ui-radius-md)!important;
+}
+
+.forum-title,
+.presentation-forum-link,
+.rp-zone-card h3{
+  text-wrap:balance;
+}
+
+.last-rich,
+.ulast-rich{
+  min-width:0!important;
+}
+
+.last-rich b,
+.ulast-rich b{
+  min-width:0!important;
+}
+
+.last-rich b > :first-child,
+.ulast-rich b > :first-child{
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* ---------- QEEL ---------- */
+
+.qeel-tool{
+  flex-shrink:0!important;
+}
+
+.qeel-tool-icon{
+  display:grid!important;
+  place-items:center!important;
+}
+
+.qeel-toolbar-title{
+  align-self:center!important;
+}
+
+.qbox{
+  min-width:0!important;
+}
+
+/* ---------- Profil ---------- */
+
+.profile-switch-card{
+  border-radius:var(--ui-radius-md)!important;
+}
+
+.profile-main{
+  align-items:center!important;
+}
+
+.profile-dropdown{
+  border-radius:var(--ui-radius-md)!important;
+}
+
+.profile-stat-link,
+.switcheroo-character{
+  border-radius:12px!important;
+}
+
+.switcheroo-character{
+  min-height:48px!important;
+}
+
+.profile-links a{
+  min-height:38px!important;
+}
+
+/* ---------- Footer ---------- */
+
+.footer,
+.aurora-footer-immersive{
+  overflow:hidden;
+}
+
+.partners{
+  align-items:start!important;
+}
+
+.footer-credits-textarea{
+  resize:vertical!important;
+  min-height:86px!important;
+}
+
+.footer-navigation{
+  align-items:center!important;
+}
+
+.footer-bottom{
+  line-height:1.5!important;
+}
+
+/* ---------- Micro-interactions sans dplacement parasite ---------- */
+
+.qeel-tool,
+.profile-stat-link,
+.switcheroo-character,
+.search-btn,
+.notification-btn,
+.icon-mode{
+  transform:none!important;
+}
+
+.qeel-tool:hover,
+.profile-stat-link:hover,
+.switcheroo-character:hover,
+.search-btn:hover,
+.notification-btn:hover,
+.icon-mode:hover{
+  transform:none!important;
+}
+
+/* ---------- Responsive tablette ---------- */
+
+@media (max-width:1100px){
+  .page,
+  .forum-wrapper{
+    max-width:calc(100vw - 28px)!important;
+  }
+
+  .nav{
+    gap:10px!important;
+  }
+
+  .menu{
+    gap:10px!important;
+  }
+
+  .pa.pa-complete{
+    grid-template-columns:1fr 1fr!important;
+  }
+
+  .pred-showcase{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+
+  .footer-credits{
+    grid-template-columns:1fr!important;
+    gap:14px!important;
+  }
+}
+
+/* ---------- Responsive mobile large ---------- */
+
+@media (max-width:820px){
+  body{
+    padding-left:10px!important;
+    padding-right:10px!important;
+  }
+
+  .page,
+  .forum-wrapper{
+    max-width:calc(100vw - 20px)!important;
+  }
+
+  .nav{
+    grid-template-columns:1fr auto!important;
+  }
+
+  .menu{
+    grid-column:1/-1!important;
+    justify-content:center!important;
+    flex-wrap:wrap!important;
+    order:3;
+  }
+
+  .profile-switch-card{
+    width:190px!important;
+    flex-basis:190px!important;
+  }
+
+  .pa.pa-complete{
+    grid-template-columns:1fr!important;
+    grid-template-areas:
+      "intro"
+      "event"
+      "weather"
+      "topsites"
+      "posts"
+      "pred"
+      "staffrow"!important;
+  }
+
+  .pred-showcase{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+
+  .uniform-grid,
+  .rp-zone-grid{
+    grid-template-columns:1fr!important;
+  }
+
+  .qgrid{
+    grid-template-columns:1fr!important;
+  }
+
+  .footer-navigation{
+    gap:4px 8px!important;
+  }
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width:560px){
+  .nav-actions{
+    gap:6px!important;
+  }
+
+  .profile-switch-card{
+    width:170px!important;
+    flex-basis:170px!important;
+  }
+
+  .profile-info span{
+    display:none!important;
+  }
+
+  .pred-showcase{
+    grid-template-columns:1fr!important;
+  }
+
+  .qeel-toolbar{
+    justify-content:center!important;
+  }
+
+  .qeel-toolbar-title{
+    width:100%!important;
+    margin-left:0!important;
+    text-align:center!important;
+  }
+
+  .footer-bottom{
+    text-align:center!important;
+  }
+}
+
+/* ---------- Rduction des animations ---------- */
+
+@media (prefers-reduced-motion:reduce){
+  html{
+    scroll-behavior:auto;
+  }
+
+  *,
+  *::before,
+  *::after{
+    animation-duration:.001ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001ms!important;
+  }
+}
