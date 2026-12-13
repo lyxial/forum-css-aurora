@@ -1,0 +1,141 @@
+/* AURORA | Module 09 — categories-derniers-messages-base
+   Source : lignes 347–491. Respecter l’ordre numérique. */
+/* Dernier message enrichi */
+.last-rich,
+.ulast-rich{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.last-rich{
+  padding:9px 10px;
+}
+.last-rich>div:last-child,
+.ulast-rich>div:last-child{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.last-rich b,
+.ulast-rich b{
+  font-size:10px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.last-rich span,
+.ulast-rich span{
+  font-size:8px;
+  color:var(--muted);
+  margin-top:2px;
+}
+.last-rich small,
+.ulast-rich small{
+  font-size:7px;
+  color:#94879a;
+  margin-top:3px;
+}
+.last-avatar{
+  flex:0 0 auto;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:var(--fa-img-temp) center/cover;
+  border:2px solid #fff;
+  box-shadow:0 0 0 1px var(--line);
+}
+.last-avatar.la2{background-image:var(--fa-img-temp)}
+.last-avatar.la3{background-image:var(--fa-img-temp)}
+.last-avatar.la4{background-image:var(--fa-img-temp)}
+.last-avatar.la5{background-image:var(--fa-img-temp)}
+.last-avatar.la6{background-image:var(--fa-img-temp)}
+.ulast-rich{
+  background:#fff;
+  color:var(--ink);
+  padding:8px 9px;
+  border-radius:10px;
+}
+.ulast-rich .last-avatar{
+  width:32px;
+  height:32px;
+}
+.ulast-rich span{color:#6f6276}
+.ulast-rich small{color:#9a8da0}
+.rp-card h3,
+.rp-card .title,
+.rp-card .desc,
+.rp-card .meta,
+.rp-card .links,
+.rp-card ul,
+.rp-card p{
+  display:none!important;
+}
+.rp-card{
+  min-height:260px;
+  justify-content:flex-end;
+  background:transparent!important;
+  border:1px solid var(--line);
+}
+.rp-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:80%;
+  opacity:.18;
+  pointer-events:none;
+}
+.rp-card:nth-of-type(1)::before{background-image:url("https://dummyimage.com/600x600/000/fff.png&text=%E2%9C%A6");}
+.rp-card:nth-of-type(2)::before{background-image:url("https://dummyimage.com/600x600/000/fff.png&text=%E2%98%BE");}
+.rp-card:nth-of-type(3)::before{background-image:url("https://dummyimage.com/600x600/000/fff.png&text=%E2%9C%A7");}
+.rp-card:nth-of-type(4)::before{background-image:url("https://dummyimage.com/600x600/000/fff.png&text=%E2%9C%A9");}
+.rp-card .ulast-rich{
+  position:relative;
+  z-index:2;
+}
+/* Dcorations clestes des titres de catgories */
+.cat-title-wrap{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  position:relative;
+}
+.cat-title-wrap-right{
+  justify-content:flex-end;
+}
+.cat-deco{
+  display:block;
+  object-fit:contain;
+  pointer-events:none;
+  filter:drop-shadow(0 8px 18px rgba(78,54,91,.15));
+}
+.cat-deco-left{
+  width:190px;
+  max-height:100px;
+}
+.cat-deco-right{
+  width:210px;
+  max-height:105px;
+}
+.cathead-admin .cat-deco{width:210px}
+.cathead-presentations .cat-deco{width:230px}
+.cathead-roleplay .cat-deco{width:190px}
+.cathead-hrp .cat-deco{width:225px}
+.cathead h2{
+  flex:0 0 auto;
+}
+@media(max-width:900px){
+  .cat-title-wrap,
+  .cat-title-wrap-right{
+    gap:10px;
+  }
+  .cat-deco,
+  .cathead-admin .cat-deco,
+  .cathead-presentations .cat-deco,
+  .cathead-roleplay .cat-deco,
+  .cathead-hrp .cat-deco{
+    width:125px;
+    max-height:75px;
+  }
+}
