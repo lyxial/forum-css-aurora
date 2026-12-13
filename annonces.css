@@ -1,35 +1,3 @@
-.aur-lunar .lun-phase:nth-child(4){background:linear-gradient(90deg,var(--lun-surface) 50%,var(--lun-accent) 50%);}
-.aur-lunar .lun-phase:nth-child(5){background:radial-gradient(circle at 25% 35%,var(--lun-surface) 0 55%,var(--lun-accent) 57%);}
-.aur-lunar .lun-signature {color:var(--lun-heading); font:italic 24px/1.3 Georgia,serif;}
-.aur-lunar .lun-motto {color:var(--lun-muted); font-size:9px; letter-spacing:1.6px; text-transform:uppercase; margin:7px 0 0;}
-.aur-lunar img {max-width:100%;height:auto;}
-/* Adaptation selon la largeur réelle de la fiche, même dans une colonne RP. */
-@container (max-width:430px) {
-  .aur-lunar .lun-head {min-height:180px;padding:20px 16px;}
-  .aur-lunar .lun-head-text {width:65%;}
-  .aur-lunar .lun-sky {width:155px;height:155px;right:-8px;}
-  .aur-lunar .lun-head-title {font-size:32px;}
-  .aur-lunar .lun-kicker {font-size:8px;letter-spacing:1px;padding:3px 8px;}
-  .aur-lunar .lun-head-sub {font-size:8px;letter-spacing:1px;}
-  .aur-lunar .lun-body {padding:18px 15px;}
-  .aur-lunar .lun-meta {padding:10px 15px;}
-  .aur-lunar .lun-section {font-size:20px;}
-}
-@container (max-width:290px) {
-  .aur-lunar .lun-sky {width:112px;height:112px;opacity:.7;right:-9px;}
-  .aur-lunar .lun-head-title {font-size:27px;}
-  .aur-lunar .lun-head-text {width:70%;}
-}
-
-
-/* Guide Lunar V6 : indépendant des anciennes classes. */
-.aurora-guide-lunar6 {--lg-bg:#faf7fc;--lg-text:#493951;--lg-title:#62466e;--lg-gold:#946b32;--lg-panel:#eee5f2;--lg-button:#e4d7ed;--lg-meta:#eee5f2;--lg-line:#d8c8e2;--lg-muted:#766181;}
-:is(html.theme-dark,body.theme-dark,html[data-lyx-theme="dark"],body[data-lyx-theme="dark"],html.aurora-dark-active,body.aurora-dark-active) .aurora-guide-lunar6 {--lg-bg:#1b1524;--lg-text:#ded3e6;--lg-title:#e9ddf1;--lg-gold:#d8b56f;--lg-panel:#2b2135;--lg-button:#35263f;--lg-meta:#261c30;--lg-line:#51405e;--lg-muted:#b4a0c1;}
-.aurora-guide-lunar6 a.al6-link::after,.aurora-guide-lunar6 a.al6-link::before {content:none!important;display:none!important;}
-.aurora-guide-lunar6 a.al6-link:hover {filter:brightness(1.13);}
-
-/* Guide V7 : styles V6 externalises, priorite locale */
-.aurora-guide-lunar6.ag7-1.ag7-1.ag7-1{box-sizing:border-box!important;display:block!important;margin:0!important;padding:0!important;float:none!important;position:relative!important;text-align:left!important;line-height:1.55!important;font-family:Arial,sans-serif!important;font-size:14px!important;color:var(--lg-text,#ded3e6)!important;font-weight:400!important;background:transparent!important;border:0!important;box-shadow:none!important;width:100%!important;max-width:650px!important;margin:20px auto!important;background:var(--lg-bg,#1b1524)!important;border:1px solid var(--lg-line,#51405e)!important;border-radius:20px!important;overflow:hidden!important;container-type:inline-size!important}
 .aurora-guide-lunar6.ag7-1.ag7-1 .ag7-2{box-sizing:border-box!important;display:block!important;margin:0!important;padding:0!important;float:none!important;position:relative!important;text-align:left!important;line-height:1.55!important;font-family:Arial,sans-serif!important;font-size:14px!important;color:var(--lg-text,#ded3e6)!important;font-weight:400!important;background:transparent!important;border:0!important;box-shadow:none!important;display:flex!important;align-items:center!important;min-height:155px!important;aspect-ratio:360/155!important;padding:6%!important;overflow:hidden!important;background:linear-gradient(120deg,#21182e,#513759)!important;color:#f3e8fa!important}
 .aurora-guide-lunar6.ag7-1.ag7-1 .ag7-3{box-sizing:border-box!important;display:block!important;margin:0!important;padding:0!important;float:none!important;position:relative!important;text-align:left!important;line-height:1.55!important;font-family:Arial,sans-serif!important;font-size:14px!important;color:var(--lg-text,#ded3e6)!important;font-weight:400!important;background:transparent!important;border:0!important;box-shadow:none!important;width:67%!important;z-index:2!important}
 .aurora-guide-lunar6.ag7-1.ag7-1 .ag7-4{display:inline-block!important;background:rgba(255,255,255,.08)!important;border-radius:20px!important;padding:4px 10px!important;color:#ddc59b!important;font:600 10px Arial,sans-serif!important;letter-spacing:1.5px!important}
@@ -92,3 +60,49 @@
 .aurora-guide-lunar6.ag7-1.ag7-1 .ag7-61{box-sizing:border-box!important;display:block!important;margin:0!important;padding:0!important;float:none!important;position:relative!important;text-align:left!important;line-height:1.55!important;font-family:Arial,sans-serif!important;font-size:14px!important;color:var(--lg-text,#ded3e6)!important;font-weight:400!important;background:transparent!important;border:0!important;box-shadow:none!important;text-align:center!important;margin:8px 0!important}
 .aurora-guide-lunar6.ag7-1.ag7-1 .ag7-62{box-sizing:border-box!important;display:block!important;margin:0!important;padding:0!important;float:none!important;position:relative!important;text-align:left!important;line-height:1.55!important;font-family:Arial,sans-serif!important;font-size:14px!important;color:var(--lg-text,#ded3e6)!important;font-weight:400!important;background:transparent!important;border:0!important;box-shadow:none!important;font:italic 21px Georgia,serif!important;color:var(--lg-gold,#d8b56f)!important;text-align:center!important;margin:12px 0 8px!important}
 .aurora-guide-lunar6.ag7-1.ag7-1 .ag7-63{box-sizing:border-box!important;display:block!important;margin:0!important;padding:0!important;float:none!important;position:relative!important;text-align:left!important;line-height:1.55!important;font-family:Arial,sans-serif!important;font-size:14px!important;color:var(--lg-text,#ded3e6)!important;font-weight:400!important;background:transparent!important;border:0!important;box-shadow:none!important;text-align:center!important;color:var(--lg-muted,#b4a0c1)!important;font-size:10px!important;letter-spacing:1px!important}
+
+
+/* AURORA — Lunar Edition : Contexte (V20) */
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-body{display:flex!important;flex-direction:column!important;gap:20px!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-body > div{min-width:0!important;margin:0!important;box-sizing:border-box!important;float:none!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-cover{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:2/1!important;object-fit:cover!important;border-radius:12px!important;margin:0!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-intro{text-align:center!important;display:grid!important;gap:8px!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-intro span{color:var(--lg-gold)!important;font:600 10px/1.5 Arial,sans-serif!important;letter-spacing:1.6px!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-intro div{color:var(--lg-title)!important;font:italic 27px/1.3 Georgia,serif!important;text-align:center!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-copy{font:14px/1.7 Arial,sans-serif!important;color:var(--lg-text)!important;text-align:left!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-copy strong{color:var(--lg-gold)!important;font-weight:600!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-quote{display:grid!important;gap:10px!important;background:var(--lg-panel)!important;border-radius:12px!important;padding:24px 18px!important;text-align:center!important;color:var(--lg-gold)!important;font:26px/1.25 Georgia,serif!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-quote div{font:italic 23px/1.4 Georgia,serif!important;color:var(--lg-title)!important;text-align:center!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-heading{display:flex!important;align-items:center!important;gap:10px!important;color:var(--lg-title)!important;font:600 19px/1.3 Arial,sans-serif!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-heading::after{content:""!important;display:block!important;flex:1!important;min-width:12px!important;height:1px!important;background:var(--lg-line)!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-heading span,
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-item span{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 36px!important;height:36px!important;border-radius:8px!important;background:var(--lg-button)!important;color:var(--lg-gold)!important;font:22px/1 Georgia,serif!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-aside{border-left:2px solid var(--lg-gold)!important;padding:4px 0 4px 15px!important;color:var(--lg-muted)!important;font:14px/1.65 Arial,sans-serif!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-aside strong{display:block!important;margin-bottom:8px!important;color:var(--lg-gold)!important;font:italic 20px/1.4 Georgia,serif!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-secret{display:flex!important;align-items:center!important;gap:16px!important;background:var(--lg-meta)!important;border-radius:12px!important;padding:16px!important;color:var(--lg-text)!important;font:14px/1.6 Arial,sans-serif!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-secret img{display:block!important;width:34%!important;max-width:34%!important;aspect-ratio:2/3!important;object-fit:cover!important;border-radius:8px!important;margin:0!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-secret > div{flex:1!important;min-width:0!important;display:grid!important;gap:12px!important;color:var(--lg-text)!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-secret em{color:var(--lg-title)!important;font:italic 18px/1.4 Georgia,serif!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-muted{text-align:center!important;color:var(--lg-muted)!important;font:italic 14px/1.6 Arial,sans-serif!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-questions{text-align:center!important;padding:12px 0!important;color:var(--lg-title)!important;font:italic 21px/1.6 Georgia,serif!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-questions strong{display:block!important;color:var(--lg-gold)!important;font:italic 23px/1.4 Georgia,serif!important;margin-top:8px!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-question{background:#3b2b48!important;color:#d8b56f!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-question div{color:#f0e5f5!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-question strong{display:block!important;color:#d8b56f!important;font:italic 21px/1.4 Georgia,serif!important;margin-top:8px!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-panel,
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-card{display:grid!important;gap:12px!important;padding:17px!important;border-radius:12px!important;color:var(--lg-text)!important;font:14px/1.65 Arial,sans-serif!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-panel{background:var(--lg-panel)!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-panel > strong,
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-card strong{color:var(--lg-title)!important;font:600 18px/1.4 Arial,sans-serif!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-card{border:1px solid var(--lg-line)!important;background:var(--lg-bg)!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-item{display:flex!important;align-items:center!important;gap:12px!important;color:var(--lg-text)!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-end{background:#302239!important;display:grid!important;gap:16px!important;padding:28px 20px!important;text-align:center!important;color:#e5d6ef!important;font:15px/1.6 Arial,sans-serif!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-end-title{font:italic 26px/1.3 Georgia,serif!important;color:#f0e5f5!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-end strong{color:#d8b56f!important;font:italic 24px/1.4 Georgia,serif!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-sign{border-top:1px solid #66516e!important;padding-top:16px!important;color:#c6adcf!important;font:10px/1.5 Arial,sans-serif!important;letter-spacing:1px!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-eclipse{position:relative!important;width:200px!important;max-width:100%!important;height:110px!important;margin:0 auto!important;background:radial-gradient(circle,#d8b56f55 0%,transparent 55%)!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-eclipse::before{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:50%!important;width:62px!important;height:62px!important;transform:translate(-50%,-50%)!important;border-radius:50%!important;background:#211829!important;border:3px solid #d8b56f!important;box-shadow:0 0 20px #d8b56f66,0 0 0 13px #d8b56f19!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-eclipse::after{content:""!important;display:block!important;position:absolute!important;left:50%!important;top:50%!important;width:170px!important;height:48px!important;transform:translate(-50%,-50%) rotate(-18deg)!important;border:1px solid #d8b56f55!important;border-radius:50%!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-eclipse span{position:absolute!important;left:12%!important;top:14%!important;color:#d8b56f!important;font-size:17px!important;}
+.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-eclipse span + span{left:auto!important;right:12%!important;top:75%!important;}
+@container (max-width:430px){.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-secret{gap:10px!important;padding:12px!important;}.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-intro div{font-size:23px!important;}.aurora-guide-lunar6.ag7-1.aurora-context.aurora-context .ctx-heading{font-size:17px!important;}}
