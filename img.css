@@ -1,0 +1,1328 @@
+/* AURORA | Module 29 — categories-v74-v76
+   Source : lignes 13628–15266. Respecter l’ordre numérique. */
+/* ==========================================================
+   LYXIAL V74 - categories exactes de la maquette
+   A coller tout en bas de la feuille CSS.
+   ========================================================== */
+
+:root {
+  --v74-night: #170f1d;
+  --v74-night-2: #24182d;
+  --v74-panel: #f8f4fa;
+  --v74-purple: #78558b;
+  --v74-lilac: #c8a6d5;
+  --v74-gold: #b99059;
+  --v74-line: rgba(154,126,169,.32);
+  --v74-card-line: rgba(154,126,169,.3);
+  --v74-shadow: 0 22px 50px rgba(48,33,58,.16);
+  --v74-font-title: var(--font-tarot, "Times New Roman", Georgia, serif);
+
+  /* Fonds des forums si aucune image Forumactif n'est definie. */
+  --cat-img-1: linear-gradient(180deg,#a88ab6 0%,#6f4b7f 52%,#1d1224 100%);
+  --cat-img-2: linear-gradient(180deg,#cbb2d7 0%,#8b67a0 52%,#1d1224 100%);
+  --cat-img-3: linear-gradient(180deg,#a98ac0 0%,#705280 52%,#1d1224 100%);
+  --cat-img-4: linear-gradient(180deg,#a98ac0 0%,#705280 52%,#1d1224 100%);
+  --cat-img-5: linear-gradient(180deg,#a98ac0 0%,#705280 52%,#1d1224 100%);
+  --cat-img-6: linear-gradient(180deg,#9c7db0 0%,#684978 52%,#1d1224 100%);
+
+  /* Personnages colles aux categories. Remplace par url("..."). */
+  --cat-side-img-1: url("https://www.zupimages.net/up/26/29/k04r.png");
+  --cat-side-img-2: url("https://www.zupimages.net/up/26/30/wi52.png");
+  --cat-side-img-3: var(--cat-img-3);
+  --cat-side-img-4: var(--cat-img-4);
+  --cat-side-img-5: var(--cat-img-5);
+  --cat-side-img-6: url("https://www.zupimages.net/up/26/30/lwx1.png");
+}
+
+.fa-category:nth-of-type(1) { --cat-fallback: var(--cat-img-1); --cat-side-current: var(--cat-side-img-local, var(--cat-side-img-1)); }
+
+.fa-category:nth-of-type(2) { --cat-fallback: var(--cat-img-2); --cat-side-current: var(--cat-side-img-local, var(--cat-side-img-2)); }
+
+.fa-category:nth-of-type(3) { --cat-fallback: var(--cat-img-3); --cat-side-current: var(--cat-side-img-local, var(--cat-side-img-3)); }
+
+.fa-category:nth-of-type(4) { --cat-fallback: var(--cat-img-4); --cat-side-current: var(--cat-side-img-local, var(--cat-side-img-4)); }
+
+.fa-category:nth-of-type(5) { --cat-fallback: var(--cat-img-5); --cat-side-current: var(--cat-side-img-local, var(--cat-side-img-5)); }
+
+.fa-category:nth-of-type(6) { --cat-fallback: var(--cat-img-6); --cat-side-current: var(--cat-side-img-local, var(--cat-side-img-6)); }
+
+/* Bandeau titre comme la maquette. */
+
+.fa-category .cathead {
+  position: relative !important;
+  z-index: 8 !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 118px !important;
+  margin: 0 0 26px !important;
+  padding: 0 44px !important;
+  border: 1px solid rgba(166,134,94,.34) !important;
+  border-radius: 30px 30px 14px 14px !important;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.94),rgba(241,232,246,.84)),
+    radial-gradient(circle at 15% 20%,rgba(232,207,155,.22),transparent 34%) !important;
+  box-shadow:
+    0 20px 50px rgba(60,42,72,.12),
+    inset 0 0 0 5px rgba(255,255,255,.35) !important;
+  overflow: hidden !important;
+}
+
+.fa-category .cat-title-wrap {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 24px !important;
+  width: 100% !important;
+}
+
+.fa-category .cat-title-wrap::before {
+  content: "" !important;
+  width: 58px !important;
+  height: 1px !important;
+  flex: 0 0 58px !important;
+  background: linear-gradient(90deg,transparent,var(--v74-gold)) !important;
+  box-shadow: 0 0 10px rgba(185,144,89,.35) !important;
+}
+
+.fa-category:nth-of-type(2) .cat-title-wrap,
+.fa-category:nth-of-type(4) .cat-title-wrap,
+.fa-category:nth-of-type(6) .cat-title-wrap {
+  justify-content: flex-end !important;
+}
+
+.fa-category:nth-of-type(3) .cat-title-wrap,
+.fa-category:nth-of-type(4) .cat-title-wrap,
+.fa-category:nth-of-type(5) .cat-title-wrap {
+  justify-content: center !important;
+}
+
+.fa-category .cathead h2,
+.fa-category .cathead h2 a {
+  position: relative !important;
+  z-index: 2 !important;
+  margin: 0 !important;
+  color: var(--v74-purple) !important;
+  font-family: var(--v74-font-title) !important;
+  font-size: 78px !important;
+  font-weight: 400 !important;
+  line-height: .88 !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  text-shadow: 0 2px 0 rgba(255,255,255,.85), 0 10px 24px rgba(74,48,87,.15) !important;
+  white-space: nowrap !important;
+}
+
+.fa-category .cathead h2::after {
+  content: "*" !important;
+  display: inline-block !important;
+  margin-left: 18px !important;
+  font: 22px/1 Georgia, serif !important;
+  vertical-align: middle !important;
+  color: var(--v74-gold) !important;
+  text-shadow: 0 0 12px rgba(203,166,105,.45) !important;
+}
+
+/* Personnages exterieurs. */
+
+.fa-category::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 5 !important;
+  display: none !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  background: var(--cat-side-current) center bottom / contain no-repeat !important;
+  filter: drop-shadow(0 18px 28px rgba(0,0,0,.24)) !important;
+}
+
+.fa-category:nth-of-type(1) { padding-left: 150px !important; }
+
+.fa-category:nth-of-type(1)::before {
+  display: block !important;
+  left: -55px !important;
+  bottom: 0 !important;
+  width: 245px !important;
+  height: 520px !important;
+}
+
+.fa-category:nth-of-type(2) { padding-right: 165px !important; }
+
+.fa-category:nth-of-type(2)::before {
+  display: block !important;
+  right: -38px !important;
+  bottom: 0 !important;
+  width: 255px !important;
+  height: 560px !important;
+}
+
+.fa-category:nth-of-type(6) { padding-left: 170px !important; }
+
+.fa-category:nth-of-type(6)::before {
+  display: block !important;
+  left: -48px !important;
+  bottom: 0 !important;
+  width: 270px !important;
+  height: 500px !important;
+}
+
+/* Base des cartes forums. */
+
+.fa-forums {
+  position: relative !important;
+  z-index: 6 !important;
+  display: grid !important;
+  gap: 16px !important;
+}
+
+.fa-forum {
+  position: relative !important;
+  min-width: 0 !important;
+  min-height: 240px !important;
+  overflow: hidden !important;
+  border: 1px solid var(--v74-card-line) !important;
+  border-radius: 26px !important;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.04),rgba(25,18,32,.82) 62%,rgba(18,11,23,.95)),
+    var(--forum-img, var(--cat-fallback)) center / cover no-repeat !important;
+  box-shadow: var(--v74-shadow), inset 0 0 0 1px rgba(255,255,255,.25) !important;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease !important;
+}
+
+.fa-forum:hover {
+  transform: translateY(-6px) !important;
+  border-color: rgba(184,142,82,.62) !important;
+  box-shadow:
+    0 30px 65px rgba(48,33,58,.22),
+    0 0 0 4px rgba(220,194,151,.09),
+    inset 0 0 0 1px rgba(255,255,255,.4) !important;
+}
+
+.fa-forum-hit {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+}
+
+.fa-forum-copy {
+  position: absolute !important;
+  z-index: 4 !important;
+  left: 22px !important;
+  right: 22px !important;
+  bottom: 20px !important;
+}
+
+.fa-forum-title,
+.fa-forum-title a {
+  margin: 0 !important;
+  color: #fff !important;
+  font-family: var(--v74-font-title) !important;
+  font-size: 34px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+.fa-forum-title::after {
+  content: "" !important;
+  display: block !important;
+  width: 48px !important;
+  height: 1px !important;
+  margin-top: 9px !important;
+  background: linear-gradient(90deg,#d7b675,transparent) !important;
+}
+
+.fa-forum-description {
+  margin-top: 8px !important;
+  max-width: 92% !important;
+  max-height: 48px !important;
+  overflow: hidden !important;
+  color: rgba(255,255,255,.86) !important;
+  font: 12px/1.45 Arial, sans-serif !important;
+}
+
+.fa-forum-description img,
+.fa-hidden-forum-img {
+  display: none !important;
+}
+
+.fa-forum-meta {
+  position: absolute !important;
+  z-index: 5 !important;
+  top: 18px !important;
+  left: 18px !important;
+  display: flex !important;
+  gap: 7px !important;
+}
+
+.fa-forum-meta span {
+  padding: 5px 8px !important;
+  border-radius: 999px !important;
+  background: rgba(255,255,255,.1) !important;
+  color: rgba(255,255,255,.78) !important;
+  font: 700 9px/1 Arial, sans-serif !important;
+}
+
+.last-rich {
+  position: absolute !important;
+  z-index: 5 !important;
+  left: 18px !important;
+  right: 44px !important;
+  bottom: 18px !important;
+  min-height: 56px !important;
+  display: grid !important;
+  grid-template-columns: 42px minmax(0,1fr) !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 7px 10px !important;
+  border: 1px solid rgba(255,255,255,.13) !important;
+  border-radius: 8px !important;
+  background: rgba(12,8,15,.9) !important;
+}
+
+.last-avatar {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  border: 2px solid rgba(255,255,255,.72) !important;
+  background: linear-gradient(145deg,#e6d6f1,#754c86) !important;
+}
+
+.last-avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  object-fit: cover !important;
+  border-radius: inherit !important;
+}
+
+.last-post-content {
+  min-width: 0 !important;
+  color: rgba(255,255,255,.72) !important;
+  font: 9px/1.25 Arial, sans-serif !important;
+}
+
+.last-post-content b,
+.last-post-content b a {
+  display: block !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  color: #fff !important;
+  font: 700 10px/1.2 Arial, sans-serif !important;
+  text-decoration: none !important;
+}
+
+.forum-status {
+  position: absolute !important;
+  z-index: 7 !important;
+  right: 12px !important;
+  bottom: 22px !important;
+  width: 30px !important;
+  height: 30px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: rgba(245,240,248,.92) !important;
+  text-decoration: none !important;
+}
+
+.forum-status img {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  object-fit: contain !important;
+}
+
+/* Categorie 1 : Zone administrative. */
+
+.fa-category:nth-of-type(1) .fa-forums {
+  grid-template-columns: minmax(0,1.38fr) minmax(180px,.75fr) minmax(180px,.75fr) !important;
+  grid-template-rows: 226px 226px !important;
+}
+
+.fa-category:nth-of-type(1) .fa-forum:first-child {
+  grid-row: 1 / 3 !important;
+  min-height: 468px !important;
+  border-radius: 18px !important;
+}
+
+.fa-category:nth-of-type(1) .fa-forum:first-child .fa-forum-title,
+.fa-category:nth-of-type(1) .fa-forum:first-child .fa-forum-title a {
+  font-size: 36px !important;
+}
+
+.fa-category:nth-of-type(1) .fa-forum:not(:first-child) {
+  min-height: 226px !important;
+  border-radius: 14px !important;
+}
+
+.fa-category:nth-of-type(1) .fa-forum:not(:first-child) .fa-forum-title,
+.fa-category:nth-of-type(1) .fa-forum:not(:first-child) .fa-forum-title a {
+  color: #c9b3cf !important;
+  font-family: Georgia, serif !important;
+  font-size: 24px !important;
+  text-transform: none !important;
+}
+
+.fa-category:nth-of-type(1) .fa-forum:not(:first-child) .fa-forum-description {
+  position: static !important;
+  max-height: 38px !important;
+}
+
+/* Categorie 2 : Presentations, exactement en galerie. */
+
+.fa-category:nth-of-type(2) .fa-forms,
+.fa-category:nth-of-type(2) .fa-forums {
+  grid-template-columns: 1.25fr .75fr .75fr !important;
+  grid-template-rows: 250px 225px !important;
+  gap: 15px !important;
+}
+
+.fa-category:nth-of-type(2) .fa-forum {
+  min-height: auto !important;
+  border-radius: 26px !important;
+}
+
+.fa-category:nth-of-type(2) .fa-forum:first-child {
+  grid-row: 1 / 3 !important;
+}
+
+.fa-category:nth-of-type(2) .last-rich,
+.fa-category:nth-of-type(2) .forum-status,
+.fa-category:nth-of-type(2) .fa-forum-meta {
+  display: none !important;
+}
+
+.fa-category:nth-of-type(2) .fa-forum-copy {
+  bottom: 21px !important;
+}
+
+.fa-category:nth-of-type(2) .fa-forum-title,
+.fa-category:nth-of-type(2) .fa-forum-title a {
+  font-size: 34px !important;
+}
+
+.fa-category:nth-of-type(2) .fa-forum-links {
+  position: relative !important;
+  z-index: 9 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 12px !important;
+}
+
+.fa-category:nth-of-type(2) .fa-forum:first-child .fa-forum-links {
+  position: absolute !important;
+  right: 18px !important;
+  bottom: 16px !important;
+  margin: 0 !important;
+}
+
+.fa-category:nth-of-type(2) .fa-forum-links a {
+  min-height: 29px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid #d7c6df !important;
+  background: #f7f1fa !important;
+  color: var(--v74-purple) !important;
+  text-decoration: none !important;
+  font: 700 8px/1 Arial, sans-serif !important;
+  text-transform: uppercase !important;
+}
+
+/* Categories 3, 4, 5 : zones RP uniformes. */
+
+.fa-category:nth-of-type(3) .fa-forums,
+.fa-category:nth-of-type(4) .fa-forums,
+.fa-category:nth-of-type(5) .fa-forums {
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+}
+
+.fa-category:nth-of-type(3) .fa-forum,
+.fa-category:nth-of-type(4) .fa-forum,
+.fa-category:nth-of-type(5) .fa-forum {
+  min-height: 315px !important;
+}
+
+/* Categorie 6 : Zone HRP avec personnage a gauche. */
+
+.fa-category:nth-of-type(6) .fa-forums {
+  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+}
+
+.fa-category:nth-of-type(6) .fa-forum {
+  min-height: 315px !important;
+}
+
+/* En mode clair, les categories restent comme la maquette claire. */
+
+html:not(.theme-dark) .fa-category {
+  color: #2c2233 !important;
+}
+
+html:not(.theme-dark) .fa-category .fa-forum {
+  box-shadow: 0 18px 42px rgba(68,47,82,.14), inset 0 0 0 1px rgba(255,255,255,.55) !important;
+}
+
+@media (max-width: 1100px) {
+  .fa-category {
+    width: min(100%, calc(100% - 24px)) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .fa-category::before {
+    opacity: .28 !important;
+  }
+
+  .fa-category .cathead h2,
+  .fa-category .cathead h2 a {
+    font-size: 64px !important;
+  }
+
+  .fa-category:nth-of-type(1) .fa-forums,
+  .fa-category:nth-of-type(2) .fa-forums,
+  .fa-category:nth-of-type(3) .fa-forums,
+  .fa-category:nth-of-type(4) .fa-forums,
+  .fa-category:nth-of-type(5) .fa-forums,
+  .fa-category:nth-of-type(6) .fa-forums {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows: auto !important;
+  }
+
+  .fa-category:nth-of-type(1) .fa-forum:first-child,
+  .fa-category:nth-of-type(2) .fa-forum:first-child {
+    grid-row: auto !important;
+    grid-column: 1 / -1 !important;
+    min-height: 360px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .fa-category {
+    margin: 76px auto 90px !important;
+  }
+
+  .fa-category .cathead {
+    min-height: 100px !important;
+    padding: 0 24px !important;
+  }
+
+  .fa-category .cathead::after {
+    display: none !important;
+  }
+
+  .fa-category .cat-title-wrap::before {
+    width: 30px !important;
+    flex-basis: 30px !important;
+  }
+
+  .fa-category .cathead h2,
+  .fa-category .cathead h2 a {
+    font-size: 48px !important;
+    white-space: normal !important;
+  }
+
+  .fa-category:nth-of-type(1) .fa-forums,
+  .fa-category:nth-of-type(2) .fa-forums,
+  .fa-category:nth-of-type(3) .fa-forms,
+  .fa-category:nth-of-type(3) .fa-forums,
+  .fa-category:nth-of-type(4) .fa-forums,
+  .fa-category:nth-of-type(5) .fa-forums,
+  .fa-category:nth-of-type(6) .fa-forums {
+    grid-template-columns: 1fr !important;
+  }
+
+  .fa-category:nth-of-type(2) .fa-forum:first-child {
+    grid-column: auto !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .fa-category .cathead {
+    min-height: 86px !important;
+    padding: 0 16px !important;
+    border-radius: 22px 22px 12px 12px !important;
+  }
+
+  .fa-category .cat-title-wrap {
+    gap: 12px !important;
+  }
+
+  .fa-category .cat-title-wrap::before {
+    display: none !important;
+  }
+
+  .fa-category .cathead h2,
+  .fa-category .cathead h2 a {
+    font-size: 38px !important;
+  }
+
+  .fa-category .cathead h2::after {
+    margin-left: 9px !important;
+    font-size: 15px !important;
+  }
+}
+
+/* ==========================================================
+   LYXIAL V75 - correction exacte des categories
+   Cause corrigee : ne plus utiliser nth-of-type.
+   A coller tout en bas du CSS, apres V74/V73.
+   ========================================================== */
+
+:root {
+  --v75-purple: #78558b;
+  --v75-gold: #b99059;
+  --v75-title-panel: linear-gradient(135deg,rgba(255,255,255,.94),rgba(241,232,246,.84));
+  --v75-line: rgba(154,126,169,.32);
+  --v75-shadow: 0 22px 50px rgba(48,33,58,.16);
+  --v75-font-title: var(--font-tarot, "Times New Roman", Georgia, serif);
+
+  --cat-img-1: linear-gradient(180deg,#ad8dbd 0%,#6d4d7d 56%,#1d1224 100%);
+  --cat-img-2: linear-gradient(180deg,#cbb1d9 0%,#8e69a1 55%,#201328 100%);
+  --cat-img-3: linear-gradient(180deg,#b493c6 0%,#725280 55%,#201328 100%);
+  --cat-img-4: linear-gradient(180deg,#b493c6 0%,#725280 55%,#201328 100%);
+  --cat-img-5: linear-gradient(180deg,#b493c6 0%,#725280 55%,#201328 100%);
+  --cat-img-6: linear-gradient(180deg,#a784b9 0%,#684978 55%,#201328 100%);
+}
+
+.fa-category {
+  width: min(1220px, calc(100% - 32px)) !important;
+  margin: 110px auto 125px !important;
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: visible !important;
+  color: #f8f3fb !important;
+}
+
+.fa-category,
+.fa-category * {
+  box-sizing: border-box !important;
+}
+
+/* Reset des anciennes structures qui etaient appliquees au mauvais rang. */
+
+.fa-category .fa-forums,
+.fa-category.fa-category-1 .fa-forums,
+.fa-category.fa-category-2 .fa-forums,
+.fa-category.fa-category-3 .fa-forums,
+.fa-category.fa-category-4 .fa-forms,
+.fa-category.fa-category-4 .fa-forums,
+.fa-category.fa-category-5 .fa-forums,
+.fa-category.fa-category-6 .fa-forums {
+  position: relative !important;
+  z-index: 8 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  display: grid !important;
+  gap: 16px !important;
+  align-items: stretch !important;
+}
+
+/* Titre commun, comme sur la maquette. */
+
+.fa-category .cathead {
+  position: relative !important;
+  z-index: 10 !important;
+  display: flex !important;
+  align-items: center !important;
+  min-height: 118px !important;
+  width: 100% !important;
+  margin: 0 0 26px !important;
+  padding: 0 44px !important;
+  border: 1px solid rgba(166,134,94,.34) !important;
+  border-radius: 30px 30px 14px 14px !important;
+  background:
+    var(--v75-title-panel),
+    radial-gradient(circle at 15% 20%,rgba(232,207,155,.22),transparent 34%) !important;
+  box-shadow:
+    0 20px 50px rgba(60,42,72,.12),
+    inset 0 0 0 5px rgba(255,255,255,.35) !important;
+  overflow: hidden !important;
+}
+
+.fa-category .cathead::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 8px !important;
+  border: 1px solid rgba(155,120,76,.24) !important;
+  border-radius: 22px 22px 9px 9px !important;
+  pointer-events: none !important;
+}
+
+.fa-category .cathead::after {
+  content: "*  .  *  .  *" !important;
+  position: absolute !important;
+  right: 34px !important;
+  top: 19px !important;
+  font: 16px/1 Georgia, serif !important;
+  letter-spacing: 8px !important;
+  color: rgba(160,125,78,.66) !important;
+  text-shadow: 0 0 14px rgba(229,197,137,.4) !important;
+}
+
+.fa-category .cat-title-wrap {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 24px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.fa-category .cat-title-wrap::before {
+  content: "" !important;
+  width: 58px !important;
+  height: 1px !important;
+  flex: 0 0 58px !important;
+  background: linear-gradient(90deg,transparent,var(--v75-gold)) !important;
+  box-shadow: 0 0 10px rgba(185,144,89,.35) !important;
+}
+
+.fa-category .cathead h2,
+.fa-category .cathead h2 a {
+  position: relative !important;
+  z-index: 2 !important;
+  margin: 0 !important;
+  color: var(--v75-purple) !important;
+  font-family: var(--v75-font-title) !important;
+  font-size: 78px !important;
+  font-weight: 400 !important;
+  line-height: .88 !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  text-shadow: 0 2px 0 rgba(255,255,255,.85), 0 10px 24px rgba(74,48,87,.15) !important;
+}
+
+.fa-category .cathead h2::after {
+  content: "*" !important;
+  display: inline-block !important;
+  margin-left: 18px !important;
+  font: 22px/1 Georgia, serif !important;
+  color: var(--v75-gold) !important;
+  vertical-align: middle !important;
+}
+
+/* Reset carte forum. */
+
+.fa-category .fa-forum {
+  position: relative !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid rgba(154,126,169,.3) !important;
+  border-radius: 26px !important;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.04),rgba(25,18,32,.82) 62%,rgba(18,11,23,.95)),
+    var(--forum-img, var(--cat-current-img, var(--cat-img-1))) center / cover no-repeat !important;
+  box-shadow: var(--v75-shadow), inset 0 0 0 1px rgba(255,255,255,.25) !important;
+  transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease !important;
+}
+
+.fa-category .fa-forum:hover {
+  transform: translateY(-6px) !important;
+  border-color: rgba(184,142,82,.62) !important;
+  box-shadow:
+    0 30px 65px rgba(48,33,58,.22),
+    0 0 0 4px rgba(220,194,151,.09),
+    inset 0 0 0 1px rgba(255,255,255,.4) !important;
+}
+
+.fa-category .fa-forum-hit {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+}
+
+.fa-category .fa-forum-copy {
+  position: absolute !important;
+  z-index: 6 !important;
+  left: 22px !important;
+  right: 22px !important;
+  bottom: 20px !important;
+}
+
+.fa-category .fa-forum-title,
+.fa-category .fa-forum-title a {
+  margin: 0 !important;
+  color: #fff !important;
+  font-family: var(--v75-font-title) !important;
+  font-size: 34px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+.fa-category .fa-forum-meta {
+  position: absolute !important;
+  z-index: 7 !important;
+  top: 18px !important;
+  left: 18px !important;
+  display: flex !important;
+  gap: 7px !important;
+}
+
+.fa-category .last-rich {
+  position: absolute !important;
+  z-index: 7 !important;
+  left: 18px !important;
+  right: 44px !important;
+  bottom: 18px !important;
+  min-height: 56px !important;
+  display: grid !important;
+  grid-template-columns: 42px minmax(0,1fr) !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 7px 10px !important;
+  border: 1px solid rgba(255,255,255,.13) !important;
+  border-radius: 8px !important;
+  background: rgba(12,8,15,.9) !important;
+}
+
+.fa-category .last-avatar img {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  object-fit: cover !important;
+  border-radius: inherit !important;
+}
+
+.fa-category .forum-status {
+  position: absolute !important;
+  z-index: 9 !important;
+  right: 12px !important;
+  bottom: 22px !important;
+  width: 30px !important;
+  height: 30px !important;
+  display: grid !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  background: rgba(245,240,248,.92) !important;
+  text-decoration: none !important;
+}
+
+.fa-category .forum-status img {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  object-fit: contain !important;
+}
+
+/* Images de cote. */
+
+.fa-category::before {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 5 !important;
+  display: none !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  background: var(--cat-side-img-local, none) center bottom / contain no-repeat !important;
+  filter: drop-shadow(0 18px 28px rgba(0,0,0,.24)) !important;
+}
+
+.fa-category.fa-category-1 {
+  padding-left: 150px !important;
+  --cat-current-img: var(--cat-img-1);
+}
+
+.fa-category.fa-category-1::before {
+  display: block !important;
+  left: -55px !important;
+  bottom: 0 !important;
+  width: 245px !important;
+  height: 520px !important;
+}
+
+.fa-category.fa-category-2 {
+  padding-right: 165px !important;
+  --cat-current-img: var(--cat-img-2);
+}
+
+.fa-category.fa-category-2::before {
+  display: block !important;
+  right: -38px !important;
+  bottom: 0 !important;
+  width: 255px !important;
+  height: 560px !important;
+}
+
+.fa-category.fa-category-3 { --cat-current-img: var(--cat-img-3); }
+
+.fa-category.fa-category-4 { --cat-current-img: var(--cat-img-4); }
+
+.fa-category.fa-category-5 { --cat-current-img: var(--cat-img-5); }
+
+.fa-category.fa-category-6 {
+  padding-left: 170px !important;
+  --cat-current-img: var(--cat-img-6);
+}
+
+.fa-category.fa-category-6::before {
+  display: block !important;
+  left: -48px !important;
+  bottom: 0 !important;
+  width: 270px !important;
+  height: 500px !important;
+}
+
+/* 1. Zone administrative : grand bloc + 4 petits blocs a droite. */
+
+.fa-category.fa-category-1 .fa-forums {
+  grid-template-columns: minmax(0,1.25fr) minmax(0,.75fr) minmax(0,.75fr) !important;
+  grid-template-rows: 250px 225px !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:first-child {
+  grid-row: 1 / 3 !important;
+  min-height: 490px !important;
+}
+
+/* 2. Presentations : 1 grand bloc + 4 petites cartes images. */
+
+.fa-category.fa-category-2 .fa-forum-links {
+  position: relative !important;
+  z-index: 10 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 12px !important;
+}
+
+.fa-category.fa-category-2 .fa-forum:first-child .fa-forum-links {
+  position: absolute !important;
+  right: 18px !important;
+  bottom: 16px !important;
+  margin: 0 !important;
+}
+
+.fa-category.fa-category-2 .fa-forum-links a {
+  min-height: 29px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid #d7c6df !important;
+  background: #f7f1fa !important;
+  color: var(--v75-purple) !important;
+  text-decoration: none !important;
+  font: 700 8px/1 Arial, sans-serif !important;
+  text-transform: uppercase !important;
+}
+
+/* 3, 4, 5. RP : cartes uniformes en grille. */
+
+.fa-category.fa-category-3 .fa-forums,
+.fa-category.fa-category-4 .fa-forums,
+.fa-category.fa-category-5 .fa-forums {
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+}
+
+/* 6. HRP : 4 cartes et personnage a gauche. */
+
+.fa-category.fa-category-6 .fa-forums {
+  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+}
+
+@media (max-width: 1100px) {
+  .fa-category {
+    width: min(100%, calc(100% - 24px)) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .fa-category::before {
+    opacity: .28 !important;
+  }
+
+  .fa-category .cathead h2,
+  .fa-category .cathead h2 a {
+    font-size: 64px !important;
+  }
+
+  .fa-category.fa-category-1 .fa-forums,
+  .fa-category.fa-category-2 .fa-forums,
+  .fa-category.fa-category-3 .fa-forums,
+  .fa-category.fa-category-4 .fa-forums,
+  .fa-category.fa-category-5 .fa-forums,
+  .fa-category.fa-category-6 .fa-forums {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows: auto !important;
+  }
+
+  .fa-category.fa-category-1 .fa-forum:first-child,
+  .fa-category.fa-category-2 .fa-forum:first-child {
+    grid-row: auto !important;
+    grid-column: 1 / -1 !important;
+    min-height: 360px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .fa-category {
+    margin: 76px auto 90px !important;
+  }
+
+  .fa-category .cathead {
+    min-height: 100px !important;
+    padding: 0 24px !important;
+  }
+
+  .fa-category .cathead::after {
+    display: none !important;
+  }
+
+  .fa-category .cat-title-wrap::before {
+    width: 30px !important;
+    flex-basis: 30px !important;
+  }
+
+  .fa-category .cathead h2,
+  .fa-category .cathead h2 a {
+    font-size: 48px !important;
+    white-space: normal !important;
+  }
+
+  .fa-category.fa-category-1 .fa-forums,
+  .fa-category.fa-category-2 .fa-forums,
+  .fa-category.fa-category-3 .fa-forums,
+  .fa-category.fa-category-4 .fa-forums,
+  .fa-category.fa-category-5 .fa-forums,
+  .fa-category.fa-category-6 .fa-forms,
+  .fa-category.fa-category-6 .fa-forums {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ==========================================================
+   LYXIAL V76 - reprise finale des categories
+   A coller tout en bas du CSS, apres V75/V74/V73.
+   ========================================================== */
+
+:root {
+  --v76-purple: #78558b;
+  --v76-gold: #b99059;
+  --v76-title-bg: linear-gradient(135deg, rgba(255,255,255,.96), rgba(246,238,250,.9));
+  --v76-title-border: rgba(166,134,94,.34);
+  --v76-card-border: rgba(154,126,169,.3);
+  --v76-shadow: 0 22px 50px rgba(48,33,58,.16);
+  --v76-font-title: var(--font-tarot, "Times New Roman", Georgia, serif);
+
+  /* Fonds de secours uniquement. Les images Forumactif passent avant. */
+  --cat-img-1: linear-gradient(180deg,#ad8dbd 0%,#6d4d7d 56%,#1d1224 100%);
+  --cat-img-2: linear-gradient(180deg,#cbb1d9 0%,#8e69a1 55%,#201328 100%);
+  --cat-img-3: linear-gradient(180deg,#b493c6 0%,#725280 55%,#201328 100%);
+  --cat-img-4: linear-gradient(180deg,#b493c6 0%,#725280 55%,#201328 100%);
+  --cat-img-5: linear-gradient(180deg,#b493c6 0%,#725280 55%,#201328 100%);
+  --cat-img-6: linear-gradient(180deg,#a784b9 0%,#684978 55%,#201328 100%);
+}
+
+/* Reset fort : les classes d'ancienne maquette ne doivent plus decaler les categories. */
+
+.fa-category.fa-category-1,
+.fa-category.fa-category-2,
+.fa-category.fa-category-3,
+.fa-category.fa-category-4,
+.fa-category.fa-category-5,
+.fa-category.fa-category-6 {
+  width: min(1220px, calc(100% - 32px)) !important;
+  margin: 110px auto 125px !important;
+  position: relative !important;
+  overflow: visible !important;
+  isolation: isolate !important;
+  color: #f8f3fb !important;
+}
+
+/* Images de personnages : uniquement 1, 2 et 6. Central Town n'en a pas. */
+
+/* Encadre de titre, plus proche de la maquette. */
+
+.fa-category .cathead {
+  position: relative !important;
+  z-index: 12 !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  min-height: 108px !important;
+  margin: 0 0 34px !important;
+  padding: 0 44px !important;
+  border: 1px solid var(--v76-title-border) !important;
+  border-radius: 18px 18px 10px 10px !important;
+  background:
+    var(--v76-title-bg),
+    radial-gradient(circle at 92% 24%, rgba(232,207,155,.2), transparent 28%) !important;
+  box-shadow:
+    0 18px 46px rgba(60,42,72,.12),
+    inset 0 0 0 6px rgba(255,255,255,.36) !important;
+  overflow: hidden !important;
+}
+
+.fa-category .cathead::before {
+  content: "" !important;
+  position: static !important;
+  display: block !important;
+  width: 62px !important;
+  height: 1px !important;
+  flex: 0 0 62px !important;
+  margin-right: 24px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(90deg, transparent, var(--v76-gold)) !important;
+  box-shadow: 0 0 10px rgba(185,144,89,.35) !important;
+}
+
+.fa-category .cathead::after {
+  content: "*   *" !important;
+  position: absolute !important;
+  right: 35px !important;
+  top: 25px !important;
+  font: 24px/1 Georgia, serif !important;
+  letter-spacing: 9px !important;
+  color: rgba(185,144,89,.78) !important;
+  text-shadow: 0 0 13px rgba(203,166,105,.34) !important;
+}
+
+.fa-category .cat-title-wrap {
+  position: relative !important;
+  z-index: 2 !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  gap: 0 !important;
+}
+
+.fa-category .cat-title-wrap::before {
+  display: none !important;
+  content: none !important;
+}
+
+.fa-category.fa-category-2 .cat-title-wrap,
+.fa-category.fa-category-6 .cat-title-wrap {
+  justify-content: flex-end !important;
+}
+
+.fa-category.fa-category-3 .cat-title-wrap,
+.fa-category.fa-category-4 .cat-title-wrap,
+.fa-category.fa-category-5 .cat-title-wrap {
+  justify-content: center !important;
+}
+
+.fa-category .cathead h2,
+.fa-category .cathead h2 a {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--v76-purple) !important;
+  font-family: var(--v76-font-title) !important;
+  font-size: 76px !important;
+  font-weight: 400 !important;
+  line-height: .86 !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  text-shadow: 0 2px 0 rgba(255,255,255,.82), 0 10px 24px rgba(74,48,87,.15) !important;
+}
+
+.fa-category .cathead h2::after {
+  content: "" !important;
+  display: none !important;
+}
+
+/* Cartes de base. */
+
+.fa-category .fa-forum {
+  position: relative !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  border: 1px solid var(--v76-card-border) !important;
+  border-radius: 26px !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.04), rgba(25,18,32,.82) 62%, rgba(18,11,23,.96)),
+    var(--forum-img, var(--cat-current-img)) center / cover no-repeat !important;
+  box-shadow: var(--v76-shadow), inset 0 0 0 1px rgba(255,255,255,.24) !important;
+}
+
+.fa-category .fa-forum-title,
+.fa-category .fa-forum-title a {
+  margin: 0 !important;
+  color: #fff !important;
+  font-family: var(--v76-font-title) !important;
+  font-size: 34px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+}
+
+.fa-category .fa-forum-title::after {
+  content: "" !important;
+  display: block !important;
+  width: 48px !important;
+  height: 1px !important;
+  margin-top: 9px !important;
+  background: linear-gradient(90deg,#d7b675,transparent) !important;
+}
+
+.fa-category .fa-forum-description {
+  margin-top: 8px !important;
+  max-width: 92% !important;
+  max-height: 48px !important;
+  overflow: hidden !important;
+  color: rgba(255,255,255,.86) !important;
+  font: 12px/1.45 Arial, sans-serif !important;
+}
+
+.fa-category .fa-forum-description img,
+.fa-category .fa-hidden-forum-img {
+  display: none !important;
+}
+
+.fa-category .fa-forum-meta {
+  position: absolute !important;
+  z-index: 9 !important;
+  top: 18px !important;
+  left: 18px !important;
+  display: flex !important;
+  gap: 7px !important;
+}
+
+.fa-category .last-avatar {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  border: 2px solid rgba(255,255,255,.72) !important;
+  background: linear-gradient(145deg,#e6d6f1,#754c86) !important;
+}
+
+/* Zone administrative : grand premier forum + blocs unis a droite. */
+
+.fa-category.fa-category-1 .fa-forums {
+  grid-template-columns: minmax(0,1.28fr) minmax(0,.76fr) minmax(0,.76fr) !important;
+  grid-template-rows: 250px 225px !important;
+  gap: 16px !important;
+}
+
+.fa-category.fa-category-1 .fa-forum {
+  min-height: auto !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:first-child {
+  grid-row: 1 / 3 !important;
+  min-height: 491px !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.04), rgba(25,18,32,.82) 62%, rgba(18,11,23,.96)),
+    var(--forum-img, var(--cat-img-1)) center / cover no-repeat !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) {
+  background:
+    linear-gradient(180deg, rgba(38,25,47,.98), rgba(19,12,25,.98)) !important;
+  border-radius: 16px !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .fa-forum-title,
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .fa-forum-title a {
+  color: #c9b3cf !important;
+  font-family: Georgia, serif !important;
+  font-size: 24px !important;
+  text-transform: none !important;
+}
+
+.fa-category.fa-category-1 .fa-forum:not(:first-child) .fa-forum-description {
+  max-height: 38px !important;
+}
+
+/* Presentations : galerie 1 grand + petites cartes images. */
+
+/* RP : pas d'image laterale. */
+
+/* HRP : meme structure uniform-grid que la maquette, pas 4 colonnes forcees. */
+
+@media (max-width: 1100px) {
+  .fa-category.fa-category-1,
+  .fa-category.fa-category-2,
+  .fa-category.fa-category-3,
+  .fa-category.fa-category-4,
+  .fa-category.fa-category-5,
+  .fa-category.fa-category-6 {
+    width: min(100%, calc(100% - 24px)) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .fa-category::before {
+    opacity: .28 !important;
+  }
+
+  .fa-category .cathead h2,
+  .fa-category .cathead h2 a {
+    font-size: 58px !important;
+  }
+
+  .fa-category.fa-category-1 .fa-forums,
+  .fa-category.fa-category-2 .fa-forums,
+  .fa-category.fa-category-3 .fa-forums,
+  .fa-category.fa-category-4 .fa-forums,
+  .fa-category.fa-category-5 .fa-forums,
+  .fa-category.fa-category-6 .fa-forums {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    grid-template-rows: auto !important;
+  }
+
+  .fa-category.fa-category-1 .fa-forum:first-child,
+  .fa-category.fa-category-2 .fa-forum:first-child {
+    grid-row: auto !important;
+    grid-column: 1 / -1 !important;
+    min-height: 360px !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .fa-category {
+    margin: 76px auto 90px !important;
+  }
+
+  .fa-category .cathead {
+    min-height: 92px !important;
+    padding: 0 22px !important;
+  }
+
+  .fa-category .cathead::before,
+  .fa-category .cathead::after {
+    display: none !important;
+  }
+
+  .fa-category .cathead h2,
+  .fa-category .cathead h2 a {
+    font-size: 40px !important;
+    white-space: normal !important;
+  }
+
+  .fa-category.fa-category-1 .fa-forums,
+  .fa-category.fa-category-2 .fa-forums,
+  .fa-category.fa-category-3 .fa-forums,
+  .fa-category.fa-category-4 .fa-forums,
+  .fa-category.fa-category-5 .fa-forums,
+  .fa-category.fa-category-6 .fa-forums {
+    grid-template-columns: 1fr !important;
+  }
+}
