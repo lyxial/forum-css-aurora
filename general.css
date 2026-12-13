@@ -1,0 +1,127 @@
+/* AURORA | Module 01 — general-variables-et-base
+   Source : lignes 1–125. Respecter l’ordre numérique. */
+/* ==========================================================
+   REGLAGES GENERAUX + IMAGES A CHANGER
+   Change uniquement les URL ci-dessous quand tu remplaces les images.
+   ========================================================== */
+:root {
+  /* Images globales temporaires */
+  --fa-img-temp: linear-gradient(135deg,#d9c7ea 0%,#9a78ab 48%,#3a274d 100%);
+  --fa-img-temp-dark: linear-gradient(135deg,#2f243b 0%,#6c4b7c 48%,#1e1728 100%);
+
+  /* Images de la navigation / PA */
+  --img-banner: url("https://zupimages.net/up/26/31/5aus.png");
+  --img-pa-intro-deco: var(--fa-img-temp);
+  --img-pa-event: url("https://zupimages.net/up/26/29/zx96.png");
+  --img-weather: var(--fa-img-temp);
+  --img-staff-1: var(--fa-img-temp);
+  --img-staff-2: var(--fa-img-temp);
+  --img-staff-3: var(--fa-img-temp);
+  --img-preset-1: var(--fa-img-temp);
+  --img-preset-2: var(--fa-img-temp);
+  --img-preset-3: var(--fa-img-temp);
+  --img-preset-4: var(--fa-img-temp);
+
+  /* Images collees aux categories */
+  --cat-img-1: url("https://www.zupimages.net/up/26/29/k04r.png");
+  --cat-img-2: url("https://zupimages.net/up/26/30/wi52.png");
+  --cat-img-3: url("https://zupimages.net/up/26/30/lwx1.png");
+  --cat-img-4: var(--fa-img-temp);
+  --cat-img-5: var(--fa-img-temp-dark);
+  --cat-img-6: var(--fa-img-temp);
+  --cat-side-img-1: none;
+  --cat-side-img-2: none;
+  --cat-side-img-3: none;
+  --cat-side-img-4: none;
+  --cat-side-img-5: none;
+  --cat-side-img-6: none;
+
+  /* Petites images des liens utiles du QEEL */
+  --qeel-link-img-new: url("https://www.zupimages.net/up/26/29/j02r.png");
+  --qeel-link-img-unanswered: url("https://www.zupimages.net/up/26/29/j02r.png");
+  --qeel-link-img-top: url("https://www.zupimages.net/up/26/29/j02r.png");
+  --qeel-link-img-cookies: url("https://www.zupimages.net/up/26/29/j02r.png");
+
+  /* Images des groupes du QEEL */
+  --group-img-1: url("https://zupimages.net/up/26/34/02al.png");
+  --group-img-2: url("https://zupimages.net/up/26/31/iisu.png");
+  --group-img-3: url("https://zupimages.net/up/26/31/j4xd.png");
+  --group-img-4: url("https://zupimages.net/up/26/34/nmh4.png");
+  --group-img-5: url("https://zupimages.net/up/26/34/j45w.png");
+  --group-img-6: url("https://zupimages.net/up/26/34/gpn8.png");
+  --group-img-7: url("https://zupimages.net/up/26/34/8gpv.png");
+
+  /* Images QEEL / footer */
+  --qeel-deco-img: url("https://zupimages.net/up/26/29/d5tn.png");
+  --qeel-character-img: var(--qeel-deco-img);
+  --footer-partner-img: var(--fa-img-temp);
+  --footer-heart-img: var(--fa-img-temp-dark);
+  --footer-winner-img: url("https://zupimages.net/up/26/34/soy5.png");
+
+  /* Couleurs et dimensions */
+  --bg: #eee8f2;
+  --paper: #f8f5fa;
+  --ink: #291f31;
+  --muted: #776b7d;
+  --purple: #6c4b7c;
+  --purple2: #9a78ab;
+  --line: #d9cfe0;
+  --night: #251d30;
+  --white: #fff;
+  --shadow: 0 20px 50px rgba(38,25,48,.14);
+  --forum-width: 1200px;
+
+  /* Police et UI */
+  --font-tarot: "Tarot", "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --ui-radius-sm: 10px;
+  --ui-radius-md: 16px;
+  --ui-radius-lg: 22px;
+  --ui-border-soft: rgba(125,93,141,.18);
+  --ui-border-gold: rgba(188,145,79,.22);
+  --ui-shadow-soft: 0 10px 24px rgba(47,31,57,.10);
+  --ui-shadow-card: 0 16px 36px rgba(47,31,57,.13);
+  --ui-ease: cubic-bezier(.2,.8,.25,1);
+  --ui-speed: .24s;
+
+  /* Switcheroo */
+  --gap-size: 6px;
+  --color-text: var(--ink);
+  --color1: var(--purple);
+  --color-1: var(--purple);
+  --switcheroo-img-1: var(--fa-img-temp);
+  --switcheroo-img-2: var(--fa-img-temp);
+  --switcheroo-img-3: var(--fa-img-temp);
+  --switcheroo-img-4: var(--fa-img-temp);
+
+  /* Variables Aurora gardees pour les anciennes regles du theme */
+  --aurora-bg: #eee8f2;
+  --aurora-surface: #ffffff;
+  --aurora-surface-2: #f7f2f9;
+  --aurora-surface-3: #eee4f2;
+  --aurora-text: #291f31;
+  --aurora-text-soft: #776b7d;
+  --aurora-border: #d9cfe0;
+  --aurora-purple: #6c4b7c;
+  --aurora-gold: #b98b50;
+  --aurora-shadow: 0 18px 42px rgba(54,36,65,.12);
+}
+html.theme-dark {
+  --fa-img-temp: var(--fa-img-temp-dark);
+  --aurora-bg: #120e17;
+  --aurora-surface: #221a29;
+  --aurora-surface-2: #2b2133;
+  --aurora-surface-3: #34283d;
+  --aurora-text: #f2eaf5;
+  --aurora-text-soft: #bcaebf;
+  --aurora-border: #4d3d58;
+  --aurora-purple: #d1addf;
+  --aurora-gold: #d5ad68;
+  --ui-border-soft: rgba(205,166,220,.14);
+  --ui-border-gold: rgba(218,177,106,.13);
+  --ui-shadow-soft: 0 10px 24px rgba(0,0,0,.24);
+  --ui-shadow-card: 0 16px 36px rgba(0,0,0,.30);
+}
+html.theme-dark{--fa-img-temp:var(--fa-img-temp-dark)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(#f4eff7,#e9e1ed);font-family:Arial,sans-serif;color:var(--ink)}
+.page{width:min(1400px,calc(100% - 32px));margin:auto;padding-bottom:40px}
