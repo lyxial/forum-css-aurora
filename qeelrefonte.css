@@ -1,0 +1,172 @@
+/* AURORA | Module 17 — qeel-finitions-v62
+   Source : lignes 3718–3904. Respecter l’ordre numérique. */
+/* ===== V62B QEEL POLISH ===== */
+.qeel{
+ background:
+ radial-gradient(circle at 74% 18%,rgba(255,255,255,.05),transparent 10%),
+ radial-gradient(circle at 18% 12%,rgba(255,226,150,.08),transparent 22%),
+ linear-gradient(180deg,#3f334c,#2f2539)!important;
+ position:relative;
+ overflow:hidden;
+}
+.qeel:after{
+ content:"";
+ position:absolute;
+ left:-15%;
+ right:-15%;
+ bottom:-120px;
+ height:260px;
+ background:radial-gradient(ellipse at center,
+ rgba(186,126,255,.14),
+ rgba(255,255,255,.04) 45%,
+ transparent 72%);
+ pointer-events:none;
+}
+.qeel-card,
+.qeel .box,
+.qeel .panel,
+.qeel .bloc{
+ backdrop-filter:blur(6px);
+ background:rgba(255,255,255,.08)!important;
+ border:1px solid rgba(255,255,255,.10)!important;
+ box-shadow:0 12px 28px rgba(0,0,0,.16);
+}
+.qeel h2{
+ text-shadow:0 0 18px rgba(255,220,170,.15);
+}
+.qeel .toolbar a,
+.qeel .links a,
+.qeel .shortcut{
+ transition:.25s ease;
+}
+.qeel .toolbar a:hover,
+.qeel .links a:hover,
+.qeel .shortcut:hover{
+ transform:translateY(-3px);
+ filter:drop-shadow(0 0 8px rgba(188,135,255,.45));
+}
+.qeel .stats strong,
+.qeel .count,
+.qeel .number{
+ font-size:2.2em!important;
+ letter-spacing:.02em;
+}
+.qeel .groups img,
+.qeel .group-icon,
+.qeel .groups i{
+ opacity:.78;
+ transition:.25s;
+ filter:drop-shadow(0 0 0 rgba(0,0,0,0));
+}
+.qeel .groups img:hover,
+.qeel .group-icon:hover,
+.qeel .groups i:hover{
+ opacity:1;
+ transform:translateY(-2px) scale(1.08);
+ filter:drop-shadow(0 0 8px rgba(194,142,255,.55));
+}
+/* =========================================================
+   AURORA V62C  CORRECTION DU HALO / BORDER-RADIUS DU QEEL
+   ========================================================= */
+.qeel{
+  position:relative!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+  border-radius:30px!important;
+  clip-path:inset(0 round 30px)!important;
+}
+/* L'effet d'aurore reste entirement  l'intrieur du QEEL */
+.qeel::after{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  left:0!important;
+  right:0!important;
+  bottom:0!important;
+  width:100%!important;
+  height:145px!important;
+  border-radius:0 0 30px 30px!important;
+  background:
+    radial-gradient(
+      ellipse 78% 92% at 50% 100%,
+      rgba(184,126,255,.16) 0%,
+      rgba(151,107,207,.09) 38%,
+      rgba(255,255,255,.025) 62%,
+      transparent 78%
+    )!important;
+  pointer-events:none!important;
+  overflow:hidden!important;
+}
+/* Le contenu reste au-dessus de la brume */
+.qeel > *{
+  position:relative;
+  z-index:1;
+}
+/* Petites lueurs discrtes intgres au fond, sans dpasser */
+.qeel::before{
+  content:""!important;
+  position:absolute!important;
+  z-index:0!important;
+  inset:0!important;
+  border-radius:30px!important;
+  background:
+    radial-gradient(circle at 16% 18%,rgba(255,231,177,.10) 0 1px,transparent 2px),
+    radial-gradient(circle at 31% 29%,rgba(255,255,255,.08) 0 1px,transparent 2px),
+    radial-gradient(circle at 68% 17%,rgba(255,255,255,.07) 0 1px,transparent 2px),
+    radial-gradient(circle at 82% 34%,rgba(255,226,169,.08) 0 1px,transparent 2px),
+    radial-gradient(circle at 54% 12%,rgba(255,255,255,.06) 0 1px,transparent 2px)!important;
+  pointer-events:none!important;
+}
+/* Coins et cartes un peu plus propres */
+.qeel-card,
+.qeel .box,
+.qeel .panel,
+.qeel .bloc{
+  border-radius:18px!important;
+  overflow:hidden!important;
+}
+/* =========================================================
+   AURORA V62D  IMAGE DU QEEL REMISE  SA POSITION D'ORIGINE
+   ========================================================= */
+/* Le QEEL laisse de nouveau dpasser le personnage comme sur la V61. */
+.qeel.qeel-with-character-old-disabled{
+  overflow:visible!important;
+  clip-path:none!important;
+}
+/* Seuls les contenus passent au-dessus de l'effet, sans modifier l'image. */
+.qeel > :not(.qeel-character){
+  position:relative;
+  z-index:1;
+}
+/* Position exacte du personnage de la V61 valide. */
+.qeel-character{
+  position:absolute!important;
+  z-index:3!important;
+  right:-48px!important;
+  bottom:-22px!important;
+  width:455px!important;
+  max-height:560px!important;
+  object-fit:contain!important;
+  object-position:right bottom!important;
+  transform:none!important;
+  margin:0!important;
+}
+/* L'aurore reste borne par son propre arrondi, sans couper le personnage. */
+.qeel::after{
+  overflow:hidden!important;
+  border-radius:0 0 30px 30px!important;
+}
+@media(max-width:1000px){
+  .qeel-character{
+    width:350px!important;
+    right:-38px!important;
+  }
+}
+@media(max-width:760px){
+  .qeel-character{
+    width:310px!important;
+    right:50%!important;
+    bottom:-15px!important;
+    transform:translateX(50%)!important;
+  }
+}
