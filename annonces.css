@@ -103,3 +103,9 @@ body.aurora-dark-active #aurora-lunar-guide-v5.aur-lunar.lun-guide{--guide-panel
 #aurora-lunar-guide-v5.aur-lunar.lun-guide a.lun-guide-link::after{content:none!important;display:none!important;}
 #aurora-lunar-guide-v5.aur-lunar.lun-guide a.lun-button::after{content:none!important;display:none!important;}
 @container (max-width:430px){#aurora-lunar-guide-v5.aur-lunar.lun-guide .lun-head{min-height:155px!important;}#aurora-lunar-guide-v5.aur-lunar.lun-guide .lun-guide-summary{padding:10px!important;}#aurora-lunar-guide-v5.aur-lunar.lun-guide .lun-guide-phase-head{padding:12px!important;}#aurora-lunar-guide-v5.aur-lunar.lun-guide .lun-guide-step:not(:last-child)::before{left:14px!important;top:30px!important;}#aurora-lunar-guide-v5.aur-lunar.lun-guide .lun-guide-card{padding:13px!important;}}
+
+/* Guide Lunar V6 : indépendant des anciennes classes. */
+.aurora-guide-lunar6 {--lg-bg:#faf7fc;--lg-text:#493951;--lg-title:#62466e;--lg-gold:#946b32;--lg-panel:#eee5f2;--lg-button:#e4d7ed;--lg-meta:#eee5f2;--lg-line:#d8c8e2;--lg-muted:#766181;}
+:is(html.theme-dark,body.theme-dark,html[data-lyx-theme="dark"],body[data-lyx-theme="dark"],html.aurora-dark-active,body.aurora-dark-active) .aurora-guide-lunar6 {--lg-bg:#1b1524;--lg-text:#ded3e6;--lg-title:#e9ddf1;--lg-gold:#d8b56f;--lg-panel:#2b2135;--lg-button:#35263f;--lg-meta:#261c30;--lg-line:#51405e;--lg-muted:#b4a0c1;}
+.aurora-guide-lunar6 a.al6-link::after,.aurora-guide-lunar6 a.al6-link::before {content:none!important;display:none!important;}
+.aurora-guide-lunar6 a.al6-link:hover {filter:brightness(1.13);}
