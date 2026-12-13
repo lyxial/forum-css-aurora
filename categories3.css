@@ -1,0 +1,229 @@
+/* AURORA | Module 12 — categories-v28-v31
+   Source : lignes 1524–1786. Respecter l’ordre numérique. */
+/* === V28 : personnages colls au bord des catgories === */
+.category-with-character{
+  position:relative!important;
+  overflow:visible!important;
+}
+/* Le contenu passe devant les personnages si ncessaire. */
+.category-with-character > .cathead,
+.category-with-character > .presentation,
+.category-with-character > .uniform-grid{
+  position:relative;
+  z-index:2;
+}
+.category-character{
+  position:absolute;
+  z-index:1;
+  display:block;
+  object-fit:contain;
+  pointer-events:none;
+  user-select:none;
+  filter:drop-shadow(0 14px 24px rgba(73,48,87,.12));
+}
+/* Zone administrative : fille de dos colle  gauche. */
+.category-admin-character{
+  padding-left:150px!important;
+}
+.category-admin-character .category-character-left{
+  left:-55px;
+  bottom:0;
+  width:245px;
+  max-height:92%;
+  object-position:left bottom;
+}
+/* Prsentations : fille en kimono colle  droite. */
+.category-presentations-character{
+  padding-right:165px!important;
+}
+.category-presentations-character .category-character-right{
+  right:-38px;
+  bottom:0;
+  width:255px;
+  max-height:94%;
+  object-position:right bottom;
+}
+/* Zone HRP : homme avec fleurs coll  gauche. */
+.category-hrp-character{
+  padding-left:170px!important;
+}
+.category-hrp-character .category-character-left{
+  left:-48px;
+  bottom:0;
+  width:270px;
+  max-height:95%;
+  object-position:left bottom;
+}
+/* Les personnages restent visuellement attachs  la catgorie,
+   sans crer d'encadr ni de fond supplmentaire. */
+.category-with-character::before,
+.category-with-character::after{
+  pointer-events:none;
+}
+@media(max-width:900px){
+  .category-admin-character,
+  .category-hrp-character{
+    padding-left:105px!important;
+  }
+
+  .category-presentations-character{
+    padding-right:105px!important;
+  }
+
+  .category-admin-character .category-character-left,
+  .category-hrp-character .category-character-left,
+  .category-presentations-character .category-character-right{
+    width:175px;
+    opacity:.72;
+  }
+}
+@media(max-width:650px){
+  .category-admin-character,
+  .category-presentations-character,
+  .category-hrp-character{
+    padding-left:0!important;
+    padding-right:0!important;
+  }
+
+  .category-character{
+    opacity:.18!important;
+    width:150px!important;
+  }
+}
+/* === V29 : trois catgories RP distinctes, sans personnage latral === */
+.rp-category{
+  position:relative;
+  overflow:visible;
+}
+.rp-category .cathead{
+  justify-content:center;
+  text-align:center;
+}
+.rp-category .cat-title-wrap{
+  justify-content:center;
+}
+.rp-category .cat-title-wrap h2{
+  white-space:nowrap;
+}
+.rp-zone-grid{
+  grid-template-columns:repeat(3,1fr)!important;
+}
+.rp-zone-card{
+  min-height:285px;
+}
+@media(max-width:900px){
+  .rp-zone-grid{
+    grid-template-columns:1fr!important;
+  }
+}
+/* === V30 : petites dcorations  ct des titres RP === */
+.rp-title-decorated{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:16px!important;
+  width:100%;
+}
+.rp-title-deco{
+  display:block;
+  width:150px;
+  height:58px;
+  object-fit:contain;
+  pointer-events:none;
+  flex:0 0 auto;
+}
+.rp-title-deco-left{
+  object-position:right center;
+}
+.rp-title-deco-right{
+  object-position:left center;
+}
+.rp-title-decorated h2{
+  margin:0!important;
+  white-space:nowrap!important;
+}
+@media(max-width:750px){
+  .rp-title-deco{
+    width:105px;
+    height:48px;
+  }
+  .rp-title-decorated{
+    gap:10px!important;
+  }
+}
+/* === V31 : dcoration administration + grande illustration QEEL === */
+/* Petite dcoration supplmentaire pour quilibrer le titre administratif. */
+.admin-title-mini-deco{
+  display:inline-grid;
+  place-items:center;
+  width:28px;
+  height:28px;
+  margin-left:-7px;
+  color:#8f6ba2;
+  font-size:18px;
+  line-height:1;
+  flex:0 0 auto;
+}
+/* Le QEEL accueille dsormais le personnage comme les catgories. */
+.qeel.qeel-with-character-old-disabled{
+  position:relative!important;
+  overflow:visible!important;
+  min-height:500px;
+  padding:38px 390px 38px 38px!important;
+}
+.qeel-content{
+  position:relative;
+  z-index:2;
+  width:100%;
+}
+.qeel-character{
+  position:absolute;
+  z-index:3;
+  right:-48px;
+  bottom:-22px;
+  width:455px;
+  max-height:560px;
+  object-fit:contain;
+  object-position:right bottom;
+  pointer-events:none;
+  user-select:none;
+  filter:drop-shadow(0 18px 30px rgba(28,17,37,.25));
+}
+/* Le contenu reste lisible  ct de la grande illustration. */
+.qeel.qeel-with-character-old-disabled .qgrid{
+  grid-template-columns:1fr 1fr!important;
+}
+.qeel.qeel-with-character-old-disabled .qbox:last-child{
+  grid-column:1 / -1;
+}
+.qeel.qeel-with-character-old-disabled .groups{
+  max-width:100%;
+}
+@media(max-width:1000px){
+  .qeel.qeel-with-character-old-disabled{
+    padding-right:285px!important;
+  }
+
+  .qeel-character{
+    width:350px;
+    right:-38px;
+  }
+}
+@media(max-width:760px){
+  .qeel.qeel-with-character-old-disabled{
+    padding:28px!important;
+    padding-bottom:300px!important;
+  }
+
+  .qeel-character{
+    width:310px;
+    right:50%;
+    transform:translateX(50%);
+    bottom:-15px;
+    opacity:.82;
+  }
+
+  .qeel.qeel-with-character-old-disabled .qgrid{
+    grid-template-columns:1fr!important;
+  }
+}
