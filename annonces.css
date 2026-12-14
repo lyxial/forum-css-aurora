@@ -426,3 +426,60 @@ html.aurora-dark-active .aur-lunar, body.aurora-dark-active .aur-lunar {
 .aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-phases{justify-content:center!important;}
 .aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-body .aa-toclink::before,.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-body .aa-toclink::after{content:none!important;display:none!important;}
 @container (max-width:430px){.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-sectiontitle{font-size:19px!important;}.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-classes{grid-template-columns:repeat(3,minmax(0,1fr))!important;}.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-schoolinfo{flex-wrap:wrap!important;}.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-star{font-size:34px!important;}}
+
+
+
+/* ==========================================================
+   AURORA — PATCH ACADEMIE
+   Uniformes + titre doré dans les notes
+   ========================================================== */
+
+.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-note .aa-title{
+  color:#d8b56f!important;
+}
+
+/* Uniformes : rendu plus proche de la maquette */
+.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-uniforms{
+  align-items:stretch!important;
+}
+
+.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-uniform{
+  padding:16px 10px 14px!important;
+}
+
+.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-shirt{
+  position:relative!important;
+  display:block!important;
+  width:74px!important;
+  height:92px!important;
+  margin:10px auto 14px!important;
+  color:transparent!important;
+  font-size:0!important;
+  line-height:0!important;
+  clip-path:none!important;
+  border-radius:8px 8px 10px 10px!important;
+  background:
+    radial-gradient(circle at 50% 15px, #20162b 0 6px, transparent 6.5px),
+    var(--aa-tone)!important;
+}
+
+.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-shirt::before,
+.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-shirt::after{
+  content:"";
+  position:absolute;
+  top:6px;
+  width:24px;
+  height:24px;
+  background:var(--aa-tone)!important;
+  border-radius:6px!important;
+}
+
+.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-shirt::before{
+  left:-8px;
+  transform:rotate(38deg);
+}
+
+.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-shirt::after{
+  right:-8px;
+  transform:rotate(-38deg);
+}
