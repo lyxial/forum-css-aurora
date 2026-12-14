@@ -427,59 +427,10 @@ html.aurora-dark-active .aur-lunar, body.aurora-dark-active .aur-lunar {
 .aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-body .aa-toclink::before,.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-body .aa-toclink::after{content:none!important;display:none!important;}
 @container (max-width:430px){.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-sectiontitle{font-size:19px!important;}.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-classes{grid-template-columns:repeat(3,minmax(0,1fr))!important;}.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-schoolinfo{flex-wrap:wrap!important;}.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-star{font-size:34px!important;}}
 
-
-
-/* ==========================================================
-   AURORA — PATCH ACADEMIE
-   Uniformes + titre doré dans les notes
-   ========================================================== */
-
-.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-note .aa-title{
-  color:#d8b56f!important;
-}
-
-/* Uniformes : rendu plus proche de la maquette */
-.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-uniforms{
-  align-items:stretch!important;
-}
-
-.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-uniform{
-  padding:16px 10px 14px!important;
-}
-
-.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-shirt{
-  position:relative!important;
-  display:block!important;
-  width:74px!important;
-  height:92px!important;
-  margin:10px auto 14px!important;
-  color:transparent!important;
-  font-size:0!important;
-  line-height:0!important;
-  clip-path:none!important;
-  border-radius:8px 8px 10px 10px!important;
-  background:
-    radial-gradient(circle at 50% 15px, #20162b 0 6px, transparent 6.5px),
-    var(--aa-tone)!important;
-}
-
-.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-shirt::before,
-.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-shirt::after{
-  content:"";
-  position:absolute;
-  top:6px;
-  width:24px;
-  height:24px;
-  background:var(--aa-tone)!important;
-  border-radius:6px!important;
-}
-
-.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-shirt::before{
-  left:-8px;
-  transform:rotate(38deg);
-}
-
-.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-shirt::after{
-  right:-8px;
-  transform:rotate(-38deg);
-}
+/* V30 - Uniformes : dessin original de la maquette */
+.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-note > .aa-title{color:var(--lg-gold,#d8b56f)!important;}
+.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-shirt{display:block!important;position:relative!important;width:100%!important;max-width:100px!important;height:auto!important;aspect-ratio:100/110!important;clip-path:none!important;border-radius:0!important;background-color:transparent!important;background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;color:transparent!important;font-size:0!important;line-height:0!important;margin:0 auto 8px!important;}
+.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-shirt::before,.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-shirt::after{content:none!important;display:none!important;}
+.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-uniform.aa-blue .aa-shirt{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTEwIj48cGF0aCBkPSJNMzUgMTBMMTcgMTkgNSA0NSAyNCA1NSAyNyAzOCAyNyAxMDBINzNWMzhMNzYgNTUgOTUgNDUgODMgMTkgNjUgMTAgNTAgMjFaIiBmaWxsPSIjOGZhZmQ5IiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMiIvPjxwYXRoIGQ9Ik0zNSAxMEw1MCAyMSA2NSAxMCA1OSAzNCA1MCAyNSA0MSAzNFoiIGZpbGw9IiNlZWU3ZjIiLz48cGF0aCBkPSJNNDcgMjlMNTMgMjkgNTYgNjUgNTAgNzMgNDQgNjVaIiBmaWxsPSIjMjUzMjQ3Ii8+PHBhdGggZD0iTTUwIDc0VjEwMCBNMzAgOTRINzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1MzI0NyIgb3BhY2l0eT0iLjciLz48cGF0aCBkPSJNNjMgNDAgbDIgNCA0IC41IC0zIDMgLjYgNCAtMy42IC0yIC0zLjYgMiAuNiAtNCAtMyAtMyA0IC0uNVoiIGZpbGw9IiNmNGRiYWUiLz48L3N2Zz4=")!important;}
+.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-uniform.aa-red .aa-shirt{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTEwIj48cGF0aCBkPSJNMzUgMTBMMTcgMTkgNSA0NSAyNCA1NSAyNyAzOCAyNyAxMDBINzNWMzhMNzYgNTUgOTUgNDUgODMgMTkgNjUgMTAgNTAgMjFaIiBmaWxsPSIjZGM5MzllIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMiIvPjxwYXRoIGQ9Ik0zNSAxMEw1MCAyMSA2NSAxMCA1OSAzNCA1MCAyNSA0MSAzNFoiIGZpbGw9IiNlZWU3ZjIiLz48cGF0aCBkPSJNNDcgMjlMNTMgMjkgNTYgNjUgNTAgNzMgNDQgNjVaIiBmaWxsPSIjNDAyNzMxIi8+PHBhdGggZD0iTTUwIDc0VjEwMCBNMzAgOTRINzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQwMjczMSIgb3BhY2l0eT0iLjciLz48cGF0aCBkPSJNNjMgNDAgbDIgNCA0IC41IC0zIDMgLjYgNCAtMy42IC0yIC0zLjYgMiAuNiAtNCAtMyAtMyA0IC0uNVoiIGZpbGw9IiNmNGRiYWUiLz48L3N2Zz4=")!important;}
+.aurora-academie.aurora-guide-lunar6:not(#aa-isolation):not(#aa-reserved) .aa-uniform.aa-gold .aa-shirt{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTEwIj48cGF0aCBkPSJNMzUgMTBMMTcgMTkgNSA0NSAyNCA1NSAyNyAzOCAyNyAxMDBINzNWMzhMNzYgNTUgOTUgNDUgODMgMTkgNjUgMTAgNTAgMjFaIiBmaWxsPSIjZDhiNTZmIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMiIvPjxwYXRoIGQ9Ik0zNSAxMEw1MCAyMSA2NSAxMCA1OSAzNCA1MCAyNSA0MSAzNFoiIGZpbGw9IiNlZWU3ZjIiLz48cGF0aCBkPSJNNDcgMjlMNTMgMjkgNTYgNjUgNTAgNzMgNDQgNjVaIiBmaWxsPSIjMzkzMDI3Ii8+PHBhdGggZD0iTTUwIDc0VjEwMCBNMzAgOTRINzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM5MzAyNyIgb3BhY2l0eT0iLjciLz48cGF0aCBkPSJNNjMgNDAgbDIgNCA0IC41IC0zIDMgLjYgNCAtMy42IC0yIC0zLjYgMiAuNiAtNCAtMyAtMyA0IC0uNVoiIGZpbGw9IiNmNGRiYWUiLz48L3N2Zz4=")!important;}
