@@ -700,3 +700,30 @@ html.aurora-dark-active .aur-lunar, body.aurora-dark-active .aur-lunar {
 .aurora-list38.aurora-guide-lunar6:not(#b38-scope):not(#b38-reserved) .b38-footer :is(.b38-big,.b38-label){color:#d8b56f!important;}
 .aurora-list38.aurora-guide-lunar6:not(#b38-scope):not(#b38-reserved) [hidden]{display:none!important;}
 @container(max-width:350px){.aurora-list38.aurora-guide-lunar6:not(#b38-scope):not(#b38-reserved) .b38-stats{gap:4px!important;}.aurora-list38.aurora-guide-lunar6:not(#b38-scope):not(#b38-reserved) .b38-stat{padding:8px 3px!important;}.aurora-list38.aurora-guide-lunar6:not(#b38-scope):not(#b38-reserved) .b38-big{font-size:22px!important;}}
+
+/* AURORA — BOTTINS DES DONS V39 */
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c).b39-physiques{--b39-accent:#C2B35B;--b39-surface:#383428;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c).b39-psychiques{--b39-accent:#6999AB;--b39-surface:#293941;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c).b39-technologiques{--b39-accent:#659970;--b39-surface:#293a30;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c).b39-speciaux{--b39-accent:#826C8A;--b39-surface:#392d43;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-category{background:var(--b39-surface)!important;border:1px solid var(--b39-accent)!important;border-radius:12px!important;padding:16px!important;color:#eee2f2!important;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-category .b38-copy{color:#eee2f2!important;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-category .b38-gold,.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-category .b38-label{color:var(--b39-accent)!important;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b38-grouphead{background:var(--b39-surface)!important;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b38-grouphead .b38-label{color:var(--b39-accent)!important;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-desc{background:var(--lg-panel)!important;border-radius:7px!important;padding:9px!important;font:italic 13px/1.5 Arial,sans-serif!important;color:var(--lg-text)!important;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-person{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;flex-wrap:wrap!important;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-link{color:var(--lg-gold)!important;font-size:12px!important;text-decoration:underline!important;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-palette{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-top:12px!important;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-color{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;padding:8px!important;border:1px solid var(--lg-line)!important;border-radius:7px!important;background:var(--lg-bg)!important;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-swatch{display:inline-block!important;width:13px!important;height:13px!important;border-radius:50%!important;flex:none!important;background:var(--b39-swatch)!important;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-copycolor{cursor:pointer!important;font:11px Arial,sans-serif!important;padding:5px!important;border:1px solid var(--lg-line)!important;background:var(--lg-panel)!important;color:var(--lg-text)!important;border-radius:5px!important;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-emblem{width:75px!important;height:75px!important;display:grid!important;place-items:center!important;margin:auto!important;border:1px solid var(--b39-accent)!important;outline:1px dashed var(--b39-accent)!important;outline-offset:5px!important;border-radius:50%!important;background:var(--b39-surface)!important;color:var(--b39-accent)!important;font:36px Georgia,serif!important;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b38-stat:first-child .b38-big{color:var(--b39-accent)!important;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b38-stat:nth-child(2) .b38-big{color:#d7a1ad!important;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-color-0{--b39-swatch:#6999AB;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-color-1{--b39-swatch:#C2B35B;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-color-2{--b39-swatch:#659970;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-color-3{--b39-swatch:#826C8A;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-color-4{--b39-swatch:#AD6262;}
+.aurora-list38.aurora-guide-lunar6.aurora-dons39:not(#b39-a):not(#b39-b):not(#b39-c) .b39-color-5{--b39-swatch:#81B3A5;}
